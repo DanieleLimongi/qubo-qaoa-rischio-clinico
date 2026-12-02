@@ -1,0 +1,15 @@
+TEST FINALE: 15164 permanenze, 10974 pazienti, prevalenza 44.1%, bootstrap per paziente 2000 campioni (seme 2026)
+
+ insieme  var              AUC [IC 95%]           PR-AUC [IC 95%]  precisione  richiamo     F1
+   tutte  327  0.7961 [0.7888, 0.8033]  0.7767 [0.7674, 0.7863]      0.7344    0.6251 0.6753
+ lasso_5    5  0.7234 [0.7146, 0.7317]  0.7009 [0.6889, 0.7116]      0.7042    0.4852 0.5745
+lasso_10   10  0.7433 [0.7348, 0.7513]  0.7200 [0.7089, 0.7304]      0.7062    0.5200 0.5990
+lasso_12   12  0.7605 [0.7528, 0.7683]  0.7347 [0.7240, 0.7452]      0.7128    0.5644 0.6300
+  S_pref    3  0.7107 [0.7025, 0.7192]  0.6922 [0.6804, 0.7030]      0.7096    0.4540 0.5537
+     T_L    3  0.6951 [0.6869, 0.7034]  0.6530 [0.6417, 0.6637]      0.7212    0.4260 0.5357
+
+Confronto principale S_pref (= S*) - T^L_k, AUC: +0.0157 [+0.0100, +0.0212] (quota di campioni di segno opposto 0.0000)
+Calibrazione: differenza di Brier S* - T^L_k -0.0027 [-0.0038, -0.0015]
+  S_pref: Brier 0.2097 [0.2071, 0.2123], scalato 0.1495, pendenza 1.005 [0.950, 1.057], intercetta -0.0092, media prevista 0.4433 contro osservata 0.4413
+     T_L: Brier 0.2124 [0.2099, 0.2150], scalato 0.1386, pendenza 1.003 [0.949, 1.057], intercetta -0.0105, media prevista 0.4436 contro osservata 0.4413
+tempo 313.1 s

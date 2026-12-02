@@ -1,0 +1,21 @@
+n = 5: pari merito [0.3, 0.35, 0.4] (massimo 0.7110), tratto contiguo True, punto medio come gli estremi True; 27 s
+  alfa 0.05: AUC media 0.6938 (dev. st. 0.0042), sottoinsiemi diversi fra le parti 1
+  alfa 0.10: AUC media 0.6938 (dev. st. 0.0042), sottoinsiemi diversi fra le parti 1
+  alfa 0.15: AUC media 0.6938 (dev. st. 0.0042), sottoinsiemi diversi fra le parti 1
+  alfa 0.20: AUC media 0.6976 (dev. st. 0.0040), sottoinsiemi diversi fra le parti 1
+  alfa 0.25: AUC media 0.6976 (dev. st. 0.0040), sottoinsiemi diversi fra le parti 1
+  alfa 0.30: AUC media 0.7110 (dev. st. 0.0036), sottoinsiemi diversi fra le parti 1
+  alfa 0.35: AUC media 0.7110 (dev. st. 0.0036), sottoinsiemi diversi fra le parti 1
+  alfa 0.40: AUC media 0.7110 (dev. st. 0.0036), sottoinsiemi diversi fra le parti 1
+  alfa 0.45: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.50: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.55: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.60: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.65: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.70: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.75: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.80: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.85: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.90: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+  alfa 0.95: AUC media 0.7016 (dev. st. 0.0043), sottoinsiemi diversi fra le parti 1
+n = 5: alfa = 0.35

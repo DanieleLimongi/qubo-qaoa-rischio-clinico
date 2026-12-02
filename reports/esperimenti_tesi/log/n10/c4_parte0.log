@@ -1,0 +1,10 @@
+n = 10, p = 4, lam di C2 0.01328 (bloccato), candidati 3; CZ 0.10% (fattore 0.256); errori medi del modello {'sx': 5.8587020472344875e-05, 'cz_11': 0.0009999999999980025, 'cz_10': 0.001000000000000334}: ok
+n = 10, CZ 0.10%: A1 0.068 A2 5.634% posto 1 A3 100.0%; finita in 4 s
+n = 10, p = 4, lam di C2 0.01328 (bloccato), candidati 3; CZ 0.20% (fattore 0.512); errori medi del modello {'sx': 0.00011717404094468975, 'cz_11': 0.002000000000001778, 'cz_10': 0.002000000000000113}: ok
+n = 10, CZ 0.20%: A1 0.087 A2 4.290% posto 2 A3 100.0%; finita in 4 s
+n = 10, p = 4, lam di C2 0.01328 (bloccato), candidati 3; CZ 0.30% (fattore 0.769); errori medi del modello {'sx': 0.00017576106141703463, 'cz_11': 0.003000000000001002, 'cz_10': 0.00300000000000078}: ok
+n = 10, CZ 0.30%: A1 0.101 A2 3.544% posto 2 A3 100.0%; finita in 3 s
+n = 10, p = 4, lam di C2 0.01328 (bloccato), candidati 3; CZ 0.40% (fattore 1.025); errori medi del modello {'sx': 0.0002343480818893795, 'cz_11': 0.0039999999999997815, 'cz_10': 0.003999999999998893}: ok
+n = 10, CZ 0.40%: A1 0.113 A2 3.067% posto 2 A3 100.0%; finita in 3 s
+n = 10, p = 4, lam di C2 0.01328 (bloccato), candidati 3; CZ 0.50% (fattore 1.281); errori medi del modello {'sx': 0.0002929351023618354, 'cz_11': 0.00499999999999956, 'cz_10': 0.005000000000001115}: ok
+n = 10, CZ 0.50%: A1 0.123 A2 2.734% posto 2 A3 99.6%; finita in 3 s

@@ -1,0 +1,62 @@
+variable,domain,clinical_variable,source_table,itemid,label,unit,unit_conversion,valid_min,valid_max
+hr_max,Cardiovascular,Heart Rate,chartevents,220045,Heart Rate,bpm,none,0.0,300.0
+map_min,Cardiovascular,Mean Arterial Pressure,chartevents,220052,Arterial Blood Pressure mean,mmHg,none,20.0,300.0
+map_min,Cardiovascular,Mean Arterial Pressure,chartevents,220181,Non Invasive Blood Pressure mean,mmHg,none,20.0,300.0
+map_min,Cardiovascular,Mean Arterial Pressure,chartevents,225312,ART BP Mean,mmHg,none,20.0,300.0
+lactate_max,Cardiovascular,Lactate,labevents,50813,Lactate,mmol/L,none,0.0,50.0
+rr_max,Respiratory,Respiratory Rate,chartevents,220210,Respiratory Rate,insp/min,none,0.0,70.0
+rr_max,Respiratory,Respiratory Rate,chartevents,224690,Respiratory Rate (Total),insp/min,none,0.0,70.0
+spo2_min,Respiratory,SpO2,chartevents,220277,O2 saturation pulseoxymetry,%,none,50.0,100.0
+fio2_max,Respiratory,Inspired O2 Fraction,chartevents,223835,Inspired O2 Fraction,%,"IF(valuenum <= 1, valuenum * 100, valuenum)",21.0,100.0
+gcs_eye,Neurological,Glasgow Coma Scale - Eye,chartevents,220739,GCS - Eye Opening,score 1-4,none,1.0,4.0
+gcs_verbal,Neurological,Glasgow Coma Scale - Verbal,chartevents,223900,GCS - Verbal Response,score 0-5,none,0.0,5.0
+gcs_motor,Neurological,Glasgow Coma Scale - Motor,chartevents,223901,GCS - Motor Response,score 1-6,none,1.0,6.0
+creatinine_max,Renal,Creatinine,labevents,50912,Creatinine,mg/dL,none,0.1,150.0
+bun_max,Renal,Urea Nitrogen (BUN),labevents,51006,Urea Nitrogen,mg/dL,none,0.0,300.0
+bilirubin_max,Hepatic,"Bilirubin, Total",labevents,50885,"Bilirubin, Total",mg/dL,none,0.0,100.0
+albumin_min,Hepatic,Albumin,labevents,50862,Albumin,g/dL,none,0.0,10.0
+alt_max,Hepatic,Alanine Aminotransferase (ALT),labevents,50861,Alanine Aminotransferase (ALT),IU/L,none,0.0,20000.0
+platelets_min,Coagulation,Platelet Count,labevents,51265,Platelet Count,K/uL,none,0.0,2000.0
+inr_max,Coagulation,INR(PT),labevents,51237,INR(PT),ratio,none,0.0,20.0
+ptt_max,Coagulation,PTT,labevents,51275,PTT,sec,none,0.0,200.0
+hemoglobin_min,Haematology,Hemoglobin,labevents,51222,Hemoglobin,g/dL,none,0.0,30.0
+wbc_max,Haematology,White Blood Cells,labevents,51301,White Blood Cells,K/uL,none,0.0,1000.0
+rdw_max,Haematology,RDW,labevents,51277,RDW,%,none,5.0,40.0
+sodium_min,Metabolic,Sodium,labevents,50983,Sodium,mEq/L,none,100.0,200.0
+potassium_max,Metabolic,Potassium,labevents,50971,Potassium,mEq/L,none,1.0,15.0
+chloride_max,Metabolic,Chloride,labevents,50902,Chloride,mEq/L,none,50.0,200.0
+bicarbonate_min,Metabolic,Bicarbonate,labevents,50882,Bicarbonate,mEq/L,none,5.0,50.0
+anion_gap_max,Metabolic,Anion Gap,labevents,50868,Anion Gap,mEq/L,none,0.0,50.0
+glucose_max,Metabolic,Glucose,labevents,50931,Glucose,mg/dL,none,0.0,2000.0
+calcium_min,Metabolic,"Calcium, Total",labevents,50893,"Calcium, Total",mg/dL,none,2.0,20.0
+magnesium_max,Metabolic,Magnesium,labevents,50960,Magnesium,mg/dL,none,0.0,10.0
+phosphate_max,Metabolic,Phosphate,labevents,50970,Phosphate,mg/dL,none,0.0,30.0
+troponin_max,Cardiovascular,Troponin T,labevents,51003,Troponin T,ng/mL,none,0.0,100.0
+pao2_min,Blood gas,pO2,labevents,50821,pO2,mmHg,none,0.0,800.0
+lymphocytes_min,Haematology,Absolute Lymphocyte Count,labevents,51133,Absolute Lymphocyte Count,K/uL,none,0.0,100.0
+alkaline_phosphatase_max,Hepatic,Alkaline Phosphatase,labevents,50863,Alkaline Phosphatase,IU/L,none,0.0,5000.0
+ph_min,Blood gas,pH,labevents,50820,pH,pH,none,6.5,8.0
+pco2_max,Blood gas,pCO2,labevents,50818,pCO2,mmHg,none,5.0,200.0
+base_excess_min,Blood gas,Base Excess,labevents,50802,Base Excess,mEq/L,none,-50.0,50.0
+temp_max,Thermoregulation,Temperature,chartevents,223762,Temperature Celsius,degC,none,10.0,50.0
+temp_max,Thermoregulation,Temperature,chartevents,223761,Temperature Fahrenheit,degC,(valuenum - 32) * 5.0 / 9.0,10.0,50.0
+weight_admit,Anthropometry,Admission Weight,chartevents,226512,Admission Weight (Kg),kg,none,30.0,300.0
+weight_admit,Anthropometry,Admission Weight,chartevents,226531,Admission Weight (lbs.),kg,valuenum * 0.45359237,30.0,300.0
+urine_output_24h,Renal,Urine Output,outputevents,226559,Foley,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226560,Void,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226561,Condom Cath,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226584,Ileoconduit,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226563,Suprapubic,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226564,R Nephrostomy,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226565,L Nephrostomy,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226567,Straight Cath,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226557,R Ureteral Stent,mL,none,0.0,20000.0
+urine_output_24h,Renal,Urine Output,outputevents,226558,L Ureteral Stent,mL,none,0.0,20000.0
+vent_noninvasive_any,Respiratory,Non-invasive ventilation,procedureevents,225794,Non-invasive Ventilation,0/1,none,0.0,1.0
+vasopressor_any,Cardiovascular,Vasopressor administration,inputevents,221906,Norepinephrine,0/1,none,0.0,1.0
+vasopressor_any,Cardiovascular,Vasopressor administration,inputevents,221289,Epinephrine,0/1,none,0.0,1.0
+vasopressor_any,Cardiovascular,Vasopressor administration,inputevents,221662,Dopamine,0/1,none,0.0,1.0
+vasopressor_any,Cardiovascular,Vasopressor administration,inputevents,221653,Dobutamine,0/1,none,0.0,1.0
+vasopressor_any,Cardiovascular,Vasopressor administration,inputevents,221749,Phenylephrine,0/1,none,0.0,1.0
+vasopressor_any,Cardiovascular,Vasopressor administration,inputevents,222315,Vasopressin,0/1,none,0.0,1.0
+vent_invasive_any,Respiratory,Invasive mechanical ventilation,procedureevents,225792,Invasive Ventilation,0/1,none,0.0,1.0

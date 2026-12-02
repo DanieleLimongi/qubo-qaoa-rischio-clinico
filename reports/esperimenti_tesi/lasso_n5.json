@@ -1,0 +1,30 @@
+{
+ "n": 5,
+ "variabili": [
+  "max_220739",
+  "max_224057",
+  "max_224054",
+  "min_227346",
+  "mean_220210"
+ ],
+ "etichette": [
+  "GCS - Eye Opening (max)",
+  "Braden Mobility (max)",
+  "Braden Sensory Perception (max)",
+  "Mental status (min)",
+  "Respiratory Rate (mean)"
+ ],
+ "pesi": [
+  -0.22404484168412886,
+  -0.1399943282426608,
+  -0.10936500541113126,
+  0.06517075940627522,
+  0.007425171158017495
+ ],
+ "penalita_C": 0.00024582440689201976,
+ "esatto": true,
+ "passi_bisezione": 8,
+ "righe": 59417,
+ "colonne_candidate": 327,
+ "secondi": 78.85034608840942
+}

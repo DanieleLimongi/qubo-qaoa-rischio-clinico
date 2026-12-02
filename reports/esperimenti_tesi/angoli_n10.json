@@ -1,0 +1,1352 @@
+[
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 0,
+  "lam": 0.425,
+  "energia_ideale": 0.0440282277288012,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.0103745057564737e-06,
+   "iterazioni": 6,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.41066477782735633,
+   2.811084985867695
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 1,
+  "lam": 0.2125,
+  "energia_ideale": -0.13864237699491858,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.5951463200613034e-08,
+   "iterazioni": 7,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.8028585278984196,
+   2.816584471585394
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 2,
+  "lam": 0.10625,
+  "energia_ideale": -0.23426994784960553,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.555467528343797e-06,
+   "iterazioni": 6,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.5349394008903823,
+   2.825812468004802
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 3,
+  "lam": 0.053125,
+  "energia_ideale": -0.28908227597504943,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 3.476940957369834e-07,
+   "iterazioni": 7,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.810789897686383,
+   2.8388428842875646
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 4,
+  "lam": 0.0265625,
+  "energia_ideale": -0.3261536830490893,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 6.122324869295426e-07,
+   "iterazioni": 7,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.758324327818601,
+   2.8517687152443125
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 5,
+  "lam": 0.01328125,
+  "energia_ideale": -0.35509940367908677,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.0212664047770659e-06,
+   "iterazioni": 14,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   7.1414357257354935,
+   2.857026782891248
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 6,
+  "lam": 0.006640625,
+  "energia_ideale": -0.3777422746754998,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.1070311334293592e-06,
+   "iterazioni": 12,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   9.355513352519845,
+   2.8522789692500807
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 7,
+  "lam": 0.0033203125,
+  "energia_ideale": -0.3936134038594046,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.711514594608502e-06,
+   "iterazioni": 11,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   10.97098376378284,
+   2.8436295714849082
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 1,
+  "d": 8,
+  "lam": 0.00166015625,
+  "energia_ideale": -0.4034112818628388,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.078432036536128e-06,
+   "iterazioni": 12,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   11.948610313478666,
+   2.836279918595447
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 0,
+  "lam": 0.425,
+  "energia_ideale": -0.12291494222249572,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.6758139854728995e-06,
+   "iterazioni": 14,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.28546988221304487,
+   1.040477785226003,
+   2.7692082525957424,
+   3.0276412025946935
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 1,
+  "lam": 0.2125,
+  "energia_ideale": -0.22469684929245165,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 3.529676551039529e-07,
+   "iterazioni": 15,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.5612620836008541,
+   2.060583314527853,
+   2.772974473155088,
+   3.029102345154011
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 2,
+  "lam": 0.10625,
+  "energia_ideale": -0.28065668500060575,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.0435320102762944e-06,
+   "iterazioni": 19,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.0837961546241073,
+   4.014127960940331,
+   2.7787051199475954,
+   3.0300819541761372
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 3,
+  "lam": 0.053125,
+  "energia_ideale": -0.316653498007874,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.437089584641285e-06,
+   "iterazioni": 25,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.0073961527065083,
+   7.396387947899716,
+   2.784551530800816,
+   3.0267672429846018
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 4,
+  "lam": 0.0265625,
+  "energia_ideale": -0.34517833058582004,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.576772129003757e-06,
+   "iterazioni": 29,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   3.3676373808985747,
+   11.63208281284691,
+   2.781305969612341,
+   3.0123847893182165
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 5,
+  "lam": 0.01328125,
+  "energia_ideale": -0.37058512345471006,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 3.1139257838930234e-06,
+   "iterazioni": 34,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.894574408321173,
+   14.953769433999371,
+   2.756733224200223,
+   2.986251615695853
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 6,
+  "lam": 0.006640625,
+  "energia_ideale": -0.39226367255619055,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.152534203276218e-06,
+   "iterazioni": 36,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   6.312974714691981,
+   17.276974944885648,
+   2.7378226890700534,
+   2.9666272560728943
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 7,
+  "lam": 0.0033203125,
+  "energia_ideale": -0.40830041168025266,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.30628319062032e-06,
+   "iterazioni": 35,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   7.45564744157665,
+   18.998672020243713,
+   2.7342172288752034,
+   2.9591801092152377
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 2,
+  "d": 8,
+  "lam": 0.00166015625,
+  "energia_ideale": -0.4185545581347152,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.910360758472507e-06,
+   "iterazioni": 34,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   8.19248092461495,
+   20.07852377925484,
+   2.7318053583419615,
+   2.9548393045494508
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 0,
+  "lam": 0.425,
+  "energia_ideale": -0.2196491713120234,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.6849386309565375e-06,
+   "iterazioni": 33,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.30206206034820215,
+   1.16214565168359,
+   3.937543576544223,
+   2.761906896892799,
+   3.0461238150346195,
+   3.0696681964200714
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 1,
+  "lam": 0.2125,
+  "energia_ideale": -0.28245152198186574,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.8121337763687961e-06,
+   "iterazioni": 27,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.5435046804319148,
+   2.1073224040827685,
+   6.305260289540166,
+   2.7616092000944974,
+   3.01700104434879,
+   3.063898389449828
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 2,
+  "lam": 0.10625,
+  "energia_ideale": -0.30940599507552113,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.4685197502473102e-06,
+   "iterazioni": 37,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.1161234845235133,
+   4.213406634026438,
+   9.471823117746817,
+   2.764326963569435,
+   3.0112797274198106,
+   3.0558658950578907
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 3,
+  "lam": 0.053125,
+  "energia_ideale": -0.3298037183430601,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.156253450408713e-07,
+   "iterazioni": 42,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.8373352206147315,
+   5.234008894236654,
+   10.44389784701292,
+   2.7179348964563053,
+   2.9652348269936146,
+   3.0409174147430162
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 4,
+  "lam": 0.0265625,
+  "energia_ideale": -0.35789734843977383,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.2829182161055996e-06,
+   "iterazioni": 45,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   3.158449784961814,
+   7.77170125557675,
+   13.353326455776804,
+   2.6688694453829807,
+   2.9149899236606505,
+   3.0204038124430372
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 5,
+  "lam": 0.01328125,
+  "energia_ideale": -0.3826755715345687,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.7195580776815405e-07,
+   "iterazioni": 52,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.817497055614826,
+   11.463265191091438,
+   18.699624471567493,
+   2.6572417456382693,
+   2.891783095031205,
+   3.022674106496165
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 6,
+  "lam": 0.006640625,
+  "energia_ideale": -0.4049374799809384,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 3.744782262060653e-07,
+   "iterazioni": 49,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   6.583526830199359,
+   15.027805302083523,
+   23.707576583998723,
+   2.678410720451554,
+   2.8931157621751695,
+   3.012512844964768
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 7,
+  "lam": 0.0033203125,
+  "energia_ideale": -0.42223254808067834,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 7.87764298237903e-06,
+   "iterazioni": 45,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   7.86456446070084,
+   17.570090236773712,
+   26.522480580125965,
+   2.6930407993383434,
+   2.8972438659387296,
+   2.998050968632344
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 3,
+  "d": 8,
+  "lam": 0.00166015625,
+  "energia_ideale": -0.43357312042594076,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.555150535599182e-06,
+   "iterazioni": 48,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   8.717760804603007,
+   19.02131185240972,
+   27.70888777600308,
+   2.692363980836521,
+   2.892101620167928,
+   2.985250330456758
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 0,
+  "lam": 0.425,
+  "energia_ideale": -0.2938249558157854,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.31948962445972e-06,
+   "iterazioni": 40,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.2607172493712278,
+   0.6221331135760633,
+   5.786915495993355,
+   4.042813585161489,
+   2.6957826415576327,
+   3.0256204501890185,
+   3.0535247833317727,
+   3.2206508337700184
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 1,
+  "lam": 0.2125,
+  "energia_ideale": -0.3164932123400031,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.2244649738590851e-06,
+   "iterazioni": 65,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.23685284658671577,
+   0.7172497083873409,
+   2.1451728172314617,
+   5.436632125611892,
+   2.472495359359465,
+   2.822144043049233,
+   3.021626461811157,
+   3.0630358981463397
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 2,
+  "lam": 0.10625,
+  "energia_ideale": -0.32234244902282183,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.15775788534745e-06,
+   "iterazioni": 52,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.8091464310446471,
+   2.0853706666918588,
+   4.847885287233951,
+   8.194869304294688,
+   2.726339010081153,
+   2.9600644893480923,
+   3.040613427846713,
+   3.063278611899987
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 3,
+  "lam": 0.053125,
+  "energia_ideale": -0.33911845474463165,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.787892304847219e-06,
+   "iterazioni": 53,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.5207181599552324,
+   4.1027422594945255,
+   6.653034958370158,
+   10.811774139084253,
+   2.6626846097503645,
+   2.889591545854621,
+   2.9900268598027058,
+   3.059133663457926
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 4,
+  "lam": 0.0265625,
+  "energia_ideale": -0.36538372536016434,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.7952475323853605e-06,
+   "iterazioni": 65,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.918176708878676,
+   6.87663198492744,
+   10.614352816133875,
+   17.664238224027436,
+   2.68315568471249,
+   2.8933694213007866,
+   2.982416311338298,
+   3.0614492649507543
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 5,
+  "lam": 0.01328125,
+  "energia_ideale": -0.38958724848602044,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.999561958347499e-06,
+   "iterazioni": 66,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.231738186365604,
+   9.735623712016634,
+   14.152194127006018,
+   21.832705976253116,
+   2.6852244444023476,
+   2.88226875313566,
+   2.9818440779772217,
+   3.0472996068740863
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 6,
+  "lam": 0.006640625,
+  "energia_ideale": -0.4115169379968706,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 6.876860192406298e-06,
+   "iterazioni": 52,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   5.374199199523281,
+   12.347315896007277,
+   17.290741011988164,
+   22.961527835133023,
+   2.6885819927120513,
+   2.872426960050165,
+   2.9786040460679004,
+   3.0304284343984236
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 7,
+  "lam": 0.0033203125,
+  "energia_ideale": -0.4290061598935241,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.518741267948826e-07,
+   "iterazioni": 67,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   6.260624583046522,
+   14.231285880161701,
+   19.831080492940135,
+   23.62529337194835,
+   2.6881116737865964,
+   2.864922379181817,
+   2.968238529912377,
+   3.016041741428057
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 4,
+  "d": 8,
+  "lam": 0.00166015625,
+  "energia_ideale": -0.4407666350423278,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 6.618511294576024e-06,
+   "iterazioni": 66,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   6.847603510564272,
+   15.406837898303746,
+   21.35889954217684,
+   24.054967673752166,
+   2.686263862120887,
+   2.856642886365826,
+   2.9552887432727823,
+   3.0045025160985057
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 0,
+  "lam": 0.425,
+  "energia_ideale": -0.3001556518714499,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.806072206875456e-06,
+   "iterazioni": 50,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.22532302417635003,
+   0.5521560654153078,
+   5.8574709072592634,
+   4.150171769860468,
+   7.3011482138783785,
+   2.6649384492208164,
+   3.0089562505558205,
+   3.0412948706282044,
+   3.2590080166111166,
+   3.192969646189054
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 1,
+  "lam": 0.2125,
+  "energia_ideale": -0.3116983479975607,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.885092330653151e-06,
+   "iterazioni": 69,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.4260512609992519,
+   1.0539135594575493,
+   2.9031090553957366,
+   6.252777438695032,
+   8.234533719722052,
+   2.7702186981923673,
+   2.970447246954164,
+   3.0744340159410153,
+   3.0788051626087047,
+   3.1720311408973254
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 2,
+  "lam": 0.10625,
+  "energia_ideale": -0.32402857810373986,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.809680845407343e-06,
+   "iterazioni": 68,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.6673619506479607,
+   1.5785353867125167,
+   2.9281158958590314,
+   4.2750952964626245,
+   7.087176312995359,
+   2.7433054402342254,
+   2.9459291174058366,
+   3.0489008198563945,
+   3.072432498581056,
+   3.0719067607787363
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 3,
+  "lam": 0.053125,
+  "energia_ideale": -0.3446687578620961,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.3103741142449508e-06,
+   "iterazioni": 104,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.3697953087424763,
+   3.612424066507106,
+   6.008713832422372,
+   8.103568316144822,
+   11.653671043802316,
+   2.6277019246541586,
+   2.860447635337162,
+   2.9481158994675396,
+   3.0273809627406156,
+   3.0739845210337338
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 4,
+  "lam": 0.0265625,
+  "energia_ideale": -0.37103762430988174,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.05283617566488e-06,
+   "iterazioni": 93,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.6174661430110238,
+   6.571415931510061,
+   9.386510120093956,
+   14.281737597180088,
+   19.99845149148163,
+   2.6547659502154333,
+   2.861628470457582,
+   2.958193720228785,
+   3.032742564425062,
+   3.070382840777208
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 5,
+  "lam": 0.01328125,
+  "energia_ideale": -0.39325884865579674,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.77687375502967e-06,
+   "iterazioni": 86,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   3.409421058749042,
+   8.30104209293918,
+   11.629945763679698,
+   17.16249193351125,
+   21.683197551904538,
+   2.647254338567337,
+   2.8513444252587097,
+   2.9499924219457427,
+   3.0192520801771527,
+   3.063747150287881
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 6,
+  "lam": 0.006640625,
+  "energia_ideale": -0.4150461897728271,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 6.949413267065552e-06,
+   "iterazioni": 91,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.63143859642578,
+   11.06415957141959,
+   15.207385600504834,
+   20.641648414946204,
+   24.835915199673025,
+   2.6068014247426925,
+   2.812338370524621,
+   2.9418300540110325,
+   2.999159164269202,
+   3.052599078848061
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 7,
+  "lam": 0.0033203125,
+  "energia_ideale": -0.43340709583857645,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 1.8332280138366741e-06,
+   "iterazioni": 101,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   6.480596857742614,
+   14.182452973574671,
+   18.758701104565837,
+   23.24927443516576,
+   29.564513770639234,
+   2.6411490127231825,
+   2.815078921890905,
+   2.9299213773556363,
+   2.9826998114826946,
+   3.0371282926014445
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 5,
+  "d": 8,
+  "lam": 0.00166015625,
+  "energia_ideale": -0.4460823981613587,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.744565851311222e-06,
+   "iterazioni": 68,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   7.23331217273435,
+   15.29137645376087,
+   20.05587524732541,
+   23.287553004903195,
+   28.995601862741747,
+   2.6269220243878046,
+   2.795164114768699,
+   2.9077872762660135,
+   2.9624778099584836,
+   3.0189581012736597
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 0,
+  "lam": 0.425,
+  "energia_ideale": -0.30317156622403674,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.530043421079881e-06,
+   "iterazioni": 38,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.19971987806388022,
+   0.5251062235590847,
+   5.875044908634353,
+   4.17820683417044,
+   7.176691015724686,
+   6.8437731485667905,
+   2.6250302737524716,
+   2.9853772420167735,
+   3.0327693426480575,
+   3.3320426273045225,
+   3.330914387077407,
+   3.223570512318976
+  ],
+  "scelto": true,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 1,
+  "lam": 0.2125,
+  "energia_ideale": -0.31172144987769157,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 3.1113722709363856e-06,
+   "iterazioni": 115,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.42410534636565894,
+   1.0545713771864462,
+   2.9042723423709207,
+   6.2657975793956915,
+   8.36788101545528,
+   2.8141285199900725,
+   2.7692680952605304,
+   2.9693427012277724,
+   3.0744056836964018,
+   3.0781781953824883,
+   3.174013505753415,
+   3.13803927137813
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 2,
+  "lam": 0.10625,
+  "energia_ideale": -0.3276703084339393,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.856421234744062e-06,
+   "iterazioni": 126,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.457561620998971,
+   0.8131199627501923,
+   2.1891617905397633,
+   3.439636870743863,
+   5.73610239475896,
+   7.915498431597469,
+   2.188951483300524,
+   2.6639151015591676,
+   2.945119238802442,
+   3.019885417761315,
+   3.054474846620635,
+   3.0766232905615505
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 3,
+  "lam": 0.053125,
+  "energia_ideale": -0.34970475997520756,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.088252290150422e-06,
+   "iterazioni": 97,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.0179195559152712,
+   2.731021476243697,
+   5.695356113590756,
+   7.330735911555363,
+   8.137083054755653,
+   11.628422494368593,
+   2.4177448849600776,
+   2.740767762153599,
+   2.9272607409698925,
+   2.966891262576107,
+   3.020439511105114,
+   3.075233270905944
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 4,
+  "lam": 0.0265625,
+  "energia_ideale": -0.37536562162082854,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.264361417431587e-06,
+   "iterazioni": 112,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.329082184586549,
+   5.901504366621302,
+   8.896556709310971,
+   12.487029091385828,
+   16.58668023020685,
+   20.898371455168572,
+   2.6447895671494783,
+   2.84937287102,
+   2.9378877366833165,
+   3.0142858128954,
+   3.0553456702764956,
+   3.078207580027486
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 5,
+  "lam": 0.01328125,
+  "energia_ideale": -0.3967070453389571,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.632966315616272e-06,
+   "iterazioni": 108,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   3.5707549138083037,
+   8.221204798978372,
+   11.270162562444831,
+   15.035736777932097,
+   18.385495695846263,
+   23.32285464177674,
+   2.6043052684662826,
+   2.8151052376837615,
+   2.9219335804039805,
+   2.978970516151714,
+   3.0223631078107918,
+   3.0626885188852713
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 6,
+  "lam": 0.006640625,
+  "energia_ideale": -0.4195027094918059,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.046091570790281e-06,
+   "iterazioni": 90,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.848513721360606,
+   11.063644483716402,
+   14.566311441155232,
+   17.71367482432917,
+   20.63861007987735,
+   25.159946227758887,
+   2.6158632361990435,
+   2.7969318728390977,
+   2.907633340785652,
+   2.9557218030023615,
+   3.0067547789296367,
+   3.0429030116393605
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 7,
+  "lam": 0.0033203125,
+  "energia_ideale": -0.4390953120663686,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.366151967223232e-06,
+   "iterazioni": 86,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   5.992096861731473,
+   13.214294536359365,
+   16.874798674659086,
+   19.07684613908997,
+   22.433267971220843,
+   25.895093056857046,
+   2.614045991028553,
+   2.772230205281852,
+   2.877566509616601,
+   2.921795129371613,
+   2.9797810064432158,
+   3.022821013071956
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ },
+ {
+  "n": 10,
+  "alfa": 0.425,
+  "p": 6,
+  "d": 8,
+  "lam": 0.00166015625,
+  "energia_ideale": -0.45272632836566706,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.230338301880465e-06,
+   "iterazioni": 84,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   6.645984386318443,
+   14.420796069451962,
+   17.843557263651974,
+   19.799517768417644,
+   23.32766884311291,
+   26.59362294109981,
+   2.6235125445739635,
+   2.772297132100965,
+   2.8656805344860006,
+   2.9056231417915805,
+   2.964788890090056,
+   3.0104589973543723
+  ],
+  "scelto": false,
+  "nota": "p fissato, senza scelta col modello completo"
+ }
+]

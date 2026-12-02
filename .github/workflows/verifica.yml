@@ -1,0 +1,19 @@
+# Verifica dei risultati pubblicati e prove automatiche, a ogni modifica del repository. Non servono dati.
+name: verifica
+
+on: [push, pull_request]
+
+jobs:
+  verifica:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Numeri della tesi ricalcolati dal registro (solo Python)
+        run: python verifica_risultati.py
+      - name: Librerie delle prove, alle versioni dei servizi
+        run: pip install numpy==2.2.6 scipy==1.15.3
+      - name: Prove automatiche
+        run: python -m unittest discover -s test -v

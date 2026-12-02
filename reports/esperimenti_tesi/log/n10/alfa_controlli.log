@@ -1,0 +1,7 @@
+n = 10: alfa 0.425 (tratto 0.35-0.5); con le 5 divisioni alfa uguale False, tratto uguale False; curva della regola = curva esatta in 5/5; punto medio = estremi in 24/25 parti; 298 s
+  seme 2026: alfa 0.425, pari merito [0.35, 0.4, 0.45, 0.5], massimo 0.7110, distacco +0.0127, scarto dalla curva esatta 0.0e+00
+  seme 2027: alfa 0.425, pari merito [0.35, 0.4, 0.45, 0.5], massimo 0.7110, distacco +0.0091, scarto dalla curva esatta 0.0e+00
+  seme 2028: alfa 0.45, pari merito [0.4, 0.45, 0.5], massimo 0.7110, distacco +0.0043, scarto dalla curva esatta 0.0e+00
+  seme 2029: alfa 0.425, pari merito [0.35, 0.4, 0.45, 0.5], massimo 0.7110, distacco +0.0098, scarto dalla curva esatta 0.0e+00
+  seme 2030: alfa 0.425, pari merito [0.35, 0.4, 0.45, 0.5], massimo 0.7110, distacco +0.0076, scarto dalla curva esatta 0.0e+00
+ATTENZIONE: un controllo di alfa non e' superato (dettagli nel file)

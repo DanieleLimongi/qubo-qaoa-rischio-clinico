@@ -1,0 +1,7 @@
+p 3 d 5 (lam 0.01250): criterio con 5 gruppi -0.41224 (con 3: -0.41063), A3 con 5 gruppi 76.35% (con 3: 59.85%)  42 s
+p 3 d 6 (lam 0.00625): criterio con 5 gruppi -0.41142 (con 3: -0.40975), A3 con 5 gruppi 69.95% (con 3: 56.15%)  46 s
+p 3 d 7 (lam 0.00313): criterio con 5 gruppi -0.40491 (con 3: -0.39728), A3 con 5 gruppi 37.45% (con 3: 25.95%)  47 s
+p 4 d 5 (lam 0.01250): criterio con 5 gruppi -0.41246 (con 3: -0.41069), A3 con 5 gruppi 79.35% (con 3: 63.05%)  64 s
+p 4 d 6 (lam 0.00625): criterio con 5 gruppi -0.41285 (con 3: -0.41082), A3 con 5 gruppi 85.85% (con 3: 73.80%)  64 s
+p 4 d 7 (lam 0.00313): criterio con 5 gruppi -0.40996 (con 3: -0.40520), A3 con 5 gruppi 63.25% (con 3: 49.25%)  65 s
+scelta con 5 gruppi fra le 6 coppie: p 4 d 6 (lam 0.00625), criterio -0.41285, A3 85.85%

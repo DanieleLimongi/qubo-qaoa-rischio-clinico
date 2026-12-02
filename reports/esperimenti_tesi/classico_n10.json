@@ -1,0 +1,22 @@
+{
+ "n": 10,
+ "k": 3,
+ "partenze": 200,
+ "gruppi": 120,
+ "enumerazione_ms": 0.797941999962859,
+ "energia_ottimo": -0.3883278439486362,
+ "intervallo_energie": 0.2255175819938242,
+ "greedy": {
+  "ottimo_trovato": 1.0,
+  "distacco_medio": 0.0,
+  "distacco_massimo": 0.0,
+  "millisecondi": 0.44315361500025574
+ },
+ "ricottura": {
+  "passi": 420,
+  "ottimo_trovato": 1.0,
+  "distacco_medio": 0.0,
+  "distacco_massimo": 0.0,
+  "millisecondi": 4.492754340000147
+ }
+}

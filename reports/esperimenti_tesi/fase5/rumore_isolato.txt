@@ -1,0 +1,13 @@
+n = 10, p = 4, alfa = 0.425, candidati 3; C1 lam 0.02656 (d 4), C2 lam 0.01328 (d 5)
+  senza errori, lam 0.02656: A1 22.86%  A2 3.99%  P(S*) 0.913%  posto 1  A3 100.0% (solo il piu' frequente: 99.4%)
+  senza errori, lam 0.01328: A1 4.47%  A2 8.82%  P(S*) 0.394%  posto 1  A3 100.0% (solo il piu' frequente: 84.5%)
+  con   errori, lam 0.02656: A1 24.76%  A2 2.29%  P(S*) 0.568%  posto 2  A3 99.2% (solo il piu' frequente: 33.6%)
+  con   errori, lam 0.01328: A1 11.23%  A2 3.11%  P(S*) 0.349%  posto 2  A3 100.0% (solo il piu' frequente: 40.0%)
+  controllo: (senza errori, peso di C1) = C1 e (con errori, peso di C2) = C2 delle campagne
+n = 12, p = 4, alfa = 0.4, candidati 3; C1 lam 0.02500 (d 4), C2 lam 0.01250 (d 5)
+  senza errori, lam 0.02500: A1 13.69%  A2 3.10%  P(S*) 0.425%  posto 1  A3 100.0% (solo il piu' frequente: 98.7%)
+  senza errori, lam 0.01250: A1 1.67%  A2 8.18%  P(S*) 0.137%  posto 1  A3 100.0% (solo il piu' frequente: 89.8%)
+  con   errori, lam 0.02500: A1 19.09%  A2 1.39%  P(S*) 0.265%  posto 3  A3 89.5% (solo il piu' frequente: 4.1%)
+  con   errori, lam 0.01250: A1 7.33%  A2 2.10%  P(S*) 0.154%  posto 2  A3 98.8% (solo il piu' frequente: 24.4%)
+  controllo: (senza errori, peso di C1) = C1 e (con errori, peso di C2) = C2 delle campagne
+fatto in 3 s

@@ -1,0 +1,173 @@
+"""Microservizio 4: valutazione della qualita' dei risultati (capitolo 4, indicatori).
+
+Riceve il nome del dataset preparato, la colonna dell'esito e quella dei
+gruppi, le n variabili consegnate dal LASSO nel loro ordine, k, l'ottimo del
+QUBO, il gruppo preferito dal circuito e i sottoinsiemi restituiti dal QAOA
+nelle B ripetizioni, con quante volte ciascuno. Restituisce gli indicatori che
+richiedono i dati: L1 e L2 del LASSO, Q1 del QUBO, R1 della selezione finale.
+Come gli altri servizi non conosce il dominio: le variabili sono colonne di
+numeri. L'indicatore V si calcola dal registro, il test finale una volta sola
+con /test.
+
+Le parti della validazione incrociata, l'AUC con tutte le colonne e le misure
+che dipendono solo dalle n variabili e da k restano in memoria: le esecuzioni
+che cambiano soltanto K2, K3 o il seme le riusano.
+
+    POST /valuta   gli indicatori di un'esecuzione, sull'insieme di sviluppo
+    POST /test     gruppi di variabili addestrati sullo sviluppo e misurati sul test, una volta sola
+    GET  /salute   risponde se il servizio e' attivo
+
+Avvio in locale, dalla cartella del servizio:
+    CARTELLA_DATI=../../data/processed/preparato uvicorn app:app --port 8004
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import threading
+import time
+from collections import OrderedDict
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from valuta import Riferimenti, auc, parti, test_finale, valuta
+
+CARTELLA = Path(os.environ.get("CARTELLA_DATI", "/dati"))
+SEME_PARTI = int(os.environ.get("SEME_PARTI", "2026"))
+NOME_VALIDO = re.compile(r"^[A-Za-z0-9_-]+$")
+IN_MEMORIA = 16
+
+app = FastAPI(title="Microservizio 4 - valutazione", version="1.0")
+_lucchetto = threading.Lock()
+_parti: dict[tuple, list] = {}
+_tutte: dict[tuple, tuple[float, float]] = {}
+_riferimenti: OrderedDict[tuple, Riferimenti] = OrderedDict()
+
+
+class Restituito(BaseModel):
+    variabili: list[str] = Field(description="un sottoinsieme restituito dal QAOA")
+    volte: int = Field(ge=1, description="in quante delle B ripetizioni e' stato restituito")
+
+
+class Richiesta(BaseModel):
+    dataset: str = Field("sviluppo", description="tabella preparata su cui misurare, senza estensione")
+    colonna_esito: str
+    colonna_gruppo: str | None = Field(None, description="le parti si formano per gruppo, per esempio i pazienti")
+    variabili: list[str] = Field(description="le n variabili del LASSO, nell'ordine in cui le ha consegnate")
+    k: int = Field(ge=1, description="variabili della selezione finale, meno di n")
+    ottimo: list[str] = Field(description="il gruppo di energia minima del QUBO")
+    selezione: list[str] | None = Field(None, description="le variabili scelte dal QAOA, nessuna se non ne ha scelte")
+    preferito: list[str] | None = Field(None, description="il gruppo piu' probabile secondo il circuito")
+    selezioni: list[Restituito] | None = Field(None, description="i sottoinsiemi restituiti nelle B ripetizioni, "
+                                                                "per R1")
+
+
+class RichiestaTest(BaseModel):
+    sviluppo: str = Field("sviluppo", description="tabella su cui si addestra")
+    test: str = Field("test", description="tabella su cui si misura, usata una volta sola")
+    colonna_esito: str
+    insiemi: dict[str, list[str]] = Field(description="i gruppi di variabili da valutare, con un nome")
+
+
+@lru_cache(maxsize=4)
+def leggi(nome: str) -> pd.DataFrame:
+    return pd.read_parquet(CARTELLA / f"{nome}.parquet")
+
+
+def tabella(nome: str) -> pd.DataFrame:
+    if not NOME_VALIDO.match(nome):
+        raise HTTPException(422, f"nome del dataset non valido: {nome}")
+    if not (CARTELLA / f"{nome}.parquet").exists():
+        raise HTTPException(404, f"dataset '{nome}' non trovato")
+    return leggi(nome)
+
+
+def esito_binario(d: pd.DataFrame, colonna: str) -> np.ndarray:
+    if colonna not in d.columns:
+        raise HTTPException(422, f"colonna '{colonna}' non presente nel dataset")
+    valori = np.sort(d[colonna].dropna().unique())
+    if len(valori) != 2:
+        raise HTTPException(422, f"l'esito deve avere esattamente due valori, ne ha {len(valori)}")
+    return (d[colonna].to_numpy() == valori[1]).astype(int)
+
+
+def colonne(d: pd.DataFrame, nomi: list[str], escluse: set) -> np.ndarray:
+    mancanti = [v for v in nomi if v not in d.columns or v in escluse]
+    if mancanti:
+        raise HTTPException(422, f"variabili non presenti fra le colonne candidate: {', '.join(mancanti)}")
+    X = np.ascontiguousarray(d[nomi].to_numpy(dtype=float))
+    if np.isnan(X).any():
+        raise HTTPException(422, "il dataset contiene valori mancanti: vanno completati nella preparazione")
+    return X
+
+
+def controlla_gruppo(nome: str, gruppo: list[str] | None, variabili: list[str], k: int) -> None:
+    if gruppo is None:
+        return
+    if len(set(gruppo)) != len(gruppo) or len(gruppo) != k:
+        raise HTTPException(422, f"{nome}: servono {k} variabili diverse, ne sono arrivate {len(gruppo)}")
+    fuori = [v for v in gruppo if v not in variabili]
+    if fuori:
+        raise HTTPException(422, f"{nome}: {', '.join(fuori)} non e' fra le variabili del LASSO")
+
+
+@app.get("/salute")
+def salute() -> dict:
+    return {"stato": "attivo"}
+
+
+@app.post("/valuta")
+def valuta_esecuzione(r: Richiesta) -> dict:
+    t0 = time.time()
+    d = tabella(r.dataset)
+    y = esito_binario(d, r.colonna_esito)
+    if r.colonna_gruppo is not None and r.colonna_gruppo not in d.columns:
+        raise HTTPException(422, f"colonna '{r.colonna_gruppo}' non presente nel dataset")
+    n = len(r.variabili)
+    if len(set(r.variabili)) != n:
+        raise HTTPException(422, "le variabili del LASSO contengono doppioni")
+    if not 1 <= r.k < n:
+        raise HTTPException(422, f"k = {r.k} deve essere almeno 1 e minore di n = {n}")
+    for nome, gruppo in (("ottimo", r.ottimo), ("selezione", r.selezione), ("preferito", r.preferito),
+                         *(("selezioni", s.variabili) for s in r.selezioni or [])):
+        controlla_gruppo(nome, gruppo, r.variabili, r.k)
+    escluse = {r.colonna_esito, r.colonna_gruppo}
+    X = colonne(d, r.variabili, escluse)
+
+    base = (r.dataset, r.colonna_esito, r.colonna_gruppo)
+    chiave = base + (tuple(r.variabili), r.k)
+    with _lucchetto:   # un calcolo alla volta: le richieste uguali aspettano e riusano il risultato
+        riusato = chiave in _riferimenti
+        if base not in _parti:
+            gruppi = None if r.colonna_gruppo is None else d[r.colonna_gruppo].to_numpy()
+            _parti[base] = parti(y, gruppi, SEME_PARTI)
+        if base not in _tutte:
+            candidate = [c for c in d.columns if c not in escluse]
+            _tutte[base] = auc(colonne(d, candidate, escluse), y, _parti[base])
+        if not riusato:
+            _riferimenti[chiave] = Riferimenti(X, y, _parti[base], r.variabili, r.k, SEME_PARTI)
+            while len(_riferimenti) > IN_MEMORIA:
+                _riferimenti.popitem(last=False)
+        _riferimenti.move_to_end(chiave)
+        esito = valuta(_riferimenti[chiave], _tutte[base], r.ottimo, r.selezione, r.preferito,
+                       None if r.selezioni is None else [(s.variabili, s.volte) for s in r.selezioni])
+    return esito | dict(riusato=riusato, secondi=round(time.time() - t0, 3))
+
+
+@app.post("/test")
+def test(r: RichiestaTest) -> dict:
+    t0 = time.time()
+    s, t = tabella(r.sviluppo), tabella(r.test)
+    if not r.insiemi:
+        raise HTTPException(422, "nessun gruppo di variabili da valutare")
+    y_s, y_t = esito_binario(s, r.colonna_esito), esito_binario(t, r.colonna_esito)
+    escluse = {r.colonna_esito}
+    risultati = {nome: test_finale(colonne(s, v, escluse), y_s, colonne(t, v, escluse), y_t) | dict(variabili=v)
+                 for nome, v in r.insiemi.items()}
+    return dict(insiemi=risultati, righe_sviluppo=len(s), righe_test=len(t), secondi=round(time.time() - t0, 1))

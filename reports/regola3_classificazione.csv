@@ -1,0 +1,134 @@
+itemid,label,source_table,category,coverage_pct,tipo,regola3,base,livello,motivo
+50868,Anion Gap,labevents,Chemistry,97.92,numerico,entra,,,osservazione del paziente (livello 1-2)
+50882,Bicarbonate,labevents,Chemistry,98.02,numerico,entra,,,osservazione del paziente (livello 1-2)
+50893,"Calcium, Total",labevents,Chemistry,90.37,numerico,entra,,,osservazione del paziente (livello 1-2)
+50902,Chloride,labevents,Chemistry,98.08,numerico,entra,,,osservazione del paziente (livello 1-2)
+50912,Creatinine,labevents,Chemistry,98.05,numerico,entra,,,osservazione del paziente (livello 1-2)
+50931,Glucose,labevents,Chemistry,97.65,numerico,entra,,,osservazione del paziente (livello 1-2)
+50960,Magnesium,labevents,Chemistry,94.84,numerico,entra,,,osservazione del paziente (livello 1-2)
+50970,Phosphate,labevents,Chemistry,91.2,numerico,entra,,,osservazione del paziente (livello 1-2)
+50971,Potassium,labevents,Chemistry,98.02,numerico,entra,,,osservazione del paziente (livello 1-2)
+50983,Sodium,labevents,Chemistry,98.09,numerico,entra,,,osservazione del paziente (livello 1-2)
+51006,Urea Nitrogen,labevents,Chemistry,98.04,numerico,entra,,,osservazione del paziente (livello 1-2)
+51221,Hematocrit,labevents,Hematology,97.82,numerico,entra,,,osservazione del paziente (livello 1-2)
+51222,Hemoglobin,labevents,Hematology,97.64,numerico,entra,,,osservazione del paziente (livello 1-2)
+51237,INR(PT),labevents,Hematology,83.65,numerico,entra,,,osservazione del paziente (livello 1-2)
+51248,MCH,labevents,Hematology,97.61,numerico,entra,,,osservazione del paziente (livello 1-2)
+51249,MCHC,labevents,Hematology,97.61,numerico,entra,,,osservazione del paziente (livello 1-2)
+51250,MCV,labevents,Hematology,97.63,numerico,entra,,,osservazione del paziente (livello 1-2)
+51265,Platelet Count,labevents,Hematology,97.65,numerico,entra,,,osservazione del paziente (livello 1-2)
+51274,PT,labevents,Hematology,83.65,numerico,entra,,,osservazione del paziente (livello 1-2)
+51275,PTT,labevents,Hematology,82.94,numerico,entra,,,osservazione del paziente (livello 1-2)
+51277,RDW,labevents,Hematology,97.56,numerico,entra,,,osservazione del paziente (livello 1-2)
+51279,Red Blood Cells,labevents,Hematology,97.63,numerico,entra,,,osservazione del paziente (livello 1-2)
+51301,White Blood Cells,labevents,Hematology,97.64,numerico,entra,,,osservazione del paziente (livello 1-2)
+220228,Hemoglobin,chartevents,Labs,97.75,numerico,entra,,,osservazione del paziente (livello 1-2)
+220545,Hematocrit (serum),chartevents,Labs,97.89,numerico,entra,,,osservazione del paziente (livello 1-2)
+220546,WBC,chartevents,Labs,97.7,numerico,entra,,,osservazione del paziente (livello 1-2)
+220602,Chloride (serum),chartevents,Labs,98.23,numerico,entra,,,osservazione del paziente (livello 1-2)
+220615,Creatinine (serum),chartevents,Labs,98.2,numerico,entra,,,osservazione del paziente (livello 1-2)
+220621,Glucose (serum),chartevents,Labs,97.79,numerico,entra,,,osservazione del paziente (livello 1-2)
+220635,Magnesium,chartevents,Labs,94.99,numerico,entra,,,osservazione del paziente (livello 1-2)
+220645,Sodium (serum),chartevents,Labs,98.24,numerico,entra,,,osservazione del paziente (livello 1-2)
+225624,BUN,chartevents,Labs,98.19,numerico,entra,,,osservazione del paziente (livello 1-2)
+225625,Calcium non-ionized,chartevents,Labs,90.51,numerico,entra,,,osservazione del paziente (livello 1-2)
+225677,Phosphorous,chartevents,Labs,91.34,numerico,entra,,,osservazione del paziente (livello 1-2)
+227073,Anion gap,chartevents,Labs,98.08,numerico,entra,,,osservazione del paziente (livello 1-2)
+227442,Potassium (serum),chartevents,Labs,98.18,numerico,entra,,,osservazione del paziente (livello 1-2)
+227443,HCO3 (serum),chartevents,Labs,98.18,numerico,entra,,,osservazione del paziente (livello 1-2)
+227457,Platelet Count,chartevents,Labs,97.72,numerico,entra,,,osservazione del paziente (livello 1-2)
+227465,Prothrombin time,chartevents,Labs,83.83,numerico,entra,,,osservazione del paziente (livello 1-2)
+227466,PTT,chartevents,Labs,83.11,numerico,entra,,,osservazione del paziente (livello 1-2)
+227467,INR,chartevents,Labs,83.83,numerico,entra,,,osservazione del paziente (livello 1-2)
+220739,GCS - Eye Opening,chartevents,Neurological,99.86,numerico,entra,,,osservazione del paziente (livello 1-2)
+223900,GCS - Verbal Response,chartevents,Neurological,99.85,numerico,entra,,,osservazione del paziente (livello 1-2)
+223901,GCS - Motor Response,chartevents,Neurological,99.84,numerico,entra,,,osservazione del paziente (livello 1-2)
+228096,Richmond-RAS Scale,chartevents,Pain/Sedation,89.08,numerico,entra,,,osservazione del paziente (livello 1-2)
+220210,Respiratory Rate,chartevents,Respiratory,99.69,numerico,entra,,,osservazione del paziente (livello 1-2)
+220277,O2 saturation pulseoxymetry,chartevents,Respiratory,99.87,numerico,entra,,,osservazione del paziente (livello 1-2)
+227341,History of falling (within 3 mnths),chartevents,Restraint/Support Systems,96.37,numerico,entra,,,osservazione del paziente (livello 1-2)
+227342,Secondary diagnosis,chartevents,Restraint/Support Systems,96.68,numerico,entra,,,osservazione del paziente (livello 1-2)
+227343,Ambulatory aid,chartevents,Restraint/Support Systems,96.72,numerico,entra,,,osservazione del paziente (livello 1-2)
+227345,Gait/Transferring,chartevents,Restraint/Support Systems,96.73,numerico,entra,,,osservazione del paziente (livello 1-2)
+227346,Mental status,chartevents,Restraint/Support Systems,96.61,numerico,entra,,,osservazione del paziente (livello 1-2)
+220045,Heart Rate,chartevents,Routine Vital Signs,99.89,numerico,entra,,,osservazione del paziente (livello 1-2)
+220179,Non Invasive Blood Pressure systolic,chartevents,Routine Vital Signs,89.58,numerico,entra,,,osservazione del paziente (livello 1-2)
+220180,Non Invasive Blood Pressure diastolic,chartevents,Routine Vital Signs,89.57,numerico,entra,,,osservazione del paziente (livello 1-2)
+220181,Non Invasive Blood Pressure mean,chartevents,Routine Vital Signs,89.59,numerico,entra,,,osservazione del paziente (livello 1-2)
+223761,Temperature Fahrenheit,chartevents,Routine Vital Signs,92.84,numerico,entra,,,osservazione del paziente (livello 1-2)
+224054,Braden Sensory Perception,chartevents,Skin - Assessment,99.49,numerico,entra,,,osservazione del paziente (livello 1-2)
+224055,Braden Moisture,chartevents,Skin - Assessment,99.49,numerico,entra,,,osservazione del paziente (livello 1-2)
+224056,Braden Activity,chartevents,Skin - Assessment,99.47,numerico,entra,,,osservazione del paziente (livello 1-2)
+224057,Braden Mobility,chartevents,Skin - Assessment,99.48,numerico,entra,,,osservazione del paziente (livello 1-2)
+224058,Braden Nutrition,chartevents,Skin - Assessment,99.47,numerico,entra,,,osservazione del paziente (livello 1-2)
+224059,Braden Friction/Shear,chartevents,Skin - Assessment,99.44,numerico,entra,,,osservazione del paziente (livello 1-2)
+223976,RUE Color,chartevents,Cardiovascular,86.45,testuale,entra,,,osservazione del paziente (livello 1-2)
+223979,RLE Color,chartevents,Cardiovascular,86.96,testuale,entra,,,osservazione del paziente (livello 1-2)
+223982,LUE Color,chartevents,Cardiovascular,86.37,testuale,entra,,,osservazione del paziente (livello 1-2)
+223983,LLE Color,chartevents,Cardiovascular,86.85,testuale,entra,,,osservazione del paziente (livello 1-2)
+224767,RUE Temp,chartevents,Cardiovascular,86.84,testuale,entra,,,osservazione del paziente (livello 1-2)
+224769,LUE Temp,chartevents,Cardiovascular,86.76,testuale,entra,,,osservazione del paziente (livello 1-2)
+224771,RLE Temp,chartevents,Cardiovascular,87.41,testuale,entra,,,osservazione del paziente (livello 1-2)
+224773,LLE Temp,chartevents,Cardiovascular,87.29,testuale,entra,,,osservazione del paziente (livello 1-2)
+223934,Dorsal PedPulse R,chartevents,Cardiovascular (Pulses),98.34,testuale,entra,,,osservazione del paziente (livello 1-2)
+223935,PostTib. Pulses R,chartevents,Cardiovascular (Pulses),89.08,testuale,entra,,,osservazione del paziente (livello 1-2)
+223943,Dorsal PedPulse L,chartevents,Cardiovascular (Pulses),98.32,testuale,entra,,,osservazione del paziente (livello 1-2)
+223947,PostTib. Pulses L,chartevents,Cardiovascular (Pulses),88.99,testuale,entra,,,osservazione del paziente (livello 1-2)
+223951,Capillary Refill R,chartevents,Cardiovascular (Pulses),81.43,testuale,entra,,,osservazione del paziente (livello 1-2)
+224308,Capillary Refill L,chartevents,Cardiovascular (Pulses),81.17,testuale,entra,,,osservazione del paziente (livello 1-2)
+223999,Oral Cavity,chartevents,GI/GU,99.37,testuale,entra,,,osservazione del paziente (livello 1-2)
+224003,Abdominal Assessment,chartevents,GI/GU,99.63,testuale,entra,,,osservazione del paziente (livello 1-2)
+224004,Bowel Sounds,chartevents,GI/GU,99.43,testuale,entra,,,osservazione del paziente (livello 1-2)
+224016,Urine Color,chartevents,GI/GU,93.73,testuale,entra,,,osservazione del paziente (livello 1-2)
+224876,Urine Appearance,chartevents,GI/GU,92.28,testuale,entra,,,osservazione del paziente (livello 1-2)
+223907,Pupil Size Right,chartevents,Neurological,89.88,testuale,entra,,,osservazione del paziente (livello 1-2)
+224733,Pupil Size Left,chartevents,Neurological,89.84,testuale,entra,,,osservazione del paziente (livello 1-2)
+227121,Pupil Response Right,chartevents,Neurological,89.45,testuale,entra,,,osservazione del paziente (livello 1-2)
+227288,Pupil Response Left,chartevents,Neurological,89.39,testuale,entra,,,osservazione del paziente (livello 1-2)
+223781,Pain Present,chartevents,Pain/Sedation,95.12,testuale,entra,,,osservazione del paziente (livello 1-2)
+223783,Pain Location,chartevents,Pain/Sedation,87.67,testuale,entra,,,osservazione del paziente (livello 1-2)
+223794,Pain Level Acceptable,chartevents,Pain/Sedation,80.99,testuale,entra,,,osservazione del paziente (livello 1-2)
+223986,RUL Lung Sounds,chartevents,Pulmonary,99.72,testuale,entra,,,osservazione del paziente (livello 1-2)
+223987,RLL Lung Sounds,chartevents,Pulmonary,99.67,testuale,entra,,,osservazione del paziente (livello 1-2)
+223988,LUL Lung Sounds,chartevents,Pulmonary,99.71,testuale,entra,,,osservazione del paziente (livello 1-2)
+223989,LLL Lung Sounds,chartevents,Pulmonary,99.66,testuale,entra,,,osservazione del paziente (livello 1-2)
+223991,Cough Effort,chartevents,Pulmonary,93.05,testuale,entra,,,osservazione del paziente (livello 1-2)
+220048,Heart Rhythm,chartevents,Routine Vital Signs,99.54,testuale,entra,,,osservazione del paziente (livello 1-2)
+224650,Ectopy Type 1,chartevents,Routine Vital Signs,96.58,testuale,entra,,,osservazione del paziente (livello 1-2)
+224026,Skin Integrity,chartevents,Skin - Assessment,99.6,testuale,entra,,,osservazione del paziente (livello 1-2)
+224027,Skin Temperature,chartevents,Skin - Assessment,99.58,testuale,entra,,,osservazione del paziente (livello 1-2)
+224028,Skin Color,chartevents,Skin - Assessment,99.47,testuale,entra,,,osservazione del paziente (livello 1-2)
+224860,Skin Condition,chartevents,Skin - Assessment,99.56,testuale,entra,,,osservazione del paziente (livello 1-2)
+224031,Edema Location,chartevents,Skin - Incisions,98.03,testuale,entra,,,osservazione del paziente (livello 1-2)
+220046,Heart rate Alarm - High,chartevents,Alarms,99.57,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+220047,Heart Rate Alarm - Low,chartevents,Alarms,99.58,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+223751,Non-Invasive Blood Pressure Alarm - High,chartevents,Alarms,85.77,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+223752,Non-Invasive Blood Pressure Alarm - Low,chartevents,Alarms,85.76,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+223769,O2 Saturation Pulseoxymetry Alarm - High,chartevents,Alarms,99.45,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+223770,O2 Saturation Pulseoxymetry Alarm - Low,chartevents,Alarms,99.53,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+224161,Resp Alarm - High,chartevents,Alarms,99.38,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+224162,Resp Alarm - Low,chartevents,Alarms,99.37,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+224168,Parameters Checked,chartevents,Alarms,99.54,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+224641,Alarms On,chartevents,Alarms,99.82,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+226253,SpO2 Desat Limit,chartevents,Alarms,98.92,numerico,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+227240,NBP Alarm Source,chartevents,Alarms,85.52,testuale,esce,categoria MIMIC,4.0,impostazione o stato del monitor
+224080,Head of Bed,chartevents,Treatments,99.83,testuale,esce,categoria MIMIC,4.0,attivita' o presidio registrato fra i trattamenti
+224082,Turn,chartevents,Treatments,99.68,testuale,esce,categoria MIMIC,4.0,attivita' o presidio registrato fra i trattamenti
+224086,Activity Tolerance,chartevents,Treatments,99.36,testuale,esce,categoria MIMIC,4.0,attivita' o presidio registrato fra i trattamenti
+224089,Anti Embolic Device,chartevents,Treatments,85.74,testuale,esce,categoria MIMIC,3.0,attivita' o presidio registrato fra i trattamenti
+224093,Position,chartevents,Treatments,98.72,testuale,esce,categoria MIMIC,4.0,attivita' o presidio registrato fra i trattamenti
+228299,Goal Richmond-RAS Scale,chartevents,Pain/Sedation,81.47,numerico,esce,definizione,4.0,obiettivo di sedazione prescritto
+227344,IV/Saline lock,chartevents,Restraint/Support Systems,96.73,numerico,esce,definizione,3.0,accesso venoso: dispositivo
+224001,Diet Type,chartevents,GI/GU,98.71,testuale,esce,definizione,4.0,dieta: prescrizione
+224015,Urine Source,chartevents,GI/GU,98.99,testuale,esce,definizione,3.0,modalita' di raccolta delle urine: cateteri e presidi
+223792,Pain Management,chartevents,Pain/Sedation,80.47,testuale,esce,definizione,3.0,gestione del dolore: trattamenti somministrati
+226732,O2 Delivery Device(s),chartevents,Respiratory,98.49,testuale,esce,definizione,3.0,dispositivo per l'ossigeno
+224023,Support Systems,chartevents,Restraint/Support Systems,82.22,testuale,esce,definizione,,"rete di supporto: caratteristica sociale, esclusa come i campi socio-economici"
+224072,Education Learner,chartevents,Restraint/Support Systems,87.29,testuale,esce,definizione,4.0,educazione del paziente: attivita' del personale
+224073,Education Topic,chartevents,Restraint/Support Systems,87.05,testuale,esce,definizione,4.0,educazione del paziente: attivita' del personale
+224076,Education Barrier,chartevents,Restraint/Support Systems,86.82,testuale,esce,definizione,4.0,educazione del paziente: attivita' del personale
+224077,Education Method,chartevents,Restraint/Support Systems,86.73,testuale,esce,definizione,4.0,educazione del paziente: attivita' del personale
+224079,Education Response,chartevents,Restraint/Support Systems,86.52,testuale,esce,definizione,4.0,educazione del paziente: attivita' del personale
+227944,Side Rails,chartevents,Restraint/Support Systems,94.64,testuale,esce,definizione,4.0,spondine: misura di sicurezza del personale
+227969,Safety Measures,chartevents,Restraint/Support Systems,94.49,testuale,esce,definizione,4.0,misure di sicurezza: attivita' del personale
+224642,Temperature Site,chartevents,Routine Vital Signs,98.9,testuale,esce,definizione,4.0,sede di misura della temperatura: dato sulla registrazione

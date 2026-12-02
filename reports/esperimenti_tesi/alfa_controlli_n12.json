@@ -1,0 +1,334 @@
+{
+ "n": 12,
+ "alfa": 0.4,
+ "tratto": [
+  0.35,
+  0.45
+ ],
+ "semi_parti": [
+  2026,
+  2027,
+  2028,
+  2029,
+  2030
+ ],
+ "stesso_alfa": false,
+ "stesso_tratto": false,
+ "curve_esatte": 5,
+ "divisioni_totali": 5,
+ "parti": 25,
+ "parti_con_punto_medio_uguale": 24,
+ "fuori": [
+  {
+   "seme": 2028,
+   "parte": 0
+  }
+ ],
+ "divisioni": [
+  {
+   "seme": 2026,
+   "alfa": 0.4,
+   "pari_merito": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "centro_come_estremi": true,
+   "massimo": 0.7110227551884998,
+   "distacco": 0.006066910357205857,
+   "scarto_dalla_curva_esatta": 0.0,
+   "curva_esatta": true,
+   "parti": [
+    {
+     "parte": 0,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 1,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 2,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 3,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 4,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    }
+   ]
+  },
+  {
+   "seme": 2027,
+   "alfa": 0.4,
+   "pari_merito": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "centro_come_estremi": true,
+   "massimo": 0.7109868417525108,
+   "distacco": 0.003014869895497041,
+   "scarto_dalla_curva_esatta": 0.0,
+   "curva_esatta": true,
+   "parti": [
+    {
+     "parte": 0,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 1,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 2,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 3,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 4,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    }
+   ]
+  },
+  {
+   "seme": 2028,
+   "alfa": 0.425,
+   "pari_merito": [
+    0.4,
+    0.45
+   ],
+   "centro_come_estremi": true,
+   "massimo": 0.7109951773876249,
+   "distacco": 0.003027499249364074,
+   "scarto_dalla_curva_esatta": 0.0,
+   "curva_esatta": true,
+   "parti": [
+    {
+     "parte": 0,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": false
+    },
+    {
+     "parte": 1,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 2,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 3,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 4,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    }
+   ]
+  },
+  {
+   "seme": 2029,
+   "alfa": 0.4,
+   "pari_merito": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "centro_come_estremi": true,
+   "massimo": 0.7110132259968872,
+   "distacco": 0.005992203829921716,
+   "scarto_dalla_curva_esatta": 0.0,
+   "curva_esatta": true,
+   "parti": [
+    {
+     "parte": 0,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 1,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 2,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 3,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 4,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    }
+   ]
+  },
+  {
+   "seme": 2030,
+   "alfa": 0.4,
+   "pari_merito": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "centro_come_estremi": true,
+   "massimo": 0.7109983137611083,
+   "distacco": 0.006085889681112233,
+   "scarto_dalla_curva_esatta": 0.0,
+   "curva_esatta": true,
+   "parti": [
+    {
+     "parte": 0,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 1,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 2,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 3,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    },
+    {
+     "parte": 4,
+     "gruppo_al_punto_medio": [
+      "max_220739",
+      "max_224057",
+      "mean_220210"
+     ],
+     "uguale_agli_estremi": true
+    }
+   ]
+  }
+ ],
+ "secondi": 320.15938925743103
+}

@@ -1,0 +1,49 @@
+[
+ {
+  "n": 10,
+  "indice": 0,
+  "campagna": "C4",
+  "permutazione": "C2",
+  "p": 4,
+  "d": 5,
+  "lam": 0.01328125,
+  "schema": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "intensita_cz": 0.002,
+  "fattore": 0.5123760788199414,
+  "secondi": 3.5614047050476074,
+  "A1": 0.08658942872004802,
+  "p_ottimo": 0.04289675546474248,
+  "A2xG": 5.147610655769098,
+  "posto": 2,
+  "A3": 1.0,
+  "A3_stretto": 0.4615,
+  "gruppi_scelti": 1,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 2000
+  },
+  "candidati": 3,
+  "misure": 100000,
+  "auc_attesa": 0.7110226743358135,
+  "P_ottimo": 0.0037144055496356495,
+  "ripetizioni": 2000,
+  "successi": 2000,
+  "wilson_A3": [
+   0.9980829527187469,
+   0.9999999999999998
+  ],
+  "distacco_medio": 0.0,
+  "distacco_relativo": 0.0
+ }
+]

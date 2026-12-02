@@ -1,0 +1,19 @@
+censimento di sviluppo: 59417 permanenze, 3547 codici nella finestra; soglia 47534 permanenze (80%)
+controllo: conteggi uguali alla query 44 per 136 codici su 136
+codice misto 223791: righe 48405 (81.47%), con valore numerico 42110 (70.87%): ramo numerico, sotto la soglia, escluso come prima
+
+regola 2 dal solo censimento di sviluppo: 133 codici; elenco usato nella pipeline: 133
+codici nuovi che passerebbero la soglia: 0; codici usati che non la passerebbero: 0; codici misti (numerici sotto soglia): 1
+testuali con valori numerici nello sviluppo: 0
+
+codici piu' vicini alla soglia senza superarla (sviluppo, storetime, righe qualunque):
+  224000 chartevents  79.51%
+  224879 chartevents  78.93%
+  228298 chartevents  78.22%
+  226168 chartevents  78.03%
+  228305 chartevents  77.21%
+  223992 chartevents  77.07%
+  225054 chartevents  76.99%
+  228332 chartevents  76.47%
+
+CODICI CHE CAMBIANO DECISIONE: 0

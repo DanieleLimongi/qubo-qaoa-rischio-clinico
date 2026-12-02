@@ -1,0 +1,61 @@
+{
+ "valuta": {
+  "n": 12,
+  "k": 3,
+  "lasso": {
+   "auc_n": {
+    "media": 0.7587581853279405,
+    "sd": 0.003983542685706071
+   },
+   "auc_tutte": {
+    "media": 0.7933453539185873,
+    "sd": 0.004246175235568015
+   },
+   "perdita": 0.03458716859064681
+  },
+  "qubo": {
+   "auc_ottimo": {
+    "media": 0.7110226743358135,
+    "sd": 0.00364595722795831
+   },
+   "prime_lasso": [
+    "max_220739",
+    "max_224057",
+    "max_224054"
+   ],
+   "auc_prime_lasso": {
+    "media": 0.6937881108247332,
+    "sd": 0.00415169908567885
+   },
+   "da_prime_lasso": 0.017234563511080214
+  },
+  "sottoinsiemi": {
+   "possibili": 220,
+   "valutati": 220,
+   "minimo": 0.6044526602853438,
+   "mediana": 0.6847853919501676,
+   "massimo": 0.7110226743358135
+  },
+  "selezione": {
+   "auc": {
+    "media": 0.7110226743358135,
+    "sd": 0.00364595722795831
+   },
+   "percentile": 0.9954545454545455,
+   "da_n": -0.04773551099212703,
+   "da_ottimo": 0.0,
+   "da_prime_lasso": 0.017234563511080214
+  },
+  "preferito": null,
+  "restituiti": null,
+  "riusato": false,
+  "secondi": 42.091
+ },
+ "caso": {
+  "A3": 0.0145,
+  "A3_stretto": 0.005,
+  "gruppi_validi": 220,
+  "candidati": 3,
+  "teorico": 0.013636363636363636
+ }
+}

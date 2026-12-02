@@ -1,0 +1,42 @@
+sviluppo: 59417 permanenze, 43402 pazienti; 5 parti esterne (seme 2026); 2 processi insieme; memoria libera 5335 MB
+parte 0: 328 colonne, 139 s; n=5 alfa 0.35 S* 0.7083 T 0.6922; n=10 alfa 0.425 S* 0.7083 T 0.6922; n=12 alfa 0.425 S* 0.7083 T 0.6922
+parte 1: 329 colonne, 184 s; n=5 alfa 0.35 S* 0.7088 T 0.6928; n=10 alfa 0.325 S* 0.7088 T 0.6928; n=12 alfa 0.425 S* 0.7088 T 0.6928
+parte 2: 327 colonne, 203 s; n=5 alfa 0.325 S* 0.7073 T 0.6888; n=10 alfa 0.425 S* 0.7073 T 0.6888; n=12 alfa 0.425 S* 0.7073 T 0.6888
+parte 3: 326 colonne, 164 s; n=5 alfa 0.35 S* 0.7142 T 0.6936; n=10 alfa 0.425 S* 0.7142 T 0.6936; n=12 alfa 0.425 S* 0.7142 T 0.6936
+parte 4: 324 colonne, 199 s; n=5 alfa 0.35 S* 0.7165 T 0.7014; n=10 alfa 0.45 S* 0.7165 T 0.7014; n=12 alfa 0.425 S* 0.7165 T 0.7014
+memoria libera minima durante il calcolo: 3621 MB
+
+AUC media sulle 5 parti: annidata (tutto rifatto sulle 4 parti) contro campagne (non annidata)
+tutte le colonne: annidata 0.7934  campagne 0.7933
+n = 5: LASSO annidata 0.7231 campagne 0.7231 | S* annidata 0.7110 campagne 0.7110 | T^L_k annidata 0.6938 campagne 0.6938 | alfa 0,4 annidata 0.7110
+        S* - T^L_k annidata +0.0172 (per parte +0.0161, +0.0160, +0.0184, +0.0205, +0.0151; positiva in 5/5) campagne +0.0172
+        alfa per parte [0.35, 0.35, 0.325, 0.35, 0.35]; S* uguale a quello delle campagne in 5/5 parti, T^L_k in 5/5; con alfa 0,4 lo stesso gruppo della taratura in 5/5; variabili del LASSO in comune con le campagne [5, 5, 5, 5, 5] su 5
+n = 10: LASSO annidata 0.7394 campagne 0.7410 | S* annidata 0.7110 campagne 0.7110 | T^L_k annidata 0.6938 campagne 0.6938 | alfa 0,4 annidata 0.7078
+        S* - T^L_k annidata +0.0172 (per parte +0.0161, +0.0160, +0.0184, +0.0205, +0.0151; positiva in 5/5) campagne +0.0172
+        alfa per parte [0.425, 0.325, 0.425, 0.425, 0.45]; S* uguale a quello delle campagne in 5/5 parti, T^L_k in 5/5; con alfa 0,4 lo stesso gruppo della taratura in 4/5; variabili del LASSO in comune con le campagne [10, 8, 10, 9, 10] su 10
+n = 12: LASSO annidata 0.7543 campagne 0.7588 | S* annidata 0.7110 campagne 0.7110 | T^L_k annidata 0.6938 campagne 0.6938 | alfa 0,4 annidata 0.7110
+        S* - T^L_k annidata +0.0172 (per parte +0.0161, +0.0160, +0.0184, +0.0205, +0.0151; positiva in 5/5) campagne +0.0172
+        alfa per parte [0.425, 0.425, 0.425, 0.425, 0.425]; S* uguale a quello delle campagne in 5/5 parti, T^L_k in 5/5; con alfa 0,4 lo stesso gruppo della taratura in 5/5; variabili del LASSO in comune con le campagne [11, 11, 12, 12, 12] su 12
+
+n = 5, gruppi scelti per parte:
+  parte 0: alfa 0.35 (pari merito 0.3-0.4) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 1: alfa 0.35 (pari merito 0.3-0.4) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 2: alfa 0.325 (pari merito 0.3-0.35) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 3: alfa 0.35 (pari merito 0.3-0.4) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 4: alfa 0.35 (pari merito 0.3-0.4) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+
+n = 10, gruppi scelti per parte:
+  parte 0: alfa 0.425 (pari merito 0.35-0.5) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 1: alfa 0.325 (pari merito 0.3-0.35) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 2: alfa 0.425 (pari merito 0.4-0.45) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 3: alfa 0.425 (pari merito 0.4-0.45) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 4: alfa 0.45 (pari merito 0.4-0.5) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+
+n = 12, gruppi scelti per parte:
+  parte 0: alfa 0.425 (pari merito 0.35-0.5) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 1: alfa 0.425 (pari merito 0.4-0.45) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 2: alfa 0.425 (pari merito 0.4-0.45) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 3: alfa 0.425 (pari merito 0.4-0.45) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+  parte 4: alfa 0.425 (pari merito 0.4-0.45) S* ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)'] | T^L_k ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Braden Sensory Perception (max)']
+
+tempo 542 s, 2 processi

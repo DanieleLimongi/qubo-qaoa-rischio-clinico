@@ -1,0 +1,11 @@
+d = 0: 9 s
+d = 1: 13 s
+d = 2: 18 s
+d = 3: 22 s
+d = 4: 27 s
+d = 5: 32 s
+d = 6: 36 s
+d = 7: 40 s
+d = 8: 44 s
+n = 10: angoli pronti in 44 s; ricerche non arrivate al gradiente 1e-5: 0 su 54 []
+n = 10: 54 coppie di angoli; disposizione sul chip dal primo circuito [126, 125, 127, 124, 123, 117, 136, 143, 144, 145], qubit attivi 10; 48 s

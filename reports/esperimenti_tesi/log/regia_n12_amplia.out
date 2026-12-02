@@ -1,0 +1,16 @@
+[16:54] n = 12, secondo tempo (controlli di alfa, C3, C4): alfa_controlli c3 errori_unisci c4_controllo c4 auc riassunto
+[16:54] memoria libera 5937 MB: fino a 1 processi insieme, 16 fili ciascuno
+[16:54] stima: circa 16 min (si aggiorna strada facendo)
+[17:00] n = 12: alfa_controlli fatta in 5 min · trascorsi 5 min · mancano circa 10 min
+[17:01]   c3: 2/9 permutazioni · mancano circa 4 min per questa fase, 9 min in tutto
+[17:02]   c3: 4/9 permutazioni · mancano circa 3 min per questa fase, 8 min in tutto
+[17:03]   c3: 7/9 permutazioni · mancano circa meno di 1 min per questa fase, 6 min in tutto
+[17:03] n = 12: c3 fatta in 4 min · trascorsi 9 min · mancano circa 5 min
+[17:04] n = 12: errori_unisci fatta in meno di 1 min · trascorsi 9 min · mancano circa 5 min
+[17:04] n = 12: c4_controllo fatta in meno di 1 min · trascorsi 10 min · mancano circa 4 min
+[17:05]   c4: 2/5 intensita' · mancano circa 2 min per questa fase, 3 min in tutto
+[17:06]   c4: 4/5 intensita' · mancano circa meno di 1 min per questa fase, 2 min in tutto
+[17:06] n = 12: c4 fatta in 2 min · trascorsi 12 min · mancano circa 1 min
+[17:07] n = 12: auc fatta in meno di 1 min · trascorsi 13 min · mancano circa meno di 1 min
+[17:07] n = 12: riassunto fatta in meno di 1 min · trascorsi 13 min · mancano circa meno di 1 min
+[17:07] n = 12: secondo tempo (controlli di alfa, C3, C4) finito in 13 min; i numeri sono in reports/esperimenti_tesi/riassunto_n12.txt

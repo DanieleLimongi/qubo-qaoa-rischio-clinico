@@ -1,0 +1,4 @@
+p 5 d 5 (lam 0.01250): CZ 1243, criterio con 5 gruppi -0.41108 (con 3: -0.40855), A3 con 5 gruppi 60.40% (con 3: 40.50%)  71 s
+p 5 d 6 (lam 0.00625): CZ 1243, criterio con 5 gruppi -0.40761 (con 3: -0.40231), A3 con 5 gruppi 36.95% (con 3: 23.05%)  76 s
+p 5 d 7 (lam 0.00313): CZ 1243, criterio con 5 gruppi -0.39665 (con 3: -0.38536), A3 con 5 gruppi 10.85% (con 3: 5.70%)  77 s
+scelta con 5 gruppi fra le 9 coppie (3, 4 e 5 strati): p 4 d 6, criterio -0.41285, A3 85.85%

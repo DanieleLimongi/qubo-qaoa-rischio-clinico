@@ -1,0 +1,15 @@
+p 1 d 0: lam 0.35000 CZ 28 criterio -0.41612 A1 0.609 posto 5 A3 9.2% 5 s
+p 1 d 4: lam 0.02187 CZ 28 criterio -0.42245 A1 0.538 posto 2 A3 2.8% 5 s
+p 1 d 8: lam 0.00137 CZ 28 criterio -0.42216 A1 0.412 posto 2 A3 0.0% 5 s
+p 2 d 3: lam 0.04375 CZ 64 criterio -0.42358 A1 0.541 posto 2 A3 15.0% 5 s
+p 2 d 7: lam 0.00273 CZ 64 criterio -0.42564 A1 0.230 posto 2 A3 34.4% 6 s
+p 3 d 2: lam 0.08750 CZ 100 criterio -0.42615 A1 0.614 posto 2 A3 38.8% 5 s
+p 3 d 6: lam 0.00547 CZ 100 criterio -0.43214 A1 0.301 posto 1 A3 100.0% 5 s
+p 4 d 1: lam 0.17500 CZ 138 criterio -0.43049 A1 0.711 posto 1 A3 84.4% 5 s
+p 4 d 5: lam 0.01094 CZ 138 criterio -0.42820 A1 0.406 posto 1 A3 54.1% 5 s
+p 5 d 0: lam 0.35000 CZ 174 criterio -0.40543 A1 0.669 posto 4 A3 2.2% 5 s
+p 5 d 4: lam 0.02187 CZ 174 criterio -0.42407 A1 0.518 posto 2 A3 5.9% 5 s
+p 5 d 8: lam 0.00137 CZ 174 criterio -0.43203 A1 0.307 posto 1 A3 98.6% 6 s
+p 6 d 3: lam 0.04375 CZ 203 criterio -0.42357 A1 0.571 posto 2 A3 0.0% 5 s
+p 6 d 7: lam 0.00273 CZ 203 criterio -0.42363 A1 0.319 posto 2 A3 0.8% 4 s
+parte 0/4 finita in 77 s

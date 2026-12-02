@@ -1,0 +1,56 @@
+righe di sviluppo 59417, prevalenza 0.4458
+mancanti e valori delle tre variabili di S*, prima dell'imputazione:
+  max_220739: mancanti 0.14%  (min 1, mediana 4, max 4, percentile 99,9 4)
+  max_224057: mancanti 0.52%  (min 1, mediana 3, max 4, percentile 99,9 4)
+  mean_220210: mancanti 0.31%  (min 0, mediana 18.5833, max 42, percentile 99,9 36.0711)
+valori estremi di alcuni esami (sviluppo):
+  max_50893 (Calcio): percentile 99,9 14.3, max 59.0, permanenze oltre il 99,9: 51
+  min_50893 (Calcio): percentile 99,9 11.8, max 16.4, permanenze oltre il 99,9: 45
+  max_51249 (MCHC): percentile 99,9 38.4, max 70.4, permanenze oltre il 99,9: 50
+  min_51249 (MCHC): percentile 99,9 37.5, max 40.4, permanenze oltre il 99,9: 46
+  max_51274 (PT): percentile 99,9 139.6, max 150.0, permanenze oltre il 99,9: 50
+  min_51274 (PT): percentile 99,9 78.6, max 150.0, permanenze oltre il 99,9: 49
+  max_51237 (INR): percentile 99,9 12.2, max 27.4, permanenze oltre il 99,9: 50
+  min_51237 (INR): percentile 99,9 7.5, max 16.5, permanenze oltre il 99,9: 49
+matrice con i valori limitati all'1-99%: (59417, 326), 12 s
+  winsor n=12: C=3.398e-04 esatto=True passi=7 62 s
+  winsor n=10: C=3.198e-04 esatto=True passi=12 94 s
+  winsor n=5: C=2.458e-04 esatto=True passi=8 89 s
+
+== n = 5 ==  stesse variabili: True (stesso insieme: True), stesso S*: True; C rifacimento 2.458e-04, winsor 2.458e-04
+    1 GCS - Eye Opening (max)                  -0.2241
+    2 Braden Mobility (max)                    -0.1400
+    3 Braden Sensory Perception (max)          -0.1094
+    4 Mental status (min)                      +0.0652
+    5 Respiratory Rate (mean)                  +0.0074
+   S* rifacimento ['max_220739', 'max_224057', 'mean_220210'] | S* winsor ['max_220739', 'max_224057', 'mean_220210']
+
+== n = 10 ==  stesse variabili: False (stesso insieme: True), stesso S*: True; C rifacimento 3.198e-04, winsor 3.198e-04
+    1 GCS - Eye Opening (max)                  -0.2758
+    2 Braden Mobility (max)                    -0.1653
+    3 Braden Sensory Perception (max)          -0.1192
+    4 Mental status (min)                      +0.0914
+    5 Respiratory Rate (mean)                  +0.0600
+    6 Anion Gap (max)                          +0.0321
+    7 LUL Lung Sounds = Rhonchi                +0.0277
+    8 RUL Lung Sounds = Rhonchi                +0.0087   | winsor: max_50970 +0.0142
+    9 Phosphate (max)                          +0.0070   | winsor: txt_223986=Rhonchi +0.0090
+   10 Pain Location = Incisional               -0.0009
+   S* rifacimento ['max_220739', 'max_224057', 'mean_220210'] | S* winsor ['max_220739', 'max_224057', 'mean_220210']
+
+== n = 12 ==  stesse variabili: False (stesso insieme: True), stesso S*: True; C rifacimento 3.398e-04, winsor 3.398e-04
+    1 GCS - Eye Opening (max)                  -0.2864
+    2 Braden Mobility (max)                    -0.1683
+    3 Braden Sensory Perception (max)          -0.1202
+    4 Mental status (min)                      +0.0939
+    5 Respiratory Rate (mean)                  +0.0701
+    6 Anion Gap (max)                          +0.0376
+    7 LUL Lung Sounds = Rhonchi                +0.0326
+    8 Phosphate (max)                          +0.0161
+    9 RUL Lung Sounds = Rhonchi                +0.0129   | winsor: first_careunit=Neuro Intermediate +0.0135
+   10 first_careunit = Neuro Intermediate      +0.0125   | winsor: txt_223986=Rhonchi +0.0126
+   11 Pain Location = Incisional               -0.0094
+   12 Braden Activity (max)                    -0.0084
+   S* rifacimento ['max_220739', 'max_224057', 'mean_220210'] | S* winsor ['max_220739', 'max_224057', 'mean_220210']
+
+260 s

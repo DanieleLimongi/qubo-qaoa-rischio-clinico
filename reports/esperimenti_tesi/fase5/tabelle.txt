@@ -1,0 +1,124 @@
+errore CZ mediano di ibm_fez (calibrazione di FakeFez): 0.390%
+
+===== n = 5, p = 3, alfa = 0.35
+11 minimo globale del QUBO:
+  lambda_0    lam 0.35000: minimo con 3 variabili (valido, = S*); configurazioni non valide sotto S* 0 su 22; valide sotto S* 0
+  peso di C1  lam 0.04375: minimo con 3 variabili (valido, = S*); configurazioni non valide sotto S* 0 su 22; valide sotto S* 0
+  peso di C2  lam 0.04375: minimo con 3 variabili (valido, = S*); configurazioni non valide sotto S* 0 su 22; valide sotto S* 0
+18 porte CZ con p = 3: coppie accoppiate 10/10; logiche 60; soggette allo schema 42 (2 qubit rumorosi su 5); modello con lo schema 60; modello completo di ibm_fez 100 (dopo l'instradamento)
+   stima euristica (1 - e)^c, e = 0.390%: schema 84.9%, modello completo 67.6% (non e' la probabilita' esatta di un circuito senza errori)
+20 permutazioni di C3 (variabile su ogni qubit; spostate rispetto alla disposizione di riferimento):
+  riferimento       ['max_220739', 'max_224057', 'max_224054', 'min_227346', 'mean_220210']
+  10% rep.0         ['max_220739', 'min_227346', 'max_224054', 'max_224057', 'mean_220210']  spostate 2
+  10% rep.1         ['max_220739', 'max_224057', 'max_224054', 'mean_220210', 'min_227346']  spostate 2
+  10% rep.2         ['max_224057', 'max_220739', 'max_224054', 'min_227346', 'mean_220210']  spostate 2
+  30% rep.3         ['max_220739', 'max_224057', 'min_227346', 'max_224054', 'mean_220210']  spostate 2
+  30% rep.4         ['max_224054', 'max_224057', 'max_220739', 'min_227346', 'mean_220210']  spostate 2
+  30% rep.5         ['mean_220210', 'max_224057', 'max_224054', 'min_227346', 'max_220739']  spostate 2
+  100% rep.0        ['max_224057', 'mean_220210', 'max_220739', 'max_224054', 'min_227346']  spostate 5
+  100% rep.1        ['max_224054', 'max_220739', 'max_224057', 'mean_220210', 'min_227346']  spostate 5
+  100% rep.2        ['mean_220210', 'min_227346', 'max_220739', 'max_224054', 'max_224057']  spostate 5
+  permutazioni distinte: 9 su 9
+22 coppie (strati, peso) provate: 54 (strati [1, 2, 3, 4, 5, 6], 9 pesi); scelta p = 3, d = 3
+28 costi (16 processori; memoria teorica della matrice densita' 0.02 MB):
+  lasso           esecuzioni  1  tempo totale      51 s  la piu' lunga     51 s  picco 1354 MB
+  alfa            esecuzioni  1  tempo totale      27 s  la piu' lunga     27 s  picco 625 MB (figli 624 MB)
+  istanze         esecuzioni  1  tempo totale       1 s  la piu' lunga      1 s  picco 615 MB
+  classico        esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 240 MB
+  angoli          esecuzioni  1  tempo totale      17 s  la piu' lunga     17 s  picco 449 MB
+  strati          esecuzioni  4  tempo totale     299 s  la piu' lunga     77 s  picco 937 MB
+  strati_unisci   esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 240 MB
+  c1              esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  c2              esecuzioni  4  tempo totale       3 s  la piu' lunga      1 s  picco 292 MB
+  c2_unisci       esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  auc             esecuzioni  1  tempo totale      24 s  la piu' lunga     24 s  picco 920 MB
+  riferimenti     esecuzioni  1  tempo totale      24 s  la piu' lunga     24 s  picco 921 MB
+  riassunto       esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 242 MB
+  alfa_controlli  esecuzioni  1  tempo totale     136 s  la piu' lunga    136 s  picco 627 MB (figli 626 MB)
+  c3              esecuzioni  4  tempo totale       3 s  la piu' lunga      1 s  picco 293 MB
+  errori_unisci   esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  c4_controllo    esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 284 MB
+  c4              esecuzioni  4  tempo totale       4 s  la piu' lunga      2 s  picco 290 MB
+
+===== n = 10, p = 4, alfa = 0.425
+11 minimo globale del QUBO:
+  lambda_0    lam 0.42500: minimo con 3 variabili (valido, = S*); configurazioni non valide sotto S* 0 su 904; valide sotto S* 0
+  peso di C1  lam 0.02656: minimo con 4 variabili (NON valido); configurazioni non valide sotto S* 27 su 904; valide sotto S* 0
+  peso di C2  lam 0.01328: minimo con 4 variabili (NON valido); configurazioni non valide sotto S* 100 su 904; valide sotto S* 0
+18 porte CZ con p = 4: coppie accoppiate 45/45; logiche 360; soggette allo schema 240 (4 qubit rumorosi su 10); modello con lo schema 360; modello completo di ibm_fez 678 (dopo l'instradamento)
+   stima euristica (1 - e)^c, e = 0.390%: schema 39.1%, modello completo 7.1% (non e' la probabilita' esatta di un circuito senza errori)
+20 permutazioni di C3 (variabile su ogni qubit; spostate rispetto alla disposizione di riferimento):
+  riferimento       ['max_220739', 'max_224057', 'max_224054', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'txt_223986=Rhonchi', 'max_50970', 'txt_223783=Incisional']
+  10% rep.0         ['max_220739', 'max_224057', 'max_224054', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'txt_223986=Rhonchi', 'txt_223783=Incisional', 'max_50970']  spostate 2
+  10% rep.1         ['max_220739', 'max_224057', 'txt_223986=Rhonchi', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'max_224054', 'max_50970', 'txt_223783=Incisional']  spostate 2
+  10% rep.2         ['max_220739', 'max_50868', 'max_224054', 'min_227346', 'mean_220210', 'max_224057', 'txt_223988=Rhonchi', 'txt_223986=Rhonchi', 'max_50970', 'txt_223783=Incisional']  spostate 2
+  30% rep.0         ['max_220739', 'txt_223783=Incisional', 'max_224054', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'txt_223986=Rhonchi', 'max_224057', 'max_50970']  spostate 3
+  30% rep.1         ['min_227346', 'max_224057', 'max_224054', 'max_50970', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'txt_223986=Rhonchi', 'max_220739', 'txt_223783=Incisional']  spostate 3
+  30% rep.2         ['max_50868', 'max_224057', 'max_224054', 'min_227346', 'mean_220210', 'max_50970', 'txt_223988=Rhonchi', 'txt_223986=Rhonchi', 'max_220739', 'txt_223783=Incisional']  spostate 3
+  100% rep.0        ['min_227346', 'max_50868', 'mean_220210', 'max_50970', 'txt_223986=Rhonchi', 'txt_223783=Incisional', 'max_220739', 'max_224057', 'max_224054', 'txt_223988=Rhonchi']  spostate 10
+  100% rep.1        ['max_224054', 'txt_223988=Rhonchi', 'max_220739', 'mean_220210', 'txt_223986=Rhonchi', 'max_50970', 'max_224057', 'min_227346', 'txt_223783=Incisional', 'max_50868']  spostate 10
+  100% rep.2        ['txt_223783=Incisional', 'max_220739', 'txt_223988=Rhonchi', 'max_224057', 'max_50868', 'txt_223986=Rhonchi', 'max_50970', 'max_224054', 'min_227346', 'mean_220210']  spostate 10
+  permutazioni distinte: 9 su 9
+22 coppie (strati, peso) provate: 54 (strati [1, 2, 3, 4, 5, 6], 9 pesi); scelta p = 4, d = 4
+28 costi (16 processori; memoria teorica della matrice densita' 16.00 MB):
+  lasso           esecuzioni  1  tempo totale      85 s  la piu' lunga     85 s  picco 1355 MB
+  alfa            esecuzioni  1  tempo totale      60 s  la piu' lunga     60 s  picco 633 MB (figli 632 MB)
+  istanze         esecuzioni  1  tempo totale       1 s  la piu' lunga      1 s  picco 623 MB
+  classico        esecuzioni  1  tempo totale       1 s  la piu' lunga      1 s  picco 241 MB
+  angoli          esecuzioni  1  tempo totale      48 s  la piu' lunga     48 s  picco 459 MB
+  strati          esecuzioni  1  tempo totale     356 s  la piu' lunga    356 s  picco 1009 MB
+  strati_unisci   esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  c1              esecuzioni  1  tempo totale       2 s  la piu' lunga      2 s  picco 258 MB
+  c2              esecuzioni  1  tempo totale      24 s  la piu' lunga     24 s  picco 397 MB
+  c2_unisci       esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 259 MB
+  auc             esecuzioni  1  tempo totale      39 s  la piu' lunga     39 s  picco 923 MB
+  riferimenti     esecuzioni  1  tempo totale      38 s  la piu' lunga     38 s  picco 923 MB
+  riassunto       esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 242 MB
+  alfa_controlli  esecuzioni  1  tempo totale     298 s  la piu' lunga    298 s  picco 634 MB (figli 634 MB)
+  c3              esecuzioni  1  tempo totale      26 s  la piu' lunga     26 s  picco 413 MB
+  errori_unisci   esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  c4_controllo    esecuzioni  1  tempo totale       4 s  la piu' lunga      4 s  picco 363 MB
+  c4              esecuzioni  1  tempo totale      17 s  la piu' lunga     17 s  picco 397 MB
+
+===== n = 12, p = 4, alfa = 0.4
+11 minimo globale del QUBO:
+  lambda_0    lam 0.40000: minimo con 3 variabili (valido, = S*); configurazioni non valide sotto S* 0 su 3876; valide sotto S* 0
+  peso di C1  lam 0.02500: minimo con 4 variabili (NON valido); configurazioni non valide sotto S* 63 su 3876; valide sotto S* 0
+  peso di C2  lam 0.01250: minimo con 5 variabili (NON valido); configurazioni non valide sotto S* 306 su 3876; valide sotto S* 0
+18 porte CZ con p = 4: coppie accoppiate 66/66; logiche 528; soggette allo schema 304 (4 qubit rumorosi su 12); modello con lo schema 528; modello completo di ibm_fez 988 (dopo l'instradamento)
+   stima euristica (1 - e)^c, e = 0.390%: schema 30.5%, modello completo 2.1% (non e' la probabilita' esatta di un circuito senza errori)
+20 permutazioni di C3 (variabile su ogni qubit; spostate rispetto alla disposizione di riferimento):
+  riferimento       ['max_220739', 'max_224057', 'max_224054', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'max_50970', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'txt_223783=Incisional', 'max_224056']
+  10% rep.0         ['max_220739', 'max_224056', 'max_224054', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'max_50970', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'txt_223783=Incisional', 'max_224057']  spostate 2
+  10% rep.1         ['max_220739', 'min_227346', 'max_224054', 'max_224057', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'max_50970', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'txt_223783=Incisional', 'max_224056']  spostate 2
+  10% rep.2         ['max_220739', 'max_224057', 'max_224054', 'min_227346', 'mean_220210', 'txt_223783=Incisional', 'txt_223988=Rhonchi', 'max_50970', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'max_50868', 'max_224056']  spostate 2
+  30% rep.0         ['max_220739', 'max_224057', 'txt_223988=Rhonchi', 'min_227346', 'first_careunit=Neuro Intermediate', 'max_50868', 'max_224054', 'max_50970', 'txt_223986=Rhonchi', 'mean_220210', 'txt_223783=Incisional', 'max_224056']  spostate 4
+  30% rep.1         ['max_220739', 'max_224057', 'txt_223783=Incisional', 'min_227346', 'mean_220210', 'max_50868', 'txt_223988=Rhonchi', 'max_224054', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'max_224056', 'max_50970']  spostate 4
+  30% rep.2         ['max_220739', 'txt_223988=Rhonchi', 'mean_220210', 'min_227346', 'max_224057', 'max_50868', 'max_224054', 'max_50970', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'txt_223783=Incisional', 'max_224056']  spostate 4
+  100% rep.0        ['max_224054', 'max_224056', 'max_50970', 'first_careunit=Neuro Intermediate', 'txt_223988=Rhonchi', 'max_224057', 'min_227346', 'txt_223783=Incisional', 'max_220739', 'mean_220210', 'max_50868', 'txt_223986=Rhonchi']  spostate 12
+  100% rep.1        ['max_224056', 'min_227346', 'txt_223986=Rhonchi', 'first_careunit=Neuro Intermediate', 'max_224057', 'mean_220210', 'txt_223783=Incisional', 'max_224054', 'max_50970', 'max_220739', 'txt_223988=Rhonchi', 'max_50868']  spostate 12
+  100% rep.2        ['max_224056', 'txt_223988=Rhonchi', 'max_220739', 'txt_223986=Rhonchi', 'max_224057', 'max_224054', 'min_227346', 'max_50868', 'txt_223783=Incisional', 'mean_220210', 'first_careunit=Neuro Intermediate', 'max_50970']  spostate 12
+  permutazioni distinte: 9 su 9
+22 coppie (strati, peso) provate: 36 (strati [1, 2, 3, 4], 9 pesi); scelta p = 4, d = 6
+28 costi (16 processori; memoria teorica della matrice densita' 256.00 MB):
+  lasso           esecuzioni  1  tempo totale      77 s  la piu' lunga     77 s  picco 1354 MB
+  alfa            esecuzioni  1  tempo totale      70 s  la piu' lunga     70 s  picco 634 MB (figli 633 MB)
+  istanze         esecuzioni  1  tempo totale       1 s  la piu' lunga      1 s  picco 621 MB
+  classico        esecuzioni  1  tempo totale       1 s  la piu' lunga      1 s  picco 240 MB
+  angoli          esecuzioni  1  tempo totale     110 s  la piu' lunga    110 s  picco 463 MB
+  strati          esecuzioni  1  tempo totale    1279 s  la piu' lunga   1279 s  picco 1297 MB
+  strati_unisci   esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  c1              esecuzioni  1  tempo totale       4 s  la piu' lunga      4 s  picco 317 MB
+  c2              esecuzioni  1  tempo totale     249 s  la piu' lunga    249 s  picco 648 MB
+  c2_unisci       esecuzioni  1  tempo totale       1 s  la piu' lunga      1 s  picco 308 MB
+  auc             esecuzioni  1  tempo totale      42 s  la piu' lunga     42 s  picco 923 MB
+  riferimenti     esecuzioni  1  tempo totale      43 s  la piu' lunga     43 s  picco 924 MB
+  riassunto       esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 242 MB
+  alfa_controlli  esecuzioni  1  tempo totale     320 s  la piu' lunga    320 s  picco 635 MB (figli 634 MB)
+  c3              esecuzioni  1  tempo totale     230 s  la piu' lunga    230 s  picco 658 MB
+  errori_unisci   esecuzioni  1  tempo totale       0 s  la piu' lunga      0 s  picco 241 MB
+  c4_controllo    esecuzioni  1  tempo totale      26 s  la piu' lunga     26 s  picco 623 MB
+  c4              esecuzioni  1  tempo totale     130 s  la piu' lunga    130 s  picco 639 MB
+  strati_p1       esecuzioni  1  tempo totale     161 s  la piu' lunga    161 s  picco 1197 MB
+
+tutte le coppie provate in reports/esperimenti_tesi/fase5/strati_tutte.tsv (144 righe)

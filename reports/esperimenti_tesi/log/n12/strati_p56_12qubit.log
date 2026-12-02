@@ -1,0 +1,61 @@
+verifica: 36 circuiti con 1-4 strati identici con il collegamento limitato (10 s)
+p 5 d 0: lam 0.40000 CZ 1243 criterio -0.34008 A1 0.179 posto 182 A3 0.0% 86 s
+--- ripresa 06:09: prima d = 4, 5, 6 con 5 e poi con 6 strati ---
+verifica: 36 circuiti con 1-4 strati identici con il collegamento limitato (10 s)
+p 5 d 4: lam 0.02500 CZ 1243 criterio -0.40355 A1 0.128 posto 7 A3 18.8% 71 s
+p 5 d 5: lam 0.01250 CZ 1243 criterio -0.40855 A1 0.091 posto 4 A3 40.5% 74 s
+p 5 d 6: lam 0.00625 CZ 1243 criterio -0.40231 A1 0.065 posto 6 A3 23.1% 76 s
+p 6 d 4: lam 0.02500 CZ 1506 criterio -0.40267 A1 0.133 posto 5 A3 20.2% 89 s
+p 6 d 5: lam 0.01250 CZ 1506 criterio -0.40297 A1 0.104 posto 9 A3 18.1% 96 s
+p 6 d 6: lam 0.00625 CZ 1506 criterio -0.38447 A1 0.083 posto 12 A3 5.5% 91 s
+parte 0/1 finita in 501 s
+scelta con 1-4 strati: p = 4, d = 6, criterio -0.41082, A3 73.80%
+  p = 5, d = 0: criterio -0.34008, CZ 1243, A3 0.00%
+  p = 5, d = 4: criterio -0.40355, CZ 1243, A3 18.75%
+  p = 5, d = 5: criterio -0.40855, CZ 1243, A3 40.50%
+  p = 5, d = 6: criterio -0.40231, CZ 1243, A3 23.05%
+  p = 6, d = 4: criterio -0.40267, CZ 1506, A3 20.20%
+  p = 6, d = 5: criterio -0.40297, CZ 1506, A3 18.15%
+  p = 6, d = 6: criterio -0.38447, CZ 1506, A3 5.50%
+griglia di 5 e 6 strati incompleta (7 coppie su 18): nessuna scelta
+--- ripresa 06:20: resto della griglia di 5 e 6 strati ---
+verifica: 36 circuiti con 1-4 strati identici con il collegamento limitato (10 s)
+p 5 d 3: lam 0.05000 CZ 1243 criterio -0.39353 A1 0.156 posto 17 A3 7.6% 74 s
+p 5 d 7: lam 0.00313 CZ 1243 criterio -0.38536 A1 0.050 posto 16 A3 5.7% 77 s
+p 6 d 3: lam 0.05000 CZ 1506 criterio -0.39474 A1 0.154 posto 15 A3 6.0% 92 s
+p 6 d 7: lam 0.00313 CZ 1506 criterio -0.37147 A1 0.069 posto 15 A3 4.0% 92 s
+p 5 d 2: lam 0.10000 CZ 1243 criterio -0.36871 A1 0.179 posto 193 A3 0.0% 77 s
+p 5 d 8: lam 0.00156 CZ 1243 criterio -0.38481 A1 0.041 posto 6 A3 13.7% 76 s
+p 6 d 2: lam 0.10000 CZ 1506 criterio -0.36870 A1 0.175 posto 123 A3 0.4% 98 s
+p 6 d 8: lam 0.00156 CZ 1506 criterio -0.36234 A1 0.061 posto 41 A3 0.3% 95 s
+p 5 d 1: lam 0.20000 CZ 1243 criterio -0.33880 A1 0.188 posto 193 A3 0.0% 79 s
+p 6 d 1: lam 0.20000 CZ 1506 criterio -0.34189 A1 0.168 posto 220 A3 0.0% 95 s
+p 6 d 0: lam 0.40000 CZ 1506 criterio -0.32012 A1 0.165 posto 217 A3 0.0% 93 s
+parte 0/1 finita in 950 s
+scelta con 1-4 strati: p = 4, d = 6, criterio -0.41082, A3 73.80%
+  p = 5, d = 0: criterio -0.34008, CZ 1243, A3 0.00%
+  p = 5, d = 1: criterio -0.33880, CZ 1243, A3 0.00%
+  p = 5, d = 2: criterio -0.36871, CZ 1243, A3 0.00%
+  p = 5, d = 3: criterio -0.39353, CZ 1243, A3 7.65%
+  p = 5, d = 4: criterio -0.40355, CZ 1243, A3 18.75%
+  p = 5, d = 5: criterio -0.40855, CZ 1243, A3 40.50%
+  p = 5, d = 6: criterio -0.40231, CZ 1243, A3 23.05%
+  p = 5, d = 7: criterio -0.38536, CZ 1243, A3 5.70%
+  p = 5, d = 8: criterio -0.38481, CZ 1243, A3 13.65%
+  p = 6, d = 0: criterio -0.32012, CZ 1506, A3 0.00%
+  p = 6, d = 1: criterio -0.34189, CZ 1506, A3 0.00%
+  p = 6, d = 2: criterio -0.36870, CZ 1506, A3 0.35%
+  p = 6, d = 3: criterio -0.39474, CZ 1506, A3 6.05%
+  p = 6, d = 4: criterio -0.40267, CZ 1506, A3 20.20%
+  p = 6, d = 5: criterio -0.40297, CZ 1506, A3 18.15%
+  p = 6, d = 6: criterio -0.38447, CZ 1506, A3 5.50%
+  p = 6, d = 7: criterio -0.37147, CZ 1506, A3 4.00%
+  p = 6, d = 8: criterio -0.36234, CZ 1506, A3 0.30%
+scelta su 1-6 strati: p = 4, d = 6, lam = 0.00625, criterio -0.41082, A3 73.80%
+  p = 1: miglior d 8, criterio -0.39751, CZ 224, A3 9.50%
+  p = 2: miglior d 5, criterio -0.41056, CZ 498, A3 59.55%
+  p = 3: miglior d 5, criterio -0.41063, CZ 724, A3 59.85%
+  p = 4: miglior d 6, criterio -0.41082, CZ 988, A3 73.80%
+  p = 5: miglior d 5, criterio -0.40855, CZ 1243, A3 40.50%
+  p = 6: miglior d 5, criterio -0.40297, CZ 1506, A3 18.15%
+fatto in 960 s; uscita in strati_n12_p56_12qubit.json

@@ -1,0 +1,149 @@
+{
+ "misure": 100000,
+ "B": 2000,
+ "seme": 2026,
+ "dimensioni": {
+  "10": {
+   "p": 4,
+   "alfa": 0.425,
+   "candidati": 3,
+   "celle": {
+    "senza_d4": {
+     "A1": 0.2286294413080785,
+     "p_ottimo": 0.03994220318858737,
+     "A2xG": 4.793064382630485,
+     "posto": 1,
+     "A3": 1.0,
+     "A3_stretto": 0.994,
+     "gruppi_scelti": 1,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.0265625,
+     "d": 4,
+     "errori": false,
+     "P_Sstar": 0.009131963599620482
+    },
+    "senza_d5": {
+     "A1": 0.04471479159712405,
+     "p_ottimo": 0.08815147950736722,
+     "A2xG": 10.578177540884067,
+     "posto": 1,
+     "A3": 1.0,
+     "A3_stretto": 0.8445,
+     "gruppi_scelti": 1,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.01328125,
+     "d": 5,
+     "errori": false,
+     "P_Sstar": 0.003941675035150077
+    },
+    "con_d4": {
+     "A1": 0.24763023159467482,
+     "p_ottimo": 0.022938287861505362,
+     "A2xG": 2.7525945433806434,
+     "posto": 2,
+     "A3": 0.992,
+     "A3_stretto": 0.336,
+     "gruppi_scelti": 2,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.0265625,
+     "d": 4,
+     "errori": true,
+     "P_Sstar": 0.005680213535529891
+    },
+    "con_d5": {
+     "A1": 0.11232556538455148,
+     "p_ottimo": 0.031060093256025486,
+     "A2xG": 3.7272111907230583,
+     "posto": 2,
+     "A3": 0.9995,
+     "A3_stretto": 0.3995,
+     "gruppi_scelti": 2,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.01328125,
+     "d": 5,
+     "errori": true,
+     "P_Sstar": 0.003488842535879957
+    }
+   }
+  },
+  "12": {
+   "p": 4,
+   "alfa": 0.4,
+   "candidati": 3,
+   "celle": {
+    "senza_d4": {
+     "A1": 0.13692683954645601,
+     "p_ottimo": 0.031020646011551595,
+     "A2xG": 6.824542122541351,
+     "posto": 1,
+     "A3": 1.0,
+     "A3_stretto": 0.9865,
+     "gruppi_scelti": 1,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.025,
+     "d": 4,
+     "errori": false,
+     "P_Sstar": 0.004247559019051136
+    },
+    "senza_d5": {
+     "A1": 0.016731522967113083,
+     "p_ottimo": 0.08175557018945306,
+     "A2xG": 17.986225441679675,
+     "posto": 1,
+     "A3": 1.0,
+     "A3_stretto": 0.8975,
+     "gruppi_scelti": 1,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.0125,
+     "d": 5,
+     "errori": false,
+     "P_Sstar": 0.0013678952003142596
+    },
+    "con_d4": {
+     "A1": 0.19090500121352025,
+     "p_ottimo": 0.013881947737260767,
+     "A2xG": 3.0540285021973688,
+     "posto": 3,
+     "A3": 0.8945,
+     "A3_stretto": 0.041,
+     "gruppi_scelti": 2,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.025,
+     "d": 4,
+     "errori": true,
+     "P_Sstar": 0.0026501332496277914
+    },
+    "con_d5": {
+     "A1": 0.0732829493808748,
+     "p_ottimo": 0.021000331888808756,
+     "A2xG": 4.620073015537926,
+     "posto": 2,
+     "A3": 0.9875,
+     "A3_stretto": 0.2445,
+     "gruppi_scelti": 2,
+     "senza_valide": 0,
+     "candidati": 3,
+     "misure": 100000,
+     "lam": 0.0125,
+     "d": 5,
+     "errori": true,
+     "P_Sstar": 0.001538966258789143
+    }
+   }
+  }
+ }
+}

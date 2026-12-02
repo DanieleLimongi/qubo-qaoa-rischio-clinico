@@ -1,0 +1,11 @@
+controllo: schema tutto a 0 contro numpy, scarto 3.8e-16; CZ 360 (al massimo 360); 2 s
+d 0: lam 0.42500 criterio -0.24030; 2 s
+d 1: lam 0.21250 criterio -0.35936; 3 s
+d 2: lam 0.10625 criterio -0.36765; 2 s
+d 3: lam 0.05312 criterio -0.38445; 2 s
+d 4: lam 0.02656 criterio -0.38827; 2 s
+d 5: lam 0.01328 criterio -0.38832; 2 s
+d 6: lam 0.00664 criterio -0.38829; 2 s
+d 7: lam 0.00332 criterio -0.38685; 2 s
+d 8: lam 0.00166 criterio -0.38006; 2 s
+parte 0/1 finita in 23 s

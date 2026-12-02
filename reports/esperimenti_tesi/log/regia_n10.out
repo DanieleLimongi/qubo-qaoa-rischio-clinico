@@ -1,0 +1,31 @@
+[14:31] n = 10, primo tempo (numeri dell'abstract): istanze classico angoli strati strati_unisci c1 c2 c2_unisci auc riferimenti riassunto
+[14:31] memoria libera 6268 MB: fino a 1 processi insieme, 16 fili ciascuno
+[14:31] stima: circa 10 min (si aggiorna strada facendo)
+[14:31] n = 10: istanze fatta in meno di 1 min · trascorsi meno di 1 min · mancano circa 9 min
+[14:31] n = 10: classico fatta in meno di 1 min · trascorsi meno di 1 min · mancano circa 9 min
+[14:32] n = 10: angoli fatta in meno di 1 min · trascorsi meno di 1 min · mancano circa 8 min
+[14:33]   strati: 24/243 coppie (pesate per strati) · mancano circa 9 min per questa fase, 12 min in tutto
+[14:34]   strati: 57/243 coppie (pesate per strati) · mancano circa 7 min per questa fase, 10 min in tutto
+[14:35]   strati: 101/243 coppie (pesate per strati) · mancano circa 4 min per questa fase, 7 min in tutto
+[14:36]   strati: 150/243 coppie (pesate per strati) · mancano circa 3 min per questa fase, 6 min in tutto
+[14:37]   strati: 201/243 coppie (pesate per strati) · mancano circa 1 min per questa fase, 4 min in tutto
+[14:38] n = 10: strati fatta in 6 min · trascorsi 7 min · mancano circa 3 min
+[14:38] n = 10: strati_unisci fatta in meno di 1 min · trascorsi 7 min · mancano circa 3 min
+[14:38] n = 10: c1 fatta in meno di 1 min · trascorsi 7 min · mancano circa 3 min
+[14:38] n = 10: c2 fatta in meno di 1 min · trascorsi 7 min · mancano circa 2 min
+[14:38] n = 10: c2_unisci fatta in meno di 1 min · trascorsi 7 min · mancano circa 2 min
+[14:39] n = 10: auc fatta in meno di 1 min · trascorsi 8 min · mancano circa 1 min
+[14:40] n = 10: riferimenti fatta in meno di 1 min · trascorsi 9 min · mancano circa meno di 1 min
+[14:40] n = 10: riassunto fatta in meno di 1 min · trascorsi 9 min · mancano circa meno di 1 min
+[14:40] n = 10: primo tempo (numeri dell'abstract) finito in 9 min; i numeri sono in reports/esperimenti_tesi/riassunto_n10.txt
+[14:40] n = 10, secondo tempo (controlli di alfa, C3, C4): alfa_controlli c3 errori_unisci c4_controllo c4 auc riassunto
+[14:40] memoria libera 6252 MB: fino a 1 processi insieme, 16 fili ciascuno
+[14:40] stima: circa 6 min (si aggiorna strada facendo)
+[14:45] n = 10: alfa_controlli fatta in 5 min · trascorsi 5 min · mancano circa 2 min
+[14:45] n = 10: c3 fatta in meno di 1 min · trascorsi 6 min · mancano circa 2 min
+[14:45] n = 10: errori_unisci fatta in meno di 1 min · trascorsi 6 min · mancano circa 2 min
+[14:45] n = 10: c4_controllo fatta in meno di 1 min · trascorsi 6 min · mancano circa 1 min
+[14:46] n = 10: c4 fatta in meno di 1 min · trascorsi 6 min · mancano circa 1 min
+[14:46] n = 10: auc fatta in meno di 1 min · trascorsi 7 min · mancano circa meno di 1 min
+[14:46] n = 10: riassunto fatta in meno di 1 min · trascorsi 7 min · mancano circa meno di 1 min
+[14:46] n = 10: secondo tempo (controlli di alfa, C3, C4) finito in 7 min; i numeri sono in reports/esperimenti_tesi/riassunto_n10.txt

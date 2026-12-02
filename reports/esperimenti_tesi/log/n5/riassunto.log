@@ -1,0 +1,37 @@
+n = 5, k = 3, candidati della regola 1; 327 colonne candidate, 59,417 permanenze di sviluppo
+LASSO: C = 2.4582e-04, esatto True, 8 passi; variabili: GCS - Eye Opening (max) (-0.2241); Braden Mobility (max) (-0.1400); Braden Sensory Perception (max) (-0.1094); Mental status (min) (+0.0652); Respiratory Rate (mean) (+0.0074)
+alfa = 0.35; S* = ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)']
+controlli di alfa: tratto 0.3-0.4; con 5 divisioni dei pazienti alfa uguale True, tratto uguale True; curva della regola = curva dell'ottimo esatto in 5/5; punto medio = estremi in 25/25 parti; distacco dal gradino successivo +0.0094, +0.0091, +0.0065, +0.0066, +0.0076
+permutazioni (variabili spostate): 10% rep.0 (2), 10% rep.1 (2), 10% rep.2 (2), 30% rep.3 (2), 30% rep.4 (2), 30% rep.5 (2), 100% rep.0 (5), 100% rep.1 (5), 100% rep.2 (5)
+risolutori classici: enumerazione dei 10 gruppi 0.14 ms; greedy ottimo nel 100% di 200 partenze (0.12 ms); ricottura ottimo nel 100% (1.40 ms, 120 passi)
+strati e peso: p = 3, lambda = 0.04375 (d = 3), criterio -0.43214, CZ 100; sul modello completo (stessa simulazione della scelta): A1 0.506, A2 18.100%, P(S*) = A1 x A2 9.1511%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C1: lambda 0.04375, A1 0.565, A2 20.622%, P(S*) = A1 x A2 11.6551%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C2: lambda 0.04375, A1 0.534, A2 20.183%, P(S*) = A1 x A2 10.7678%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C3: A3 medio 93.8% (da 46.0 a 100.0%); 10% rep.0 98.2%, 10% rep.1 100.0%, 10% rep.2 100.0%, 30% rep.3 100.0%, 30% rep.4 100.0%, 30% rep.5 100.0%, 100% rep.0 100.0%, 100% rep.1 46.0%, 100% rep.2 100.0%
+C4 CZ 0.1%: A1 0.557, A2 20.496%, P(S*) = A1 x A2 11.4063%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.2%: A1 0.548, A2 20.380%, P(S*) = A1 x A2 11.1731%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.3%: A1 0.540, A2 20.273%, P(S*) = A1 x A2 10.9543%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.4%: A1 0.533, A2 20.174%, P(S*) = A1 x A2 10.7485%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.5%: A1 0.526, A2 20.082%, P(S*) = A1 x A2 10.5546%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+caso: A3 10.05% (teorico 10.00%)
+valuta: {"n": 5, "k": 3, "lasso": {"auc_n": {"media": 0.7230598647447468, "sd": 0.003797663904942896}, "auc_tutte": {"media": 0.7933453539185873, "sd": 0.004246175235568015}, "perdita": 0.07028548917384048}, "qubo": {"auc_ottimo": {"media": 0.7110226743358135, "sd": 0.00364595722795831}, "prime_lasso": ["max_220739", "max_224057", "max_224054"], "auc_prime_lasso": {"media": 0.6937881108247332, "sd": 0.00415169908567885}, "da_prime_lasso": 0.017234563511080214}, "sottoinsiemi": {"possibili": 10, "valutati": 10, "minimo": 0.686732115864819, "mediana": 0.699570272453074, "massimo": 0.7110226743358135}, "selezione": {"auc": {"media": 0.7110226743358135, "sd": 0.00364595722795831}, "percentile": 0.9, "da_n": -0.012037190408933363, "da_ottimo": 0.0, "da_prime_lasso": 0.017234563511080214}, "preferito": null, "restituiti": null, "riusato": false, "secondi": 23.193}
+costi (log/n5/costi.tsv; 16 processori; la somma conta i processi in parallelo uno dopo l'altro, il tempo reale della catena e' nell'uscita di regia.sh):
+  lasso            1 processi, somma      51 s, il piu' lungo     51 s, picco di memoria   1354 MB
+  alfa             1 processi, somma      27 s, il piu' lungo     27 s, picco di memoria    625 MB
+  alfa_controlli   1 processi, somma     136 s, il piu' lungo    136 s, picco di memoria    627 MB
+  istanze          1 processi, somma       1 s, il piu' lungo      1 s, picco di memoria    615 MB
+  classico         1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    240 MB
+  angoli           1 processi, somma      17 s, il piu' lungo     17 s, picco di memoria    449 MB
+  strati           4 processi, somma     299 s, il piu' lungo     77 s, picco di memoria    937 MB
+  strati_unisci    1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    240 MB
+  c1               1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    241 MB
+  c2               4 processi, somma       3 s, il piu' lungo      1 s, picco di memoria    292 MB
+  c2_unisci        1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    241 MB
+  c3               4 processi, somma       3 s, il piu' lungo      1 s, picco di memoria    293 MB
+  errori_unisci    1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    241 MB
+  c4_controllo     1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    284 MB
+  c4               4 processi, somma       4 s, il piu' lungo      2 s, picco di memoria    290 MB
+  auc              1 processi, somma      24 s, il piu' lungo     24 s, picco di memoria    920 MB
+  riferimenti      1 processi, somma      24 s, il piu' lungo     24 s, picco di memoria    921 MB
+  riassunto        1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    242 MB
+  memoria teorica a 5 qubit (complessi da 16 byte): vettore di stato 0.5 kB, matrice densita' 16.0 kB

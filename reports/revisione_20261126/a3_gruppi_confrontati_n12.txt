@@ -1,0 +1,8 @@
+26/11/2026, modello completo, 12 candidate, p = 4, d = 6, stesse misure della pipeline (seme 2026)
+m = 1: A3 45.15%
+m = 2: A3 63.30%
+m = 3: A3 73.80% (regola della pipeline, uguale al file della griglia)
+m = 4: A3 80.75%
+m = 5: A3 85.85%
+riferimento uniforme teorico m/220: 0.45, 0.91, 1.36, 1.82, 2.27%
+Solo controllo di sensibilita': la regola resta m = 3 (fissata prima dei risultati).

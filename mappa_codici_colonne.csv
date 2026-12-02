@@ -1,0 +1,328 @@
+colonna,etichetta,tabella,codice,forma,valore
+min_220045,Heart Rate (min),chartevents,220045,minimo nelle prime 24 ore,
+mean_220045,Heart Rate (mean),chartevents,220045,media nelle prime 24 ore,
+max_220045,Heart Rate (max),chartevents,220045,massimo nelle prime 24 ore,
+min_220179,Non Invasive Blood Pressure systolic (min),chartevents,220179,minimo nelle prime 24 ore,
+mean_220179,Non Invasive Blood Pressure systolic (mean),chartevents,220179,media nelle prime 24 ore,
+max_220179,Non Invasive Blood Pressure systolic (max),chartevents,220179,massimo nelle prime 24 ore,
+min_220180,Non Invasive Blood Pressure diastolic (min),chartevents,220180,minimo nelle prime 24 ore,
+mean_220180,Non Invasive Blood Pressure diastolic (mean),chartevents,220180,media nelle prime 24 ore,
+max_220180,Non Invasive Blood Pressure diastolic (max),chartevents,220180,massimo nelle prime 24 ore,
+min_220181,Non Invasive Blood Pressure mean (min),chartevents,220181,minimo nelle prime 24 ore,
+mean_220181,Non Invasive Blood Pressure mean (mean),chartevents,220181,media nelle prime 24 ore,
+max_220181,Non Invasive Blood Pressure mean (max),chartevents,220181,massimo nelle prime 24 ore,
+min_220210,Respiratory Rate (min),chartevents,220210,minimo nelle prime 24 ore,
+mean_220210,Respiratory Rate (mean),chartevents,220210,media nelle prime 24 ore,
+max_220210,Respiratory Rate (max),chartevents,220210,massimo nelle prime 24 ore,
+min_220277,O2 saturation pulseoxymetry (min),chartevents,220277,minimo nelle prime 24 ore,
+mean_220277,O2 saturation pulseoxymetry (mean),chartevents,220277,media nelle prime 24 ore,
+max_220277,O2 saturation pulseoxymetry (max),chartevents,220277,massimo nelle prime 24 ore,
+min_223761,Temperature Fahrenheit (min),chartevents,223761,minimo nelle prime 24 ore,
+mean_223761,Temperature Fahrenheit (mean),chartevents,223761,media nelle prime 24 ore,
+max_223761,Temperature Fahrenheit (max),chartevents,223761,massimo nelle prime 24 ore,
+min_220739,GCS - Eye Opening (min),chartevents,220739,minimo nelle prime 24 ore,
+max_220739,GCS - Eye Opening (max),chartevents,220739,massimo nelle prime 24 ore,
+min_223900,GCS - Verbal Response (min),chartevents,223900,minimo nelle prime 24 ore,
+max_223900,GCS - Verbal Response (max),chartevents,223900,massimo nelle prime 24 ore,
+min_223901,GCS - Motor Response (min),chartevents,223901,minimo nelle prime 24 ore,
+max_223901,GCS - Motor Response (max),chartevents,223901,massimo nelle prime 24 ore,
+min_228096,Richmond-RAS Scale (min),chartevents,228096,minimo nelle prime 24 ore,
+max_228096,Richmond-RAS Scale (max),chartevents,228096,massimo nelle prime 24 ore,
+min_224054,Braden Sensory Perception (min),chartevents,224054,minimo nelle prime 24 ore,
+max_224054,Braden Sensory Perception (max),chartevents,224054,massimo nelle prime 24 ore,
+min_224055,Braden Moisture (min),chartevents,224055,minimo nelle prime 24 ore,
+max_224055,Braden Moisture (max),chartevents,224055,massimo nelle prime 24 ore,
+min_224056,Braden Activity (min),chartevents,224056,minimo nelle prime 24 ore,
+max_224056,Braden Activity (max),chartevents,224056,massimo nelle prime 24 ore,
+min_224057,Braden Mobility (min),chartevents,224057,minimo nelle prime 24 ore,
+max_224057,Braden Mobility (max),chartevents,224057,massimo nelle prime 24 ore,
+min_224058,Braden Nutrition (min),chartevents,224058,minimo nelle prime 24 ore,
+max_224058,Braden Nutrition (max),chartevents,224058,massimo nelle prime 24 ore,
+min_224059,Braden Friction/Shear (min),chartevents,224059,minimo nelle prime 24 ore,
+max_224059,Braden Friction/Shear (max),chartevents,224059,massimo nelle prime 24 ore,
+min_227341,History of falling (within 3 mnths) (min),chartevents,227341,minimo nelle prime 24 ore,
+max_227341,History of falling (within 3 mnths) (max),chartevents,227341,massimo nelle prime 24 ore,
+min_227342,Secondary diagnosis (min),chartevents,227342,minimo nelle prime 24 ore,
+max_227342,Secondary diagnosis (max),chartevents,227342,massimo nelle prime 24 ore,
+min_227343,Ambulatory aid (min),chartevents,227343,minimo nelle prime 24 ore,
+max_227343,Ambulatory aid (max),chartevents,227343,massimo nelle prime 24 ore,
+min_227345,Gait/Transferring (min),chartevents,227345,minimo nelle prime 24 ore,
+max_227345,Gait/Transferring (max),chartevents,227345,massimo nelle prime 24 ore,
+min_227346,Mental status (min),chartevents,227346,minimo nelle prime 24 ore,
+max_227346,Mental status (max),chartevents,227346,massimo nelle prime 24 ore,
+min_50902,Chloride (min),labevents,50902,minimo nelle prime 24 ore,
+max_50902,Chloride (max),labevents,50902,massimo nelle prime 24 ore,
+min_50983,Sodium (min),labevents,50983,minimo nelle prime 24 ore,
+max_50983,Sodium (max),labevents,50983,massimo nelle prime 24 ore,
+min_50912,Creatinine (min),labevents,50912,minimo nelle prime 24 ore,
+max_50912,Creatinine (max),labevents,50912,massimo nelle prime 24 ore,
+min_51006,Urea Nitrogen (min),labevents,51006,minimo nelle prime 24 ore,
+max_51006,Urea Nitrogen (max),labevents,51006,massimo nelle prime 24 ore,
+min_50882,Bicarbonate (min),labevents,50882,minimo nelle prime 24 ore,
+max_50882,Bicarbonate (max),labevents,50882,massimo nelle prime 24 ore,
+min_50971,Potassium (min),labevents,50971,minimo nelle prime 24 ore,
+max_50971,Potassium (max),labevents,50971,massimo nelle prime 24 ore,
+min_50868,Anion Gap (min),labevents,50868,minimo nelle prime 24 ore,
+max_50868,Anion Gap (max),labevents,50868,massimo nelle prime 24 ore,
+min_50931,Glucose (min),labevents,50931,minimo nelle prime 24 ore,
+max_50931,Glucose (max),labevents,50931,massimo nelle prime 24 ore,
+min_50960,Magnesium (min),labevents,50960,minimo nelle prime 24 ore,
+max_50960,Magnesium (max),labevents,50960,massimo nelle prime 24 ore,
+min_50970,Phosphate (min),labevents,50970,minimo nelle prime 24 ore,
+max_50970,Phosphate (max),labevents,50970,massimo nelle prime 24 ore,
+min_50893,"Calcium, Total (min)",labevents,50893,minimo nelle prime 24 ore,
+max_50893,"Calcium, Total (max)",labevents,50893,massimo nelle prime 24 ore,
+min_51221,Hematocrit (min),labevents,51221,minimo nelle prime 24 ore,
+max_51221,Hematocrit (max),labevents,51221,massimo nelle prime 24 ore,
+min_51265,Platelet Count (min),labevents,51265,minimo nelle prime 24 ore,
+max_51265,Platelet Count (max),labevents,51265,massimo nelle prime 24 ore,
+min_51301,White Blood Cells (min),labevents,51301,minimo nelle prime 24 ore,
+max_51301,White Blood Cells (max),labevents,51301,massimo nelle prime 24 ore,
+min_51222,Hemoglobin (min),labevents,51222,minimo nelle prime 24 ore,
+max_51222,Hemoglobin (max),labevents,51222,massimo nelle prime 24 ore,
+min_51250,MCV (min),labevents,51250,minimo nelle prime 24 ore,
+max_51250,MCV (max),labevents,51250,massimo nelle prime 24 ore,
+min_51279,Red Blood Cells (min),labevents,51279,minimo nelle prime 24 ore,
+max_51279,Red Blood Cells (max),labevents,51279,massimo nelle prime 24 ore,
+min_51249,MCHC (min),labevents,51249,minimo nelle prime 24 ore,
+max_51249,MCHC (max),labevents,51249,massimo nelle prime 24 ore,
+min_51248,MCH (min),labevents,51248,minimo nelle prime 24 ore,
+max_51248,MCH (max),labevents,51248,massimo nelle prime 24 ore,
+min_51277,RDW (min),labevents,51277,minimo nelle prime 24 ore,
+max_51277,RDW (max),labevents,51277,massimo nelle prime 24 ore,
+min_51274,PT (min),labevents,51274,minimo nelle prime 24 ore,
+max_51274,PT (max),labevents,51274,massimo nelle prime 24 ore,
+min_51237,INR(PT) (min),labevents,51237,minimo nelle prime 24 ore,
+max_51237,INR(PT) (max),labevents,51237,massimo nelle prime 24 ore,
+min_51275,PTT (min),labevents,51275,minimo nelle prime 24 ore,
+max_51275,PTT (max),labevents,51275,massimo nelle prime 24 ore,
+age,eta',"patients, admissions",,"eta' al ricovero (anchor_age piu' gli anni fino al ricovero, al massimo 91)",
+gender_m,sesso maschile,patients,,indicatrice di gender,M
+txt_220048=1st AV (First degree AV Block),Heart Rhythm = 1st AV (First degree AV Block),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,1st AV (First degree AV Block)
+txt_220048=A Flut (Atrial Flutter),Heart Rhythm = A Flut (Atrial Flutter),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,A Flut (Atrial Flutter)
+txt_220048=A Paced,Heart Rhythm = A Paced,chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,A Paced
+txt_220048=AF (Atrial Fibrillation),Heart Rhythm = AF (Atrial Fibrillation),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,AF (Atrial Fibrillation)
+txt_220048=AV Paced,Heart Rhythm = AV Paced,chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,AV Paced
+txt_220048=RBBB (Right Bundle Branch Block),Heart Rhythm = RBBB (Right Bundle Branch Block),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,RBBB (Right Bundle Branch Block)
+txt_220048=SA (Sinus Arrhythmia),Heart Rhythm = SA (Sinus Arrhythmia),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,SA (Sinus Arrhythmia)
+txt_220048=SB (Sinus Bradycardia),Heart Rhythm = SB (Sinus Bradycardia),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,SB (Sinus Bradycardia)
+txt_220048=SR (Sinus Rhythm),Heart Rhythm = SR (Sinus Rhythm),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,SR (Sinus Rhythm)
+txt_220048=ST (Sinus Tachycardia),Heart Rhythm = ST (Sinus Tachycardia),chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,ST (Sinus Tachycardia)
+txt_220048=V Paced,Heart Rhythm = V Paced,chartevents,220048,indicatrice del valore testuale nelle prime 24 ore,V Paced
+txt_223781=No,Pain Present = No,chartevents,223781,indicatrice del valore testuale nelle prime 24 ore,No
+txt_223781=Yes,Pain Present = Yes,chartevents,223781,indicatrice del valore testuale nelle prime 24 ore,Yes
+txt_223783=Abdominal,Pain Location = Abdominal,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Abdominal
+txt_223783=Back,Pain Location = Back,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Back
+txt_223783=Both Legs,Pain Location = Both Legs,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Both Legs
+txt_223783=Chest Pain,Pain Location = Chest Pain,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Chest Pain
+txt_223783=Generalized,Pain Location = Generalized,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Generalized
+txt_223783=Headache,Pain Location = Headache,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Headache
+txt_223783=Incisional,Pain Location = Incisional,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Incisional
+txt_223783=Left Arm,Pain Location = Left Arm,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Left Arm
+txt_223783=Left Chest,Pain Location = Left Chest,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Left Chest
+txt_223783=Left Hip,Pain Location = Left Hip,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Left Hip
+txt_223783=Left Leg,Pain Location = Left Leg,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Left Leg
+txt_223783=Left Shoulder,Pain Location = Left Shoulder,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Left Shoulder
+txt_223783=Mediastinal,Pain Location = Mediastinal,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Mediastinal
+txt_223783=Neck,Pain Location = Neck,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Neck
+txt_223783=Not Indicated,Pain Location = Not Indicated,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Not Indicated
+txt_223783=Right Arm,Pain Location = Right Arm,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Right Arm
+txt_223783=Right Chest,Pain Location = Right Chest,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Right Chest
+txt_223783=Right Hip,Pain Location = Right Hip,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Right Hip
+txt_223783=Right Leg,Pain Location = Right Leg,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Right Leg
+txt_223783=Right Shoulder,Pain Location = Right Shoulder,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Right Shoulder
+txt_223783=Right Upper Quadrant,Pain Location = Right Upper Quadrant,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Right Upper Quadrant
+txt_223783=Throat,Pain Location = Throat,chartevents,223783,indicatrice del valore testuale nelle prime 24 ore,Throat
+txt_223794=No,Pain Level Acceptable = No,chartevents,223794,indicatrice del valore testuale nelle prime 24 ore,No
+txt_223794=Tolerable,Pain Level Acceptable = Tolerable,chartevents,223794,indicatrice del valore testuale nelle prime 24 ore,Tolerable
+txt_223794=Unable to assess,Pain Level Acceptable = Unable to assess,chartevents,223794,indicatrice del valore testuale nelle prime 24 ore,Unable to assess
+txt_223794=Yes,Pain Level Acceptable = Yes,chartevents,223794,indicatrice del valore testuale nelle prime 24 ore,Yes
+txt_223907=2mm,Pupil Size Right = 2mm,chartevents,223907,indicatrice del valore testuale nelle prime 24 ore,2mm
+txt_223907=3mm,Pupil Size Right = 3mm,chartevents,223907,indicatrice del valore testuale nelle prime 24 ore,3mm
+txt_223907=4mm,Pupil Size Right = 4mm,chartevents,223907,indicatrice del valore testuale nelle prime 24 ore,4mm
+txt_223907=5mm,Pupil Size Right = 5mm,chartevents,223907,indicatrice del valore testuale nelle prime 24 ore,5mm
+txt_223907=Pinpoint,Pupil Size Right = Pinpoint,chartevents,223907,indicatrice del valore testuale nelle prime 24 ore,Pinpoint
+txt_223907=Surgical,Pupil Size Right = Surgical,chartevents,223907,indicatrice del valore testuale nelle prime 24 ore,Surgical
+txt_223934=Absent,Dorsal PedPulse R = Absent,chartevents,223934,indicatrice del valore testuale nelle prime 24 ore,Absent
+txt_223934=Difficult to Palpate,Dorsal PedPulse R = Difficult to Palpate,chartevents,223934,indicatrice del valore testuale nelle prime 24 ore,Difficult to Palpate
+txt_223934=Doppler,Dorsal PedPulse R = Doppler,chartevents,223934,indicatrice del valore testuale nelle prime 24 ore,Doppler
+txt_223934=Easily Palpable,Dorsal PedPulse R = Easily Palpable,chartevents,223934,indicatrice del valore testuale nelle prime 24 ore,Easily Palpable
+txt_223934=Strong/Palpable,Dorsal PedPulse R = Strong/Palpable,chartevents,223934,indicatrice del valore testuale nelle prime 24 ore,Strong/Palpable
+txt_223934=Weak Palpable,Dorsal PedPulse R = Weak Palpable,chartevents,223934,indicatrice del valore testuale nelle prime 24 ore,Weak Palpable
+txt_223935=Absent,PostTib. Pulses R = Absent,chartevents,223935,indicatrice del valore testuale nelle prime 24 ore,Absent
+txt_223935=Difficult to Palpate,PostTib. Pulses R = Difficult to Palpate,chartevents,223935,indicatrice del valore testuale nelle prime 24 ore,Difficult to Palpate
+txt_223935=Doppler,PostTib. Pulses R = Doppler,chartevents,223935,indicatrice del valore testuale nelle prime 24 ore,Doppler
+txt_223935=Easily Palpable,PostTib. Pulses R = Easily Palpable,chartevents,223935,indicatrice del valore testuale nelle prime 24 ore,Easily Palpable
+txt_223935=Strong/Palpable,PostTib. Pulses R = Strong/Palpable,chartevents,223935,indicatrice del valore testuale nelle prime 24 ore,Strong/Palpable
+txt_223935=Weak Palpable,PostTib. Pulses R = Weak Palpable,chartevents,223935,indicatrice del valore testuale nelle prime 24 ore,Weak Palpable
+txt_223943=Absent,Dorsal PedPulse L = Absent,chartevents,223943,indicatrice del valore testuale nelle prime 24 ore,Absent
+txt_223943=Difficult to Palpate,Dorsal PedPulse L = Difficult to Palpate,chartevents,223943,indicatrice del valore testuale nelle prime 24 ore,Difficult to Palpate
+txt_223943=Doppler,Dorsal PedPulse L = Doppler,chartevents,223943,indicatrice del valore testuale nelle prime 24 ore,Doppler
+txt_223943=Easily Palpable,Dorsal PedPulse L = Easily Palpable,chartevents,223943,indicatrice del valore testuale nelle prime 24 ore,Easily Palpable
+txt_223943=Strong/Palpable,Dorsal PedPulse L = Strong/Palpable,chartevents,223943,indicatrice del valore testuale nelle prime 24 ore,Strong/Palpable
+txt_223943=Weak Palpable,Dorsal PedPulse L = Weak Palpable,chartevents,223943,indicatrice del valore testuale nelle prime 24 ore,Weak Palpable
+txt_223947=Absent,PostTib. Pulses L = Absent,chartevents,223947,indicatrice del valore testuale nelle prime 24 ore,Absent
+txt_223947=Difficult to Palpate,PostTib. Pulses L = Difficult to Palpate,chartevents,223947,indicatrice del valore testuale nelle prime 24 ore,Difficult to Palpate
+txt_223947=Doppler,PostTib. Pulses L = Doppler,chartevents,223947,indicatrice del valore testuale nelle prime 24 ore,Doppler
+txt_223947=Easily Palpable,PostTib. Pulses L = Easily Palpable,chartevents,223947,indicatrice del valore testuale nelle prime 24 ore,Easily Palpable
+txt_223947=Strong/Palpable,PostTib. Pulses L = Strong/Palpable,chartevents,223947,indicatrice del valore testuale nelle prime 24 ore,Strong/Palpable
+txt_223947=Weak Palpable,PostTib. Pulses L = Weak Palpable,chartevents,223947,indicatrice del valore testuale nelle prime 24 ore,Weak Palpable
+txt_223951=Abnormal >3 Seconds,Capillary Refill R = Abnormal >3 Seconds,chartevents,223951,indicatrice del valore testuale nelle prime 24 ore,Abnormal >3 Seconds
+txt_223951=Normal <3 Seconds,Capillary Refill R = Normal <3 Seconds,chartevents,223951,indicatrice del valore testuale nelle prime 24 ore,Normal <3 Seconds
+txt_223976=Normal,RUE Color = Normal,chartevents,223976,indicatrice del valore testuale nelle prime 24 ore,Normal
+txt_223976=Pale,RUE Color = Pale,chartevents,223976,indicatrice del valore testuale nelle prime 24 ore,Pale
+txt_223979=Dusky,RLE Color = Dusky,chartevents,223979,indicatrice del valore testuale nelle prime 24 ore,Dusky
+txt_223979=Flushed,RLE Color = Flushed,chartevents,223979,indicatrice del valore testuale nelle prime 24 ore,Flushed
+txt_223979=Mottled,RLE Color = Mottled,chartevents,223979,indicatrice del valore testuale nelle prime 24 ore,Mottled
+txt_223979=Normal,RLE Color = Normal,chartevents,223979,indicatrice del valore testuale nelle prime 24 ore,Normal
+txt_223979=Pale,RLE Color = Pale,chartevents,223979,indicatrice del valore testuale nelle prime 24 ore,Pale
+txt_223979=Pink,RLE Color = Pink,chartevents,223979,indicatrice del valore testuale nelle prime 24 ore,Pink
+txt_223982=Normal,LUE Color = Normal,chartevents,223982,indicatrice del valore testuale nelle prime 24 ore,Normal
+txt_223982=Pale,LUE Color = Pale,chartevents,223982,indicatrice del valore testuale nelle prime 24 ore,Pale
+txt_223983=Dusky,LLE Color = Dusky,chartevents,223983,indicatrice del valore testuale nelle prime 24 ore,Dusky
+txt_223983=Flushed,LLE Color = Flushed,chartevents,223983,indicatrice del valore testuale nelle prime 24 ore,Flushed
+txt_223983=Mottled,LLE Color = Mottled,chartevents,223983,indicatrice del valore testuale nelle prime 24 ore,Mottled
+txt_223983=Normal,LLE Color = Normal,chartevents,223983,indicatrice del valore testuale nelle prime 24 ore,Normal
+txt_223983=Pale,LLE Color = Pale,chartevents,223983,indicatrice del valore testuale nelle prime 24 ore,Pale
+txt_223983=Pink,LLE Color = Pink,chartevents,223983,indicatrice del valore testuale nelle prime 24 ore,Pink
+txt_223986=Clear,RUL Lung Sounds = Clear,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Clear
+txt_223986=Crackles,RUL Lung Sounds = Crackles,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Crackles
+txt_223986=Diminished,RUL Lung Sounds = Diminished,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Diminished
+txt_223986=Exp Wheeze,RUL Lung Sounds = Exp Wheeze,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Exp Wheeze
+txt_223986=Ins/Exp Wheeze,RUL Lung Sounds = Ins/Exp Wheeze,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Ins/Exp Wheeze
+txt_223986=Insp Wheeze,RUL Lung Sounds = Insp Wheeze,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Insp Wheeze
+txt_223986=Rhonchi,RUL Lung Sounds = Rhonchi,chartevents,223986,indicatrice del valore testuale nelle prime 24 ore,Rhonchi
+txt_223987=Clear,RLL Lung Sounds = Clear,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Clear
+txt_223987=Crackles,RLL Lung Sounds = Crackles,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Crackles
+txt_223987=Diminished,RLL Lung Sounds = Diminished,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Diminished
+txt_223987=Exp Wheeze,RLL Lung Sounds = Exp Wheeze,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Exp Wheeze
+txt_223987=Insp Wheeze,RLL Lung Sounds = Insp Wheeze,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Insp Wheeze
+txt_223987=Insp/Exp Wheeze,RLL Lung Sounds = Insp/Exp Wheeze,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Insp/Exp Wheeze
+txt_223987=Rhonchi,RLL Lung Sounds = Rhonchi,chartevents,223987,indicatrice del valore testuale nelle prime 24 ore,Rhonchi
+txt_223988=Clear,LUL Lung Sounds = Clear,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Clear
+txt_223988=Crackles,LUL Lung Sounds = Crackles,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Crackles
+txt_223988=Diminished,LUL Lung Sounds = Diminished,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Diminished
+txt_223988=Exp Wheeze,LUL Lung Sounds = Exp Wheeze,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Exp Wheeze
+txt_223988=Ins/Exp Wheeze,LUL Lung Sounds = Ins/Exp Wheeze,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Ins/Exp Wheeze
+txt_223988=Insp Wheeze,LUL Lung Sounds = Insp Wheeze,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Insp Wheeze
+txt_223988=Rhonchi,LUL Lung Sounds = Rhonchi,chartevents,223988,indicatrice del valore testuale nelle prime 24 ore,Rhonchi
+txt_223989=Clear,LLL Lung Sounds = Clear,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Clear
+txt_223989=Crackles,LLL Lung Sounds = Crackles,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Crackles
+txt_223989=Diminished,LLL Lung Sounds = Diminished,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Diminished
+txt_223989=Exp Wheeze,LLL Lung Sounds = Exp Wheeze,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Exp Wheeze
+txt_223989=Ins/Exp Wheeze,LLL Lung Sounds = Ins/Exp Wheeze,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Ins/Exp Wheeze
+txt_223989=Insp Wheeze,LLL Lung Sounds = Insp Wheeze,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Insp Wheeze
+txt_223989=Rhonchi,LLL Lung Sounds = Rhonchi,chartevents,223989,indicatrice del valore testuale nelle prime 24 ore,Rhonchi
+txt_223991=None,Cough Effort = None,chartevents,223991,indicatrice del valore testuale nelle prime 24 ore,None
+txt_223991=Strong,Cough Effort = Strong,chartevents,223991,indicatrice del valore testuale nelle prime 24 ore,Strong
+txt_223991=Weak,Cough Effort = Weak,chartevents,223991,indicatrice del valore testuale nelle prime 24 ore,Weak
+txt_223999=Bleeding Gum,Oral Cavity = Bleeding Gum,chartevents,223999,indicatrice del valore testuale nelle prime 24 ore,Bleeding Gum
+txt_223999=Dentures,Oral Cavity = Dentures,chartevents,223999,indicatrice del valore testuale nelle prime 24 ore,Dentures
+txt_223999=Loose Teeth,Oral Cavity = Loose Teeth,chartevents,223999,indicatrice del valore testuale nelle prime 24 ore,Loose Teeth
+txt_223999=Poor Dentition,Oral Cavity = Poor Dentition,chartevents,223999,indicatrice del valore testuale nelle prime 24 ore,Poor Dentition
+txt_223999=Teeth/Tissue WNL,Oral Cavity = Teeth/Tissue WNL,chartevents,223999,indicatrice del valore testuale nelle prime 24 ore,Teeth/Tissue WNL
+txt_224003=Ascites,Abdominal Assessment = Ascites,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Ascites
+txt_224003=Firm,Abdominal Assessment = Firm,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Firm
+txt_224003=Firm Distended,Abdominal Assessment = Firm Distended,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Firm Distended
+txt_224003=Non-Distended,Abdominal Assessment = Non-Distended,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Non-Distended
+txt_224003=Obese,Abdominal Assessment = Obese,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Obese
+txt_224003=Open,Abdominal Assessment = Open,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Open
+txt_224003=Soft,Abdominal Assessment = Soft,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Soft
+txt_224003=Soft Distended,Abdominal Assessment = Soft Distended,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Soft Distended
+txt_224003=Tender,Abdominal Assessment = Tender,chartevents,224003,indicatrice del valore testuale nelle prime 24 ore,Tender
+txt_224004=Absent,Bowel Sounds = Absent,chartevents,224004,indicatrice del valore testuale nelle prime 24 ore,Absent
+txt_224004=Hyperactive,Bowel Sounds = Hyperactive,chartevents,224004,indicatrice del valore testuale nelle prime 24 ore,Hyperactive
+txt_224004=Hypoactive,Bowel Sounds = Hypoactive,chartevents,224004,indicatrice del valore testuale nelle prime 24 ore,Hypoactive
+txt_224004=Present,Bowel Sounds = Present,chartevents,224004,indicatrice del valore testuale nelle prime 24 ore,Present
+txt_224016=Amber,Urine Color = Amber,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Amber
+txt_224016=Icteric,Urine Color = Icteric,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Icteric
+txt_224016=Light Yellow,Urine Color = Light Yellow,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Light Yellow
+txt_224016=Orange,Urine Color = Orange,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Orange
+txt_224016=Pink,Urine Color = Pink,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Pink
+txt_224016=Red,Urine Color = Red,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Red
+txt_224016=Yellow,Urine Color = Yellow,chartevents,224016,indicatrice del valore testuale nelle prime 24 ore,Yellow
+txt_224026=Impaired,Skin Integrity = Impaired,chartevents,224026,indicatrice del valore testuale nelle prime 24 ore,Impaired
+txt_224026=Intact,Skin Integrity = Intact,chartevents,224026,indicatrice del valore testuale nelle prime 24 ore,Intact
+txt_224027=Cool,Skin Temperature = Cool,chartevents,224027,indicatrice del valore testuale nelle prime 24 ore,Cool
+txt_224027=Hot,Skin Temperature = Hot,chartevents,224027,indicatrice del valore testuale nelle prime 24 ore,Hot
+txt_224027=Warm,Skin Temperature = Warm,chartevents,224027,indicatrice del valore testuale nelle prime 24 ore,Warm
+txt_224028=Flushed,Skin Color = Flushed,chartevents,224028,indicatrice del valore testuale nelle prime 24 ore,Flushed
+txt_224028=Jaundiced,Skin Color = Jaundiced,chartevents,224028,indicatrice del valore testuale nelle prime 24 ore,Jaundiced
+txt_224028=Normal for Race,Skin Color = Normal for Race,chartevents,224028,indicatrice del valore testuale nelle prime 24 ore,Normal for Race
+txt_224028=Pale,Skin Color = Pale,chartevents,224028,indicatrice del valore testuale nelle prime 24 ore,Pale
+txt_224031=Ascites,Edema Location = Ascites,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Ascites
+txt_224031=Both Arms,Edema Location = Both Arms,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Both Arms
+txt_224031=Both Hands,Edema Location = Both Hands,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Both Hands
+txt_224031=Both Legs,Edema Location = Both Legs,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Both Legs
+txt_224031=Facial,Edema Location = Facial,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Facial
+txt_224031=General,Edema Location = General,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,General
+txt_224031=Left Arm,Edema Location = Left Arm,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Left Arm
+txt_224031=Left Leg,Edema Location = Left Leg,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Left Leg
+txt_224031=None,Edema Location = None,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,None
+txt_224031=Pedal,Edema Location = Pedal,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Pedal
+txt_224031=Periorbital,Edema Location = Periorbital,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Periorbital
+txt_224031=Right Arm,Edema Location = Right Arm,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Right Arm
+txt_224031=Right Leg,Edema Location = Right Leg,chartevents,224031,indicatrice del valore testuale nelle prime 24 ore,Right Leg
+txt_224308=Abnormal >3 Seconds,Capillary Refill L = Abnormal >3 Seconds,chartevents,224308,indicatrice del valore testuale nelle prime 24 ore,Abnormal >3 Seconds
+txt_224308=Normal <3 Seconds,Capillary Refill L = Normal <3 Seconds,chartevents,224308,indicatrice del valore testuale nelle prime 24 ore,Normal <3 Seconds
+txt_224650=None,Ectopy Type 1 = None,chartevents,224650,indicatrice del valore testuale nelle prime 24 ore,None
+txt_224650=PAC's,Ectopy Type 1 = PAC's,chartevents,224650,indicatrice del valore testuale nelle prime 24 ore,PAC's
+txt_224650=PVC's,Ectopy Type 1 = PVC's,chartevents,224650,indicatrice del valore testuale nelle prime 24 ore,PVC's
+txt_224733=2mm,Pupil Size Left = 2mm,chartevents,224733,indicatrice del valore testuale nelle prime 24 ore,2mm
+txt_224733=3mm,Pupil Size Left = 3mm,chartevents,224733,indicatrice del valore testuale nelle prime 24 ore,3mm
+txt_224733=4mm,Pupil Size Left = 4mm,chartevents,224733,indicatrice del valore testuale nelle prime 24 ore,4mm
+txt_224733=5mm,Pupil Size Left = 5mm,chartevents,224733,indicatrice del valore testuale nelle prime 24 ore,5mm
+txt_224733=Pinpoint,Pupil Size Left = Pinpoint,chartevents,224733,indicatrice del valore testuale nelle prime 24 ore,Pinpoint
+txt_224733=Surgical,Pupil Size Left = Surgical,chartevents,224733,indicatrice del valore testuale nelle prime 24 ore,Surgical
+txt_224767=Cold,RUE Temp = Cold,chartevents,224767,indicatrice del valore testuale nelle prime 24 ore,Cold
+txt_224767=Cool,RUE Temp = Cool,chartevents,224767,indicatrice del valore testuale nelle prime 24 ore,Cool
+txt_224767=Hot,RUE Temp = Hot,chartevents,224767,indicatrice del valore testuale nelle prime 24 ore,Hot
+txt_224767=Warm,RUE Temp = Warm,chartevents,224767,indicatrice del valore testuale nelle prime 24 ore,Warm
+txt_224769=Cold,LUE Temp = Cold,chartevents,224769,indicatrice del valore testuale nelle prime 24 ore,Cold
+txt_224769=Cool,LUE Temp = Cool,chartevents,224769,indicatrice del valore testuale nelle prime 24 ore,Cool
+txt_224769=Hot,LUE Temp = Hot,chartevents,224769,indicatrice del valore testuale nelle prime 24 ore,Hot
+txt_224769=Warm,LUE Temp = Warm,chartevents,224769,indicatrice del valore testuale nelle prime 24 ore,Warm
+txt_224771=Cold,RLE Temp = Cold,chartevents,224771,indicatrice del valore testuale nelle prime 24 ore,Cold
+txt_224771=Cool,RLE Temp = Cool,chartevents,224771,indicatrice del valore testuale nelle prime 24 ore,Cool
+txt_224771=Hot,RLE Temp = Hot,chartevents,224771,indicatrice del valore testuale nelle prime 24 ore,Hot
+txt_224771=Warm,RLE Temp = Warm,chartevents,224771,indicatrice del valore testuale nelle prime 24 ore,Warm
+txt_224773=Cold,LLE Temp = Cold,chartevents,224773,indicatrice del valore testuale nelle prime 24 ore,Cold
+txt_224773=Cool,LLE Temp = Cool,chartevents,224773,indicatrice del valore testuale nelle prime 24 ore,Cool
+txt_224773=Hot,LLE Temp = Hot,chartevents,224773,indicatrice del valore testuale nelle prime 24 ore,Hot
+txt_224773=Warm,LLE Temp = Warm,chartevents,224773,indicatrice del valore testuale nelle prime 24 ore,Warm
+txt_224860=Clammy,Skin Condition = Clammy,chartevents,224860,indicatrice del valore testuale nelle prime 24 ore,Clammy
+txt_224860=Diaphoretic,Skin Condition = Diaphoretic,chartevents,224860,indicatrice del valore testuale nelle prime 24 ore,Diaphoretic
+txt_224860=Dry,Skin Condition = Dry,chartevents,224860,indicatrice del valore testuale nelle prime 24 ore,Dry
+txt_224860=Moist,Skin Condition = Moist,chartevents,224860,indicatrice del valore testuale nelle prime 24 ore,Moist
+txt_224876=Clear,Urine Appearance = Clear,chartevents,224876,indicatrice del valore testuale nelle prime 24 ore,Clear
+txt_224876=Clots,Urine Appearance = Clots,chartevents,224876,indicatrice del valore testuale nelle prime 24 ore,Clots
+txt_224876=Cloudy,Urine Appearance = Cloudy,chartevents,224876,indicatrice del valore testuale nelle prime 24 ore,Cloudy
+txt_224876=Sediment,Urine Appearance = Sediment,chartevents,224876,indicatrice del valore testuale nelle prime 24 ore,Sediment
+txt_227121=Brisk,Pupil Response Right = Brisk,chartevents,227121,indicatrice del valore testuale nelle prime 24 ore,Brisk
+txt_227121=Non-reactive,Pupil Response Right = Non-reactive,chartevents,227121,indicatrice del valore testuale nelle prime 24 ore,Non-reactive
+txt_227121=Sluggish,Pupil Response Right = Sluggish,chartevents,227121,indicatrice del valore testuale nelle prime 24 ore,Sluggish
+txt_227288=Brisk,Pupil Response Left = Brisk,chartevents,227288,indicatrice del valore testuale nelle prime 24 ore,Brisk
+txt_227288=Non-reactive,Pupil Response Left = Non-reactive,chartevents,227288,indicatrice del valore testuale nelle prime 24 ore,Non-reactive
+txt_227288=Sluggish,Pupil Response Left = Sluggish,chartevents,227288,indicatrice del valore testuale nelle prime 24 ore,Sluggish
+admission_location=CLINIC REFERRAL,admission_location = CLINIC REFERRAL,admissions,,indicatrice di admission_location,CLINIC REFERRAL
+admission_location=EMERGENCY ROOM,admission_location = EMERGENCY ROOM,admissions,,indicatrice di admission_location,EMERGENCY ROOM
+admission_location=PHYSICIAN REFERRAL,admission_location = PHYSICIAN REFERRAL,admissions,,indicatrice di admission_location,PHYSICIAN REFERRAL
+admission_location=PROCEDURE SITE,admission_location = PROCEDURE SITE,admissions,,indicatrice di admission_location,PROCEDURE SITE
+admission_location=TRANSFER FROM HOSPITAL,admission_location = TRANSFER FROM HOSPITAL,admissions,,indicatrice di admission_location,TRANSFER FROM HOSPITAL
+admission_location=TRANSFER FROM SKILLED NURSING FACILITY,admission_location = TRANSFER FROM SKILLED NURSING FACILITY,admissions,,indicatrice di admission_location,TRANSFER FROM SKILLED NURSING FACILITY
+admission_location=WALK-IN/SELF REFERRAL,admission_location = WALK-IN/SELF REFERRAL,admissions,,indicatrice di admission_location,WALK-IN/SELF REFERRAL
+admission_type=DIRECT EMER.,admission_type = DIRECT EMER.,admissions,,indicatrice di admission_type,DIRECT EMER.
+admission_type=ELECTIVE,admission_type = ELECTIVE,admissions,,indicatrice di admission_type,ELECTIVE
+admission_type=EW EMER.,admission_type = EW EMER.,admissions,,indicatrice di admission_type,EW EMER.
+admission_type=OBSERVATION ADMIT,admission_type = OBSERVATION ADMIT,admissions,,indicatrice di admission_type,OBSERVATION ADMIT
+admission_type=SURGICAL SAME DAY ADMISSION,admission_type = SURGICAL SAME DAY ADMISSION,admissions,,indicatrice di admission_type,SURGICAL SAME DAY ADMISSION
+admission_type=URGENT,admission_type = URGENT,admissions,,indicatrice di admission_type,URGENT
+first_careunit=Cardiac Vascular Intensive Care Unit (CVICU),first_careunit = Cardiac Vascular Intensive Care Unit (CVICU),icustays,,indicatrice di first_careunit,Cardiac Vascular Intensive Care Unit (CVICU)
+first_careunit=Coronary Care Unit (CCU),first_careunit = Coronary Care Unit (CCU),icustays,,indicatrice di first_careunit,Coronary Care Unit (CCU)
+first_careunit=Medical Intensive Care Unit (MICU),first_careunit = Medical Intensive Care Unit (MICU),icustays,,indicatrice di first_careunit,Medical Intensive Care Unit (MICU)
+first_careunit=Medical/Surgical Intensive Care Unit (MICU/SICU),first_careunit = Medical/Surgical Intensive Care Unit (MICU/SICU),icustays,,indicatrice di first_careunit,Medical/Surgical Intensive Care Unit (MICU/SICU)
+first_careunit=Neuro Intermediate,first_careunit = Neuro Intermediate,icustays,,indicatrice di first_careunit,Neuro Intermediate
+first_careunit=Neuro Stepdown,first_careunit = Neuro Stepdown,icustays,,indicatrice di first_careunit,Neuro Stepdown
+first_careunit=Neuro Surgical Intensive Care Unit (Neuro SICU),first_careunit = Neuro Surgical Intensive Care Unit (Neuro SICU),icustays,,indicatrice di first_careunit,Neuro Surgical Intensive Care Unit (Neuro SICU)
+first_careunit=Surgical Intensive Care Unit (SICU),first_careunit = Surgical Intensive Care Unit (SICU),icustays,,indicatrice di first_careunit,Surgical Intensive Care Unit (SICU)
+first_careunit=Trauma SICU (TSICU),first_careunit = Trauma SICU (TSICU),icustays,,indicatrice di first_careunit,Trauma SICU (TSICU)

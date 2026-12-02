@@ -1,0 +1,59 @@
+# Servizi e portale. Dati e registro si possono cambiare con le variabili DATI e REGISTRO_CARTELLA, per esempio
+# per il dataset di esempio: DATI=../data/esempio REGISTRO_CARTELLA=../data/esecuzioni_esempio docker compose up --build
+services:
+  lasso:
+    build: ./lasso
+    ports:
+      - "8001:8000"
+    volumes:
+      - ${DATI:-../data/processed/preparato}:/dati:ro
+    environment:
+      N_MASSIMO: "80"
+
+  qubo:
+    build: ./qubo
+    ports:
+      - "8002:8000"
+    volumes:
+      - ${DATI:-../data/processed/preparato}:/dati:ro
+    environment:
+      N_MASSIMO: "80"
+      SEME_PERMUTAZIONI: "2026"
+      SEME_PARTI: "2026"
+
+  qaoa:
+    build: ./qaoa
+    ports:
+      - "8003:8000"
+    environment:
+      N_MASSIMO: "12"
+
+  valutazione:
+    build: ./valutazione
+    ports:
+      - "8004:8000"
+    volumes:
+      - ${DATI:-../data/processed/preparato}:/dati:ro
+    environment:
+      SEME_PARTI: "2026"
+
+  portale:
+    build: ./portale
+    user: "1000:1000"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ${DATI:-../data/processed/preparato}:/dati:ro
+      - ${REGISTRO_CARTELLA:-../data/esecuzioni_storetime}:/registro
+    environment:
+      URL_LASSO: "http://lasso:8000"
+      URL_QUBO: "http://qubo:8000"
+      URL_QAOA: "http://qaoa:8000"
+      URL_VALUTAZIONE: "http://valutazione:8000"
+      REGISTRO: "/registro/registro.jsonl"
+      TARATURE: "/registro/tarature.jsonl"
+    depends_on:
+      - lasso
+      - qubo
+      - qaoa
+      - valutazione

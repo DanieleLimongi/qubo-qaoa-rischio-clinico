@@ -1,0 +1,6 @@
+n = 5: LASSO su 327 colonne e 59,417 permanenze, C = 2.4582e-04 (esatto True, 8 passi), 51 s
+  -0.2241  GCS - Eye Opening (max)
+  -0.1400  Braden Mobility (max)
+  -0.1094  Braden Sensory Perception (max)
+  +0.0652  Mental status (min)
+  +0.0074  Respiratory Rate (mean)

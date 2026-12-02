@@ -1,0 +1,11 @@
+[14:28] n = 5, secondo tempo (controlli di alfa, C3, C4): alfa_controlli c3 errori_unisci c4_controllo c4 auc riassunto
+[14:28] memoria libera 6276 MB: fino a 4 processi insieme, 4 fili ciascuno
+[14:28] stima: circa 5 min (si aggiorna strada facendo)
+[14:30] n = 5: alfa_controlli fatta in 2 min · trascorsi 2 min · mancano circa 3 min
+[14:30] n = 5: c3 fatta in meno di 1 min · trascorsi 2 min · mancano circa 1 min
+[14:30] n = 5: errori_unisci fatta in meno di 1 min · trascorsi 2 min · mancano circa 1 min
+[14:30] n = 5: c4_controllo fatta in meno di 1 min · trascorsi 2 min · mancano circa 1 min
+[14:30] n = 5: c4 fatta in meno di 1 min · trascorsi 3 min · mancano circa 1 min
+[14:31] n = 5: auc fatta in meno di 1 min · trascorsi 3 min · mancano circa meno di 1 min
+[14:31] n = 5: riassunto fatta in meno di 1 min · trascorsi 3 min · mancano circa meno di 1 min
+[14:31] n = 5: secondo tempo (controlli di alfa, C3, C4) finito in 3 min; i numeri sono in reports/esperimenti_tesi/riassunto_n5.txt

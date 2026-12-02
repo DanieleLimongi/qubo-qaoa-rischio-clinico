@@ -1,0 +1,8 @@
+p 5 d 4: lam 0.02500 CZ 1256 criterio -0.40384 A1 0.132 posto 5 A3 14.9% 269 s
+p 5 d 5: lam 0.01250 CZ 1256 criterio -0.41145 A1 0.091 posto 1 A3 72.0% 285 s
+p 5 d 6: lam 0.00625 CZ 1256 criterio -0.39994 A1 0.071 posto 6 A3 20.3% 301 s
+p 6 d 4: lam 0.02500 CZ 1570 criterio -0.38914 A1 0.135 posto 3 A3 19.6% 370 s
+p 6 d 5: lam 0.01250 CZ 1570 criterio -0.38451 A1 0.114 posto 10 A3 12.0% 381 s
+p 6 d 6: lam 0.00625 CZ 1570 criterio -0.35932 A1 0.097 posto 17 A3 3.8% 374 s
+parte 0/1 finita in 1983 s
+fatto in 1983 s; uscita in strati_n12_p56.json

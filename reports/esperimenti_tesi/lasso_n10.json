@@ -1,0 +1,45 @@
+{
+ "n": 10,
+ "variabili": [
+  "max_220739",
+  "max_224057",
+  "max_224054",
+  "min_227346",
+  "mean_220210",
+  "max_50868",
+  "txt_223988=Rhonchi",
+  "txt_223986=Rhonchi",
+  "max_50970",
+  "txt_223783=Incisional"
+ ],
+ "etichette": [
+  "GCS - Eye Opening (max)",
+  "Braden Mobility (max)",
+  "Braden Sensory Perception (max)",
+  "Mental status (min)",
+  "Respiratory Rate (mean)",
+  "Anion Gap (max)",
+  "LUL Lung Sounds = Rhonchi",
+  "RUL Lung Sounds = Rhonchi",
+  "Phosphate (max)",
+  "Pain Location = Incisional"
+ ],
+ "pesi": [
+  -0.27578804632831283,
+  -0.1653142203461797,
+  -0.11917242792860967,
+  0.09142099659559387,
+  0.059995124839306524,
+  0.03206981626713247,
+  0.027417011675699793,
+  0.008815295891739542,
+  0.00696738647600727,
+  -0.0009234241640020136
+ ],
+ "penalita_C": 0.0003198032054864794,
+ "esatto": true,
+ "passi_bisezione": 12,
+ "righe": 59417,
+ "colonne_candidate": 327,
+ "secondi": 95.77144289016724
+}

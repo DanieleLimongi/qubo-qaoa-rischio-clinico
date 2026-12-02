@@ -1,0 +1,4 @@
+n = 5, p = 3, lam di C2 0.04375 (bloccato), candidati 1; CZ 0.10% (fattore 0.256); errori medi del modello {'sx': 5.8587020472344875e-05, 'cz_11': 0.0009999999999980025, 'cz_10': 0.001000000000000334}: ok
+n = 5, CZ 0.10%: A1 0.557 A2 20.496% posto 1 A3 100.0%; finita in 1 s
+n = 5, p = 3, lam di C2 0.04375 (bloccato), candidati 1; CZ 0.50% (fattore 1.281); errori medi del modello {'sx': 0.0002929351023618354, 'cz_11': 0.00499999999999956, 'cz_10': 0.005000000000001115}: ok
+n = 5, CZ 0.50%: A1 0.526 A2 20.082% posto 1 A3 100.0%; finita in 1 s

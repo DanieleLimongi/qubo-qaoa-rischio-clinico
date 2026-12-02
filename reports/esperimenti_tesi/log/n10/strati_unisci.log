@@ -1,0 +1,7 @@
+n = 10: strati provati [1, 2, 3, 4, 5, 6]; scelti p = 4, lam = 0.02656 (criterio -0.38793); A3 95.7% (stretta 59.3%), posto di S* 1
+  p = 1: miglior lam 0.00166, criterio -0.37024, CZ 160, A3 3.0% (stretta 0.4%)
+  p = 2: miglior lam 0.01328, criterio -0.38620, CZ 313, A3 75.7% (stretta 30.1%)
+  p = 3: miglior lam 0.01328, criterio -0.38737, CZ 497, A3 86.0% (stretta 41.9%)
+  p = 4: miglior lam 0.02656, criterio -0.38793, CZ 678, A3 95.7% (stretta 59.3%)
+  p = 5: miglior lam 0.02656, criterio -0.38777, CZ 848, A3 93.3% (stretta 34.0%)
+  p = 6: miglior lam 0.02656, criterio -0.38156, CZ 1059, A3 29.8% (stretta 8.0%)

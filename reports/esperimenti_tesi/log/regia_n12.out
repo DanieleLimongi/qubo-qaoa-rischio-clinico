@@ -1,0 +1,44 @@
+[15:14] n = 12, primo tempo (numeri dell'abstract): lasso alfa istanze classico angoli strati strati_unisci c1 c2 c2_unisci auc riferimenti riassunto
+[15:14] memoria libera 6298 MB: fino a 1 processi insieme, 16 fili ciascuno
+[15:14] stima: circa 33 min (si aggiorna strada facendo)
+[15:16] n = 12: lasso fatta in 1 min · trascorsi 1 min · mancano circa 32 min
+[15:17] n = 12: alfa fatta in 1 min · trascorsi 3 min · mancano circa 30 min
+[15:17] n = 12: istanze fatta in meno di 1 min · trascorsi 3 min · mancano circa 29 min
+[15:17] n = 12: classico fatta in meno di 1 min · trascorsi 3 min · mancano circa 29 min
+[15:19] n = 12: angoli fatta in 2 min · trascorsi 4 min · mancano circa 26 min
+[15:20]   strati: 3/108 coppie (pesate per strati) · mancano circa 36 min per questa fase, 44 min in tutto
+[15:21]   strati: 9/108 coppie (pesate per strati) · mancano circa 23 min per questa fase, 31 min in tutto
+[15:22]   strati: 15/108 coppie (pesate per strati) · mancano circa 19 min per questa fase, 27 min in tutto
+[15:23]   strati: 21/108 coppie (pesate per strati) · mancano circa 17 min per questa fase, 25 min in tutto
+[15:24]   strati: 27/108 coppie (pesate per strati) · mancano circa 16 min per questa fase, 23 min in tutto
+[15:25]   strati: 31/108 coppie (pesate per strati) · mancano circa 15 min per questa fase, 23 min in tutto
+[15:26]   strati: 35/108 coppie (pesate per strati) · mancano circa 15 min per questa fase, 23 min in tutto
+[15:27]   strati: 43/108 coppie (pesate per strati) · mancano circa 13 min per questa fase, 20 min in tutto
+[15:28]   strati: 47/108 coppie (pesate per strati) · mancano circa 12 min per questa fase, 20 min in tutto
+[15:29]   strati: 51/108 coppie (pesate per strati) · mancano circa 12 min per questa fase, 19 min in tutto
+[15:30]   strati: 59/108 coppie (pesate per strati) · mancano circa 9 min per questa fase, 17 min in tutto
+[15:31]   strati: 63/108 coppie (pesate per strati) · mancano circa 9 min per questa fase, 17 min in tutto
+[15:32]   strati: 68/108 coppie (pesate per strati) · mancano circa 8 min per questa fase, 16 min in tutto
+[15:33]   strati: 73/108 coppie (pesate per strati) · mancano circa 7 min per questa fase, 15 min in tutto
+[15:34]   strati: 78/108 coppie (pesate per strati) · mancano circa 6 min per questa fase, 14 min in tutto
+[15:35]   strati: 83/108 coppie (pesate per strati) · mancano circa 5 min per questa fase, 13 min in tutto
+[15:36]   strati: 88/108 coppie (pesate per strati) · mancano circa 4 min per questa fase, 12 min in tutto
+[15:37]   strati: 93/108 coppie (pesate per strati) · mancano circa 3 min per questa fase, 11 min in tutto
+[15:38]   strati: 98/108 coppie (pesate per strati) · mancano circa 2 min per questa fase, 10 min in tutto
+[15:39]   strati: 103/108 coppie (pesate per strati) · mancano circa 1 min per questa fase, 9 min in tutto
+[15:40] n = 12: strati fatta in 21 min · trascorsi 26 min · mancano circa 9 min
+[15:40] n = 12: strati_unisci fatta in meno di 1 min · trascorsi 26 min · mancano circa 9 min
+[15:40] n = 12: c1 fatta in meno di 1 min · trascorsi 26 min · mancano circa 8 min
+[15:41]   c2: 2/10 pesi e controllo · mancano circa 4 min per questa fase, 6 min in tutto
+[15:42]   c2: 5/10 pesi e controllo · mancano circa 2 min per questa fase, 4 min in tutto
+[15:43]   c2: 7/10 pesi e controllo · mancano circa 1 min per questa fase, 4 min in tutto
+[15:44]   c2: 9/10 pesi e controllo · mancano circa meno di 1 min per questa fase, 3 min in tutto
+[15:44] n = 12: c2 fatta in 4 min · trascorsi 30 min · mancano circa 2 min
+[15:45] n = 12: c2_unisci fatta in meno di 1 min · trascorsi 30 min · mancano circa 2 min
+[15:45] n = 12: auc fatta in meno di 1 min · trascorsi 31 min · mancano circa 1 min
+[15:46] n = 12: riferimenti fatta in meno di 1 min · trascorsi 32 min · mancano circa meno di 1 min
+[15:46] n = 12: riassunto fatta in meno di 1 min · trascorsi 32 min · mancano circa meno di 1 min
+[15:46] n = 12: primo tempo (numeri dell'abstract) finito in 32 min; i numeri sono in reports/esperimenti_tesi/riassunto_n12.txt
+[15:46] n = 12, secondo tempo (controlli di alfa, C3, C4): alfa_controlli c3 errori_unisci c4_controllo c4 auc riassunto
+[15:46] memoria libera 6281 MB: fino a 1 processi insieme, 16 fili ciascuno
+[15:46] stima: circa 16 min (si aggiorna strada facendo)

@@ -1,0 +1,7 @@
+[17:39] 1/2 CV annidata (05, 12, alfa 0,4): circa 17 minuti
+[17:48] CV annidata fatta in 9 min
+[17:48] 2/2 LASSO con i valori limitati, calibrazione, candidati e misure, insieme: circa 7 minuti
+[17:52] lasso_winsor fatta
+[17:52] calibrazione_sviluppo fatta
+[17:52] candidati_misure NON riuscita (log reports/esperimenti_tesi/fase5/candidati_misure.log)
+[17:52] fase 5 finita in 13 min, CON ERRORI

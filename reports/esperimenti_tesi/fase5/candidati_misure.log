@@ -1,0 +1,41 @@
+
+n = 5, p = 3, regola: 1 candidati; C3 rifatta, scarto dalle distribuzioni salvate 0.0e+00
+  candidati (100.000 misure):          1       3       5      10
+    C1                          100.0%  100.0%  100.0%  100.0%
+    C2                          100.0%  100.0%  100.0%  100.0%
+    caso                         10.5%   29.4%   49.5%  100.0%
+    C3 media (peggiore)          93.8%  100.0%  100.0%  100.0%   (46.0, 100.0, 100.0, 100.0)
+  misure (1 candidati):           4096    8192   16384   32768   65536  100000
+    C1                           83.4%   92.3%   98.0%   99.8%  100.0%  100.0%
+    C2                           88.3%   96.2%   99.0%  100.0%  100.0%  100.0%
+    caso                         10.4%   10.9%   11.0%   10.7%   11.1%   10.5%
+    C3 media                     78.2%   84.6%   89.4%   92.5%   93.6%   93.8%
+  controllo: con 1 candidati e 100.000 misure tornano gli A3 delle campagne; 3 s
+
+n = 10, p = 4, regola: 3 candidati; C3 rifatta, scarto dalle distribuzioni salvate 0.0e+00
+  candidati (100.000 misure):          1       3       5      10
+    C1                           99.4%  100.0%  100.0%  100.0%
+    C2                           40.0%  100.0%  100.0%  100.0%
+    caso                          0.8%    3.0%    4.5%    8.9%
+    C3 media (peggiore)          41.7%   99.4%  100.0%  100.0%   (20.5, 97.2, 100.0, 100.0)
+  misure (3 candidati):           4096    8192   16384   32768   65536  100000
+    C1                           88.1%   94.3%   98.5%  100.0%  100.0%  100.0%
+    C2                           73.6%   84.5%   92.0%   96.3%   98.9%  100.0%
+    caso                          3.5%    2.5%    3.0%    2.5%    2.5%    3.0%
+    C3 media                     64.9%   78.1%   89.2%   95.2%   98.6%   99.4%
+  controllo: con 3 candidati e 100.000 misure tornano gli A3 delle campagne; 33 s
+
+n = 12, p = 4, regola: 3 candidati; C3 rifatta, scarto dalle distribuzioni salvate 0.0e+00
+  candidati (100.000 misure):          1       3       5      10
+    C1                           98.7%  100.0%  100.0%  100.0%
+    C2                           24.4%   98.8%  100.0%  100.0%
+    caso                          0.5%    0.9%    1.6%    3.4%
+    C3 media (peggiore)          44.5%   97.4%   99.9%  100.0%   (8.0, 91.1, 99.5, 100.0)
+  misure (3 candidati):           4096    8192   16384   32768   65536  100000
+    C1                           79.9%   89.9%   96.7%   99.7%  100.0%  100.0%
+    C2                           54.5%   68.0%   80.2%   89.1%   95.8%   98.8%
+    caso                          1.9%    1.7%    1.8%    1.6%    1.2%    0.9%
+    C3 media                     47.2%   62.1%   76.8%   87.8%   94.5%   97.4%
+  controllo: con 3 candidati e 100.000 misure tornano gli A3 delle campagne; 283 s
+
+fatto in 320 s

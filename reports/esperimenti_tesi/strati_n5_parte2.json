@@ -1,0 +1,660 @@
+[
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 1,
+  "d": 2,
+  "lam": 0.0875,
+  "cz": 28,
+  "energia_ideale": -0.3484649603587478,
+  "criterio_ideale": -0.4287908179115976,
+  "criterio": -0.423650301693008,
+  "deviazione": 0.0038763588174143665,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.790156994336712e-06,
+   "iterazioni": 7,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.9849844734903623,
+   2.822528544070093
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.029805898666382,
+  "A1": 0.6016791156064882,
+  "p_ottimo": 0.10643176179713165,
+  "A2xG": 1.0643176179713165,
+  "posto": 2,
+  "A3": 0.166,
+  "A3_stretto": 0.166,
+  "gruppi_scelti": 5,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 332,
+   "max_220739|max_224054|mean_220210": 1637,
+   "max_220739|min_227346|mean_220210": 20,
+   "max_224057|min_227346|mean_220210": 9,
+   "max_224054|min_227346|mean_220210": 2
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 1,
+  "d": 6,
+  "lam": 0.00546875,
+  "cz": 28,
+  "energia_ideale": -0.3976954670940265,
+  "criterio_ideale": -0.42219228223675603,
+  "criterio": -0.42215735416363204,
+  "deviazione": 5.551115123125783e-17,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 3.6520786395044524e-07,
+   "iterazioni": 16,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   8.7583549282616,
+   2.7444018791027007
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.5053112506866455,
+  "A1": 0.45171217934752417,
+  "p_ottimo": 0.11799658893999115,
+  "A2xG": 1.1799658893999116,
+  "posto": 2,
+  "A3": 0.0,
+  "A3_stretto": 0.0,
+  "gruppi_scelti": 1,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224054|mean_220210": 2000
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 2,
+  "d": 1,
+  "lam": 0.175,
+  "cz": 64,
+  "energia_ideale": -0.3613593588537869,
+  "criterio_ideale": -0.42186632910875493,
+  "criterio": -0.422696390088124,
+  "deviazione": 0.010399532575580584,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 2.6851854073584036e-06,
+   "iterazioni": 20,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.7630159905268998,
+   5.692629961967317,
+   2.8215395048157528,
+   3.0179647055341485
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 4.9098663330078125,
+  "A1": 0.7206641028268155,
+  "p_ottimo": 0.1041655013833812,
+  "A2xG": 1.0416550138338119,
+  "posto": 2,
+  "A3": 0.3545,
+  "A3_stretto": 0.3545,
+  "gruppi_scelti": 6,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|min_227346": 138,
+   "max_220739|max_224057|mean_220210": 709,
+   "max_220739|max_224054|mean_220210": 1084,
+   "max_224057|max_224054|mean_220210": 55,
+   "max_224057|min_227346|mean_220210": 11,
+   "max_224054|min_227346|mean_220210": 3
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 2,
+  "d": 5,
+  "lam": 0.0109375,
+  "cz": 64,
+  "energia_ideale": -0.413277687527289,
+  "criterio_ideale": -0.42215735416363204,
+  "criterio": -0.42221723086041607,
+  "deviazione": 0.0007706823280764485,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 5.051903340103081e-06,
+   "iterazioni": 37,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   7.597986648267003,
+   22.444244611544907,
+   2.6637622648152597,
+   2.8800171643709884
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.00252103805542,
+  "A1": 0.26367750447874694,
+  "p_ottimo": 0.1519244846235031,
+  "A2xG": 1.519244846235031,
+  "posto": 2,
+  "A3": 0.004,
+  "A3_stretto": 0.004,
+  "gruppi_scelti": 2,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 8,
+   "max_220739|max_224054|mean_220210": 1992
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 3,
+  "d": 0,
+  "lam": 0.35,
+  "cz": 100,
+  "energia_ideale": -0.35863030945499397,
+  "criterio_ideale": -0.4208422690972206,
+  "criterio": -0.4234981571262457,
+  "deviazione": 0.008747951964906797,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.888167979392847e-07,
+   "iterazioni": 34,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   0.493577031951219,
+   1.5976754063230831,
+   3.2620506974135903,
+   2.748372554722787,
+   2.990476895152278,
+   3.035821843401759
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 6.290764093399048,
+  "A1": 0.7241828616938553,
+  "p_ottimo": 0.10316300857106538,
+  "A2xG": 1.0316300857106537,
+  "posto": 2,
+  "A3": 0.3445,
+  "A3_stretto": 0.3445,
+  "gruppi_scelti": 7,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|min_227346": 8,
+   "max_220739|max_224057|mean_220210": 689,
+   "max_220739|max_224054|mean_220210": 918,
+   "max_224057|max_224054|mean_220210": 35,
+   "max_220739|min_227346|mean_220210": 149,
+   "max_224057|min_227346|mean_220210": 178,
+   "max_224054|min_227346|mean_220210": 23
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 3,
+  "d": 4,
+  "lam": 0.021875,
+  "cz": 100,
+  "energia_ideale": -0.41661573869987817,
+  "criterio_ideale": -0.4321368036276311,
+  "criterio": -0.4321368036276311,
+  "deviazione": 1.6653345369377348e-16,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 6.182832024137497e-06,
+   "iterazioni": 47,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.547876728260835,
+   9.138215085267998,
+   14.52517960678842,
+   2.68889240759756,
+   2.8119235171012695,
+   2.898431935861747
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 4.930562973022461,
+  "A1": 0.3824850700748121,
+  "p_ottimo": 0.18977673927607197,
+  "A2xG": 1.8977673927607197,
+  "posto": 1,
+  "A3": 1.0,
+  "A3_stretto": 1.0,
+  "gruppi_scelti": 1,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 2000
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 3,
+  "d": 8,
+  "lam": 0.0013671875,
+  "cz": 100,
+  "energia_ideale": -0.4357474150970816,
+  "criterio_ideale": -0.4321368036276311,
+  "criterio": -0.4321368036276311,
+  "deviazione": 1.6653345369377348e-16,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.030576204021145e-06,
+   "iterazioni": 49,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.772432757574747,
+   11.866837659514763,
+   20.350121491748183,
+   2.5255399030376307,
+   2.7384236166130775,
+   2.904383938895941
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.158513069152832,
+  "A1": 0.2952430728267102,
+  "p_ottimo": 0.18442719968861468,
+  "A2xG": 1.8442719968861467,
+  "posto": 1,
+  "A3": 1.0,
+  "A3_stretto": 1.0,
+  "gruppi_scelti": 1,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 2000
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 4,
+  "d": 3,
+  "lam": 0.04375,
+  "cz": 138,
+  "energia_ideale": -0.4103689942952605,
+  "criterio_ideale": -0.4305306042454029,
+  "criterio": -0.42637590184337226,
+  "deviazione": 0.004020221473486433,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 4.447081591862911e-06,
+   "iterazioni": 78,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   3.594070821274503,
+   9.74796896544321,
+   7.572364928661206,
+   9.911870154816036,
+   2.706094904582456,
+   2.865576669435854,
+   2.910127063123479,
+   2.918479027616654
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 4.76248836517334,
+  "A1": 0.5295356958719799,
+  "p_ottimo": 0.19118786755159184,
+  "A2xG": 1.9118786755159185,
+  "posto": 2,
+  "A3": 0.3415,
+  "A3_stretto": 0.3415,
+  "gruppi_scelti": 2,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 683,
+   "max_220739|min_227346|mean_220210": 1317
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 4,
+  "d": 7,
+  "lam": 0.002734375,
+  "cz": 138,
+  "energia_ideale": -0.4391893228681454,
+  "criterio_ideale": -0.4321368036276311,
+  "criterio": -0.42798210122560065,
+  "deviazione": 0.00428127047948116,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 6.301709154499235e-06,
+   "iterazioni": 67,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.829190228275156,
+   8.548411820688186,
+   11.436868285411759,
+   19.772058136190694,
+   2.549970607290567,
+   2.8122190738412693,
+   2.830279114467948,
+   2.9672256725538326
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 4.889198303222656,
+  "A1": 0.36785639199845854,
+  "p_ottimo": 0.18241224013115553,
+  "A2xG": 1.8241224013115553,
+  "posto": 2,
+  "A3": 0.496,
+  "A3_stretto": 0.496,
+  "gruppi_scelti": 2,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 992,
+   "max_220739|min_227346|mean_220210": 1008
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 5,
+  "d": 2,
+  "lam": 0.0875,
+  "cz": 174,
+  "energia_ideale": -0.4072659370070638,
+  "criterio_ideale": -0.4236432212944079,
+  "criterio": -0.4250395439573583,
+  "deviazione": 0.003229062871518396,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.244910392780525e-06,
+   "iterazioni": 94,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   2.391008331488713,
+   6.24297933103018,
+   5.867760725381725,
+   5.4097598154374,
+   10.949455090386694,
+   2.711372048616996,
+   2.7743309064416986,
+   2.842785152695148,
+   2.936459456477565,
+   3.0252279899314063
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.053436040878296,
+  "A1": 0.6398583647530849,
+  "p_ottimo": 0.17323865199519647,
+  "A2xG": 1.7323865199519648,
+  "posto": 2,
+  "A3": 0.145,
+  "A3_stretto": 0.145,
+  "gruppi_scelti": 2,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 290,
+   "max_220739|min_227346|mean_220210": 1710
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 5,
+  "d": 6,
+  "lam": 0.00546875,
+  "cz": 174,
+  "energia_ideale": -0.44151471659042907,
+  "criterio_ideale": -0.42215735416363204,
+  "criterio": -0.4321061147127835,
+  "deviazione": 0.0005186543683815205,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.398315459208106e-07,
+   "iterazioni": 128,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   9.072586246261242,
+   16.404962112873594,
+   18.460074509365025,
+   2.5614744423980746,
+   28.472951212946697,
+   2.4785878091873883,
+   2.5384075550839844,
+   3.370309918427768,
+   2.5139940528852347,
+   2.8352888338579962
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.0263190269470215,
+  "A1": 0.3333108978849212,
+  "p_ottimo": 0.16928683579862208,
+  "A2xG": 1.692868357986221,
+  "posto": 1,
+  "A3": 0.994,
+  "A3_stretto": 0.994,
+  "gruppi_scelti": 3,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 1988,
+   "max_220739|max_224054|mean_220210": 2,
+   "max_220739|min_227346|mean_220210": 10
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 6,
+  "d": 1,
+  "lam": 0.175,
+  "cz": 203,
+  "energia_ideale": -0.40254548962714354,
+  "criterio_ideale": -0.4321368036276311,
+  "criterio": -0.4314215095027455,
+  "deviazione": 0.002369777953645972,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 9.23428000731974e-06,
+   "iterazioni": 134,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   1.192818479950561,
+   2.657277802800173,
+   3.5934453465613085,
+   3.794073186736927,
+   4.10145797617413,
+   5.509201831310731,
+   2.7644229305794394,
+   2.9399932998833838,
+   2.893041122675751,
+   2.879228756515137,
+   2.9716429964138933,
+   3.037010112757953
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.609538555145264,
+  "A1": 0.6227708361888309,
+  "p_ottimo": 0.15010570959034986,
+  "A2xG": 1.5010570959034986,
+  "posto": 1,
+  "A3": 0.9175,
+  "A3_stretto": 0.9175,
+  "gruppi_scelti": 2,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 1835,
+   "max_220739|min_227346|mean_220210": 165
+  },
+  "candidati": 1,
+  "misure": 100000
+ },
+ {
+  "n": 5,
+  "alfa": 0.35,
+  "p": 6,
+  "d": 5,
+  "lam": 0.0109375,
+  "cz": 203,
+  "energia_ideale": -0.4405474506779668,
+  "criterio_ideale": -0.4321368036276311,
+  "criterio": -0.4321368036276311,
+  "deviazione": 1.6653345369377348e-16,
+  "esecuzioni_senza_valide": 0,
+  "ricerca": {
+   "convergente": true,
+   "gradiente": 8.663819661691718e-06,
+   "iterazioni": 106,
+   "arresto": "Optimization terminated successfully."
+  },
+  "angoli": [
+   4.808101001978394,
+   9.806573119681206,
+   9.692779228864831,
+   11.091057618975032,
+   15.27714627308129,
+   18.91484850401343,
+   2.533072246106282,
+   2.595242350018923,
+   2.8162601142895336,
+   2.900560288662682,
+   2.8930861359192197,
+   2.923940109865351
+  ],
+  "qubit_fisici": [
+   125,
+   124,
+   126,
+   117,
+   123
+  ],
+  "secondi": 5.0131590366363525,
+  "A1": 0.3710557894603912,
+  "p_ottimo": 0.18779344925532632,
+  "A2xG": 1.8779344925532633,
+  "posto": 1,
+  "A3": 1.0,
+  "A3_stretto": 1.0,
+  "gruppi_scelti": 1,
+  "senza_valide": 0,
+  "scelte": {
+   "max_220739|max_224057|mean_220210": 2000
+  },
+  "candidati": 1,
+  "misure": 100000
+ }
+]

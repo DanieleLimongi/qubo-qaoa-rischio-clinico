@@ -1,0 +1,768 @@
+{
+ "prova": false,
+ "data": "2026-11-26 03:56",
+ "campioni_bootstrap": 2000,
+ "seme": 2026,
+ "soglia": 0.5,
+ "righe_sviluppo": 59417,
+ "righe_test": 15164,
+ "pazienti_test": 10974,
+ "prevalenza_test": 0.44130836190978634,
+ "versioni": {
+  "python": "3.12.3",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1"
+ },
+ "insiemi": {
+  "tutte": {
+   "variabili": [
+    "min_220045",
+    "mean_220045",
+    "max_220045",
+    "min_220179",
+    "mean_220179",
+    "max_220179",
+    "min_220180",
+    "mean_220180",
+    "max_220180",
+    "min_220181",
+    "mean_220181",
+    "max_220181",
+    "min_220210",
+    "mean_220210",
+    "max_220210",
+    "min_220277",
+    "mean_220277",
+    "max_220277",
+    "min_223761",
+    "mean_223761",
+    "max_223761",
+    "min_220739",
+    "max_220739",
+    "min_223900",
+    "max_223900",
+    "min_223901",
+    "max_223901",
+    "min_228096",
+    "max_228096",
+    "min_224054",
+    "max_224054",
+    "min_224055",
+    "max_224055",
+    "min_224056",
+    "max_224056",
+    "min_224057",
+    "max_224057",
+    "min_224058",
+    "max_224058",
+    "min_224059",
+    "max_224059",
+    "min_227341",
+    "max_227341",
+    "min_227342",
+    "max_227342",
+    "min_227343",
+    "max_227343",
+    "min_227345",
+    "max_227345",
+    "min_227346",
+    "max_227346",
+    "min_50902",
+    "max_50902",
+    "min_50983",
+    "max_50983",
+    "min_50912",
+    "max_50912",
+    "min_51006",
+    "max_51006",
+    "min_50882",
+    "max_50882",
+    "min_50971",
+    "max_50971",
+    "min_50868",
+    "max_50868",
+    "min_50931",
+    "max_50931",
+    "min_50960",
+    "max_50960",
+    "min_50970",
+    "max_50970",
+    "min_50893",
+    "max_50893",
+    "min_51221",
+    "max_51221",
+    "min_51265",
+    "max_51265",
+    "min_51301",
+    "max_51301",
+    "min_51222",
+    "max_51222",
+    "min_51250",
+    "max_51250",
+    "min_51279",
+    "max_51279",
+    "min_51249",
+    "max_51249",
+    "min_51248",
+    "max_51248",
+    "min_51277",
+    "max_51277",
+    "min_51274",
+    "max_51274",
+    "min_51237",
+    "max_51237",
+    "min_51275",
+    "max_51275",
+    "age",
+    "gender_m",
+    "txt_220048=1st AV (First degree AV Block)",
+    "txt_220048=A Flut (Atrial Flutter)",
+    "txt_220048=A Paced",
+    "txt_220048=AF (Atrial Fibrillation)",
+    "txt_220048=AV Paced",
+    "txt_220048=RBBB (Right Bundle Branch Block)",
+    "txt_220048=SA (Sinus Arrhythmia)",
+    "txt_220048=SB (Sinus Bradycardia)",
+    "txt_220048=SR (Sinus Rhythm)",
+    "txt_220048=ST (Sinus Tachycardia)",
+    "txt_220048=V Paced",
+    "txt_223781=No",
+    "txt_223781=Yes",
+    "txt_223783=Abdominal",
+    "txt_223783=Back",
+    "txt_223783=Both Legs",
+    "txt_223783=Chest Pain",
+    "txt_223783=Generalized",
+    "txt_223783=Headache",
+    "txt_223783=Incisional",
+    "txt_223783=Left Arm",
+    "txt_223783=Left Chest",
+    "txt_223783=Left Hip",
+    "txt_223783=Left Leg",
+    "txt_223783=Left Shoulder",
+    "txt_223783=Mediastinal",
+    "txt_223783=Neck",
+    "txt_223783=Not Indicated",
+    "txt_223783=Right Arm",
+    "txt_223783=Right Chest",
+    "txt_223783=Right Hip",
+    "txt_223783=Right Leg",
+    "txt_223783=Right Shoulder",
+    "txt_223783=Right Upper Quadrant",
+    "txt_223783=Throat",
+    "txt_223794=No",
+    "txt_223794=Tolerable",
+    "txt_223794=Unable to assess",
+    "txt_223794=Yes",
+    "txt_223907=2mm",
+    "txt_223907=3mm",
+    "txt_223907=4mm",
+    "txt_223907=5mm",
+    "txt_223907=Pinpoint",
+    "txt_223907=Surgical",
+    "txt_223934=Absent",
+    "txt_223934=Difficult to Palpate",
+    "txt_223934=Doppler",
+    "txt_223934=Easily Palpable",
+    "txt_223934=Strong/Palpable",
+    "txt_223934=Weak Palpable",
+    "txt_223935=Absent",
+    "txt_223935=Difficult to Palpate",
+    "txt_223935=Doppler",
+    "txt_223935=Easily Palpable",
+    "txt_223935=Strong/Palpable",
+    "txt_223935=Weak Palpable",
+    "txt_223943=Absent",
+    "txt_223943=Difficult to Palpate",
+    "txt_223943=Doppler",
+    "txt_223943=Easily Palpable",
+    "txt_223943=Strong/Palpable",
+    "txt_223943=Weak Palpable",
+    "txt_223947=Absent",
+    "txt_223947=Difficult to Palpate",
+    "txt_223947=Doppler",
+    "txt_223947=Easily Palpable",
+    "txt_223947=Strong/Palpable",
+    "txt_223947=Weak Palpable",
+    "txt_223951=Abnormal >3 Seconds",
+    "txt_223951=Normal <3 Seconds",
+    "txt_223976=Normal",
+    "txt_223976=Pale",
+    "txt_223979=Dusky",
+    "txt_223979=Flushed",
+    "txt_223979=Mottled",
+    "txt_223979=Normal",
+    "txt_223979=Pale",
+    "txt_223979=Pink",
+    "txt_223982=Normal",
+    "txt_223982=Pale",
+    "txt_223983=Dusky",
+    "txt_223983=Flushed",
+    "txt_223983=Mottled",
+    "txt_223983=Normal",
+    "txt_223983=Pale",
+    "txt_223983=Pink",
+    "txt_223986=Clear",
+    "txt_223986=Crackles",
+    "txt_223986=Diminished",
+    "txt_223986=Exp Wheeze",
+    "txt_223986=Ins/Exp Wheeze",
+    "txt_223986=Insp Wheeze",
+    "txt_223986=Rhonchi",
+    "txt_223987=Clear",
+    "txt_223987=Crackles",
+    "txt_223987=Diminished",
+    "txt_223987=Exp Wheeze",
+    "txt_223987=Insp Wheeze",
+    "txt_223987=Insp/Exp Wheeze",
+    "txt_223987=Rhonchi",
+    "txt_223988=Clear",
+    "txt_223988=Crackles",
+    "txt_223988=Diminished",
+    "txt_223988=Exp Wheeze",
+    "txt_223988=Ins/Exp Wheeze",
+    "txt_223988=Insp Wheeze",
+    "txt_223988=Rhonchi",
+    "txt_223989=Clear",
+    "txt_223989=Crackles",
+    "txt_223989=Diminished",
+    "txt_223989=Exp Wheeze",
+    "txt_223989=Ins/Exp Wheeze",
+    "txt_223989=Insp Wheeze",
+    "txt_223989=Rhonchi",
+    "txt_223991=None",
+    "txt_223991=Strong",
+    "txt_223991=Weak",
+    "txt_223999=Bleeding Gum",
+    "txt_223999=Dentures",
+    "txt_223999=Loose Teeth",
+    "txt_223999=Poor Dentition",
+    "txt_223999=Teeth/Tissue WNL",
+    "txt_224003=Ascites",
+    "txt_224003=Firm",
+    "txt_224003=Firm Distended",
+    "txt_224003=Non-Distended",
+    "txt_224003=Obese",
+    "txt_224003=Open",
+    "txt_224003=Soft",
+    "txt_224003=Soft Distended",
+    "txt_224003=Tender",
+    "txt_224004=Absent",
+    "txt_224004=Hyperactive",
+    "txt_224004=Hypoactive",
+    "txt_224004=Present",
+    "txt_224016=Amber",
+    "txt_224016=Icteric",
+    "txt_224016=Light Yellow",
+    "txt_224016=Orange",
+    "txt_224016=Pink",
+    "txt_224016=Red",
+    "txt_224016=Yellow",
+    "txt_224026=Impaired",
+    "txt_224026=Intact",
+    "txt_224027=Cool",
+    "txt_224027=Hot",
+    "txt_224027=Warm",
+    "txt_224028=Flushed",
+    "txt_224028=Jaundiced",
+    "txt_224028=Normal for Race",
+    "txt_224028=Pale",
+    "txt_224031=Ascites",
+    "txt_224031=Both Arms",
+    "txt_224031=Both Hands",
+    "txt_224031=Both Legs",
+    "txt_224031=Facial",
+    "txt_224031=General",
+    "txt_224031=Left Arm",
+    "txt_224031=Left Leg",
+    "txt_224031=None",
+    "txt_224031=Pedal",
+    "txt_224031=Periorbital",
+    "txt_224031=Right Arm",
+    "txt_224031=Right Leg",
+    "txt_224308=Abnormal >3 Seconds",
+    "txt_224308=Normal <3 Seconds",
+    "txt_224650=None",
+    "txt_224650=PAC's",
+    "txt_224650=PVC's",
+    "txt_224733=2mm",
+    "txt_224733=3mm",
+    "txt_224733=4mm",
+    "txt_224733=5mm",
+    "txt_224733=Pinpoint",
+    "txt_224733=Surgical",
+    "txt_224767=Cold",
+    "txt_224767=Cool",
+    "txt_224767=Hot",
+    "txt_224767=Warm",
+    "txt_224769=Cold",
+    "txt_224769=Cool",
+    "txt_224769=Hot",
+    "txt_224769=Warm",
+    "txt_224771=Cold",
+    "txt_224771=Cool",
+    "txt_224771=Hot",
+    "txt_224771=Warm",
+    "txt_224773=Cold",
+    "txt_224773=Cool",
+    "txt_224773=Hot",
+    "txt_224773=Warm",
+    "txt_224860=Clammy",
+    "txt_224860=Diaphoretic",
+    "txt_224860=Dry",
+    "txt_224860=Moist",
+    "txt_224876=Clear",
+    "txt_224876=Clots",
+    "txt_224876=Cloudy",
+    "txt_224876=Sediment",
+    "txt_227121=Brisk",
+    "txt_227121=Non-reactive",
+    "txt_227121=Sluggish",
+    "txt_227288=Brisk",
+    "txt_227288=Non-reactive",
+    "txt_227288=Sluggish",
+    "admission_location=CLINIC REFERRAL",
+    "admission_location=EMERGENCY ROOM",
+    "admission_location=PHYSICIAN REFERRAL",
+    "admission_location=PROCEDURE SITE",
+    "admission_location=TRANSFER FROM HOSPITAL",
+    "admission_location=TRANSFER FROM SKILLED NURSING FACILITY",
+    "admission_location=WALK-IN/SELF REFERRAL",
+    "admission_type=DIRECT EMER.",
+    "admission_type=ELECTIVE",
+    "admission_type=EW EMER.",
+    "admission_type=OBSERVATION ADMIT",
+    "admission_type=SURGICAL SAME DAY ADMISSION",
+    "admission_type=URGENT",
+    "first_careunit=Cardiac Vascular Intensive Care Unit (CVICU)",
+    "first_careunit=Coronary Care Unit (CCU)",
+    "first_careunit=Medical Intensive Care Unit (MICU)",
+    "first_careunit=Medical/Surgical Intensive Care Unit (MICU/SICU)",
+    "first_careunit=Neuro Intermediate",
+    "first_careunit=Neuro Stepdown",
+    "first_careunit=Neuro Surgical Intensive Care Unit (Neuro SICU)",
+    "first_careunit=Surgical Intensive Care Unit (SICU)",
+    "first_careunit=Trauma SICU (TSICU)"
+   ],
+   "puntuali": {
+    "auc": 0.7960666429324941,
+    "pr_auc": 0.7767415457559377,
+    "precisione": 0.734375,
+    "richiamo": 0.6250747160789002,
+    "f1": 0.6753309654504358
+   },
+   "intervalli_95": {
+    "auc": [
+     0.788809038498522,
+     0.8032887720285039
+    ],
+    "pr_auc": [
+     0.7673637369680767,
+     0.786322677129222
+    ],
+    "precisione": [
+     0.7226707051541073,
+     0.7458937584423544
+    ],
+    "richiamo": [
+     0.6123714852735375,
+     0.6374982359270158
+    ],
+    "f1": [
+     0.665332096690469,
+     0.6848144989945478
+    ]
+   }
+  },
+  "lasso_5": {
+   "variabili": [
+    "max_220739",
+    "max_224057",
+    "max_224054",
+    "min_227346",
+    "mean_220210"
+   ],
+   "puntuali": {
+    "auc": 0.7234223918655849,
+    "pr_auc": 0.7008596205470721,
+    "precisione": 0.7041856430275428,
+    "richiamo": 0.4852062163777645,
+    "f1": 0.5745377333451296
+   },
+   "intervalli_95": {
+    "auc": [
+     0.7146429426522463,
+     0.7316867544792955
+    ],
+    "pr_auc": [
+     0.6888942961937357,
+     0.711629320201471
+    ],
+    "precisione": [
+     0.6904914029603992,
+     0.7182740031038521
+    ],
+    "richiamo": [
+     0.4728669279791962,
+     0.4975740421135264
+    ],
+    "f1": [
+     0.5629467933671832,
+     0.5854133880353551
+    ]
+   }
+  },
+  "lasso_10": {
+   "variabili": [
+    "max_220739",
+    "max_224057",
+    "max_224054",
+    "min_227346",
+    "mean_220210",
+    "max_50868",
+    "txt_223988=Rhonchi",
+    "txt_223986=Rhonchi",
+    "max_50970",
+    "txt_223783=Incisional"
+   ],
+   "puntuali": {
+    "auc": 0.7432701732001961,
+    "pr_auc": 0.7200083409045912,
+    "precisione": 0.7061688311688312,
+    "richiamo": 0.5200239091452481,
+    "f1": 0.5989672977624786
+   },
+   "intervalli_95": {
+    "auc": [
+     0.7347858899597746,
+     0.7513032986300202
+    ],
+    "pr_auc": [
+     0.7088634421798486,
+     0.7303993430458582
+    ],
+    "precisione": [
+     0.6924943959154249,
+     0.7188780900871065
+    ],
+    "richiamo": [
+     0.5075418225326327,
+     0.5327774018085167
+    ],
+    "f1": [
+     0.5880784732737495,
+     0.6095406113071367
+    ]
+   }
+  },
+  "lasso_12": {
+   "variabili": [
+    "max_220739",
+    "max_224057",
+    "max_224054",
+    "min_227346",
+    "mean_220210",
+    "max_50868",
+    "txt_223988=Rhonchi",
+    "max_50970",
+    "txt_223986=Rhonchi",
+    "first_careunit=Neuro Intermediate",
+    "txt_223783=Incisional",
+    "max_224056"
+   ],
+   "puntuali": {
+    "auc": 0.7604584342952869,
+    "pr_auc": 0.7346965641023624,
+    "precisione": 0.7127759954708436,
+    "richiamo": 0.5644052600119546,
+    "f1": 0.6299724793595196
+   },
+   "intervalli_95": {
+    "auc": [
+     0.7528250503042617,
+     0.7682522340481956
+    ],
+    "pr_auc": [
+     0.7239730499721577,
+     0.7452165382197281
+    ],
+    "precisione": [
+     0.7004073557824696,
+     0.7247549435795514
+    ],
+    "richiamo": [
+     0.5515825647588368,
+     0.5772374864228004
+    ],
+    "f1": [
+     0.6193640054083698,
+     0.6398280583102226
+    ]
+   }
+  },
+  "S_pref": {
+   "variabili": [
+    "max_220739",
+    "max_224057",
+    "mean_220210"
+   ],
+   "puntuali": {
+    "auc": 0.7107289043843028,
+    "pr_auc": 0.6922384447593363,
+    "precisione": 0.7096472786732072,
+    "richiamo": 0.45397489539748953,
+    "f1": 0.5537227740818372
+   },
+   "intervalli_95": {
+    "auc": [
+     0.7024630009659929,
+     0.7192063427791235
+    ],
+    "pr_auc": [
+     0.6804431698988069,
+     0.7030291015290371
+    ],
+    "precisione": [
+     0.6958967055480112,
+     0.7234652935415543
+    ],
+    "richiamo": [
+     0.4416590958907429,
+     0.46612851023529
+    ],
+    "f1": [
+     0.5423381539792547,
+     0.5647135813278066
+    ]
+   }
+  },
+  "T_L": {
+   "variabili": [
+    "max_220739",
+    "max_224057",
+    "max_224054"
+   ],
+   "puntuali": {
+    "auc": 0.6950728079614745,
+    "pr_auc": 0.6529714767113056,
+    "precisione": 0.7212243865418669,
+    "richiamo": 0.4260310818888225,
+    "f1": 0.5356505401596994
+   },
+   "intervalli_95": {
+    "auc": [
+     0.6869041751590753,
+     0.7034350733261613
+    ],
+    "pr_auc": [
+     0.6416772982536548,
+     0.6637275020014799
+    ],
+    "precisione": [
+     0.7070945239508274,
+     0.7346253857153608
+    ],
+    "richiamo": [
+     0.4137610961266443,
+     0.4387680285891916
+    ],
+    "f1": [
+     0.5243588952982303,
+     0.5470745847278438
+    ]
+   }
+  }
+ },
+ "calibrazione": {
+  "S_pref": {
+   "puntuali": {
+    "brier": 0.20969451096255143,
+    "brier_scalato": 0.1495031009628589,
+    "intercetta_con_pendenza_1": -0.00923526410921168,
+    "pendenza": 1.0047301581313024,
+    "media_prevista": 0.4432577766968689,
+    "osservata": 0.44130836190978634
+   },
+   "intervalli_95": {
+    "brier": [
+     0.20711519089626612,
+     0.21232329015299642
+    ],
+    "brier_scalato": [
+     0.13963201445016113,
+     0.15929848047060613
+    ],
+    "intercetta_con_pendenza_1": [
+     -0.04573702925082931,
+     0.026886543134528956
+    ],
+    "pendenza": [
+     0.9496538116540968,
+     1.0574993049945394
+    ],
+    "media_prevista": [
+     0.4398704776111202,
+     0.4467185890659762
+    ],
+    "osservata": [
+     0.4330347798834727,
+     0.44947034815325126
+    ]
+   },
+   "decimi": [
+    {
+     "d": 0,
+     "prevista": 0.2098466319365123,
+     "osservata": 0.23731048121292023,
+     "n": 1517
+    },
+    {
+     "d": 1,
+     "prevista": 0.2762347832922907,
+     "osservata": 0.2678100263852243,
+     "n": 1516
+    },
+    {
+     "d": 2,
+     "prevista": 0.3198109554578568,
+     "osservata": 0.3007915567282322,
+     "n": 1516
+    },
+    {
+     "d": 3,
+     "prevista": 0.3473000237186917,
+     "osservata": 0.3025708635464733,
+     "n": 1517
+    },
+    {
+     "d": 4,
+     "prevista": 0.3746340515711324,
+     "osservata": 0.36015831134564646,
+     "n": 1516
+    },
+    {
+     "d": 5,
+     "prevista": 0.4094151087544936,
+     "osservata": 0.3924802110817942,
+     "n": 1516
+    },
+    {
+     "d": 6,
+     "prevista": 0.4570918407302499,
+     "osservata": 0.4614370468029005,
+     "n": 1517
+    },
+    {
+     "d": 7,
+     "prevista": 0.5258176725587081,
+     "osservata": 0.5468337730870713,
+     "n": 1516
+    },
+    {
+     "d": 8,
+     "prevista": 0.6363896619149568,
+     "osservata": 0.6853562005277045,
+     "n": 1516
+    },
+    {
+     "d": 9,
+     "prevista": 0.875959750002398,
+     "osservata": 0.8582729070533949,
+     "n": 1517
+    }
+   ]
+  },
+  "T_L": {
+   "puntuali": {
+    "brier": 0.21239220504409442,
+    "brier_scalato": 0.13856156300666067,
+    "intercetta_con_pendenza_1": -0.01054510227729296,
+    "pendenza": 1.0031978272687565,
+    "media_prevista": 0.4435604786475365,
+    "osservata": 0.44130836190978634
+   },
+   "intervalli_95": {
+    "brier": [
+     0.20988210307581917,
+     0.2149861854781215
+    ],
+    "brier_scalato": [
+     0.12899927048502285,
+     0.14810965248398947
+    ],
+    "intercetta_con_pendenza_1": [
+     -0.04739680072925127,
+     0.02600222870024939
+    ],
+    "pendenza": [
+     0.9486275832702178,
+     1.057092595682156
+    ],
+    "media_prevista": [
+     0.44038795191128444,
+     0.44672539415997436
+    ],
+    "osservata": [
+     0.4330347798834727,
+     0.44947034815325126
+    ]
+   },
+   "decimi": [
+    {
+     "d": 0,
+     "prevista": 0.3182084374396508,
+     "osservata": 0.3059710873664362,
+     "n": 7955
+    },
+    {
+     "d": 1,
+     "prevista": 0.4288886221005498,
+     "osservata": 0.42164839051998587,
+     "n": 2827
+    },
+    {
+     "d": 2,
+     "prevista": 0.5207538806512716,
+     "osservata": 0.5676855895196506,
+     "n": 1603
+    },
+    {
+     "d": 3,
+     "prevista": 0.6528917045864452,
+     "osservata": 0.6714828897338403,
+     "n": 1315
+    },
+    {
+     "d": 4,
+     "prevista": 0.8804738944572426,
+     "osservata": 0.869535519125683,
+     "n": 1464
+    }
+   ]
+  }
+ },
+ "confronto_principale": {
+  "differenza_auc": 0.01565609642282828,
+  "intervallo": [
+   0.01001723659792216,
+   0.021169109100996716
+  ],
+  "quota_segno_opposto": 0.0,
+  "p": 0.0,
+  "risoluzione_p": 0.001,
+  "differenza_brier": -0.002697694081542995,
+  "intervallo_brier": [
+   -0.003845844336321756,
+   -0.0014898623961323132
+  ]
+ },
+ "note": {
+  "S_pref_uguale_S_star": true,
+  "stessi_insiemi_a_tutte_le_dimensioni": [
+   "S_pref",
+   "T_L"
+  ]
+ },
+ "secondi": 313.1
+}

@@ -1,0 +1,1 @@
+n = 12: enumerazione dei 220 gruppi 1.29 ms | greedy: ottimo nel 100% delle 200 partenze, 0.59 ms | ricottura (540 passi): ottimo nel 100%, 5.82 ms

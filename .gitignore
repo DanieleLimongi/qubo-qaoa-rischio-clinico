@@ -1,0 +1,14 @@
+# Dati di MIMIC-IV e dati derivati: restano nel proprio ambiente autorizzato, mai nel repository
+data/raw/
+data/processed/
+# Query generata con gli identificativi dello sviluppo (reports/revisione_20261126/censimento_sviluppo_sql.py)
+sql/48c_censimento_sviluppo_storetime.sql
+
+# Registri locali delle prove e delle proprie esecuzioni dal portale
+data/esecuzioni_verifica/
+data/esecuzioni_mie/
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc

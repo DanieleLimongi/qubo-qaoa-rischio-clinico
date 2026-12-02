@@ -1,0 +1,11 @@
+n = 10: LASSO su 327 colonne e 59,417 permanenze, C = 3.1980e-04 (esatto True, 12 passi), 85 s
+  -0.2758  GCS - Eye Opening (max)
+  -0.1653  Braden Mobility (max)
+  -0.1192  Braden Sensory Perception (max)
+  +0.0914  Mental status (min)
+  +0.0600  Respiratory Rate (mean)
+  +0.0321  Anion Gap (max)
+  +0.0277  LUL Lung Sounds = Rhonchi
+  +0.0087  RUL Lung Sounds = Rhonchi
+  +0.0070  Phosphate (max)
+  -0.0009  Pain Location = Incisional

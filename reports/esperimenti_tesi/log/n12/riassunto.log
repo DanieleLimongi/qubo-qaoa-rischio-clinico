@@ -1,0 +1,37 @@
+n = 12, k = 3, candidati della regola 3; 327 colonne candidate, 59,417 permanenze di sviluppo
+LASSO: C = 3.3982e-04, esatto True, 7 passi; variabili: GCS - Eye Opening (max) (-0.2864); Braden Mobility (max) (-0.1683); Braden Sensory Perception (max) (-0.1202); Mental status (min) (+0.0939); Respiratory Rate (mean) (+0.0701); Anion Gap (max) (+0.0376); LUL Lung Sounds = Rhonchi (+0.0326); Phosphate (max) (+0.0161); RUL Lung Sounds = Rhonchi (+0.0129); first_careunit = Neuro Intermediate (+0.0125); Pain Location = Incisional (-0.0094); Braden Activity (max) (-0.0084)
+alfa = 0.4; S* = ['GCS - Eye Opening (max)', 'Braden Mobility (max)', 'Respiratory Rate (mean)']
+controlli di alfa: tratto 0.35-0.45; con 5 divisioni dei pazienti alfa uguale False, tratto uguale False; curva della regola = curva dell'ottimo esatto in 5/5; punto medio = estremi in 24/25 parti; distacco dal gradino successivo +0.0061, +0.0030, +0.0030, +0.0060, +0.0061
+permutazioni (variabili spostate): 10% rep.0 (2), 10% rep.1 (2), 10% rep.2 (2), 30% rep.0 (4), 30% rep.1 (4), 30% rep.2 (4), 100% rep.0 (12), 100% rep.1 (12), 100% rep.2 (12)
+risolutori classici: enumerazione dei 220 gruppi 1.29 ms; greedy ottimo nel 100% di 200 partenze (0.59 ms); ricottura ottimo nel 100% (5.82 ms, 540 passi)
+strati e peso (strati provati [2, 3, 4]): p = 4, lambda = 0.00625 (d = 6), criterio -0.41082, CZ 988; sul modello completo (stessa simulazione della scelta): A1 0.071, A2 0.964%, P(S*) = A1 x A2 0.0685%, posto 1, A3 73.8% (1476/2000, Wilson al 95% 71.8-75.7%), distacco medio da S* 3.135e-03 (1.15% dell'intervallo), AUC attesa 0.7085
+C1: lambda 0.02500, A1 0.137, A2 3.102%, P(S*) = A1 x A2 0.4248%, posto 1, A3 100.0% (2000/2000, Wilson al 95% 99.8-100.0%), distacco medio da S* 0.000e+00 (0.00% dell'intervallo), AUC attesa 0.7110
+C2: lambda 0.01250, A1 0.073, A2 2.100%, P(S*) = A1 x A2 0.1539%, posto 2, A3 98.8% (1975/2000, Wilson al 95% 98.2-99.2%), distacco medio da S* 8.899e-05 (0.03% dell'intervallo), AUC attesa 0.7109
+C3: A3 medio 97.4% (da 91.1 a 99.6%); 10% rep.0 94.2%, 10% rep.1 99.2%, 10% rep.2 98.2%, 30% rep.0 99.0%, 30% rep.1 99.2%, 30% rep.2 97.5%, 100% rep.0 99.6%, 100% rep.1 91.1%, 100% rep.2 98.5%
+C4 CZ 0.1%: A1 0.036, A2 4.075%, P(S*) = A1 x A2 0.1464%, posto 1, A3 99.9% (1997/2000, Wilson al 95% 99.6-99.9%), distacco medio da S* 1.068e-05 (0.00% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.2%: A1 0.052, A2 2.948%, P(S*) = A1 x A2 0.1519%, posto 2, A3 99.5% (1989/2000, Wilson al 95% 99.0-99.7%), distacco medio da S* 3.916e-05 (0.01% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.3%: A1 0.064, A2 2.404%, P(S*) = A1 x A2 0.1541%, posto 2, A3 99.1% (1981/2000, Wilson al 95% 98.5-99.4%), distacco medio da S* 6.763e-05 (0.02% dell'intervallo), AUC attesa 0.7110
+C4 CZ 0.4%: A1 0.074, A2 2.074%, P(S*) = A1 x A2 0.1538%, posto 2, A3 99.0% (1979/2000, Wilson al 95% 98.4-99.3%), distacco medio da S* 7.475e-05 (0.03% dell'intervallo), AUC attesa 0.7109
+C4 CZ 0.5%: A1 0.082, A2 1.845%, P(S*) = A1 x A2 0.1515%, posto 2, A3 97.5% (1950/2000, Wilson al 95% 96.7-98.1%), distacco medio da S* 1.780e-04 (0.07% dell'intervallo), AUC attesa 0.7108
+caso: A3 1.45% (teorico 1.36%)
+valuta: {"n": 12, "k": 3, "lasso": {"auc_n": {"media": 0.7587581853279405, "sd": 0.003983542685706071}, "auc_tutte": {"media": 0.7933453539185873, "sd": 0.004246175235568015}, "perdita": 0.03458716859064681}, "qubo": {"auc_ottimo": {"media": 0.7110226743358135, "sd": 0.00364595722795831}, "prime_lasso": ["max_220739", "max_224057", "max_224054"], "auc_prime_lasso": {"media": 0.6937881108247332, "sd": 0.00415169908567885}, "da_prime_lasso": 0.017234563511080214}, "sottoinsiemi": {"possibili": 220, "valutati": 220, "minimo": 0.6044526602853438, "mediana": 0.6847853919501676, "massimo": 0.7110226743358135}, "selezione": {"auc": {"media": 0.7110226743358135, "sd": 0.00364595722795831}, "percentile": 0.9954545454545455, "da_n": -0.04773551099212703, "da_ottimo": 0.0, "da_prime_lasso": 0.017234563511080214}, "preferito": null, "restituiti": null, "riusato": false, "secondi": 42.091}
+costi (log/n12/costi.tsv; 16 processori; la somma conta i processi in parallelo uno dopo l'altro, il tempo reale della catena e' nell'uscita di regia.sh):
+  lasso            1 processi, somma      77 s, il piu' lungo     77 s, picco di memoria   1354 MB
+  alfa             1 processi, somma      70 s, il piu' lungo     70 s, picco di memoria    634 MB
+  alfa_controlli   1 processi, somma     320 s, il piu' lungo    320 s, picco di memoria    635 MB
+  istanze          1 processi, somma       1 s, il piu' lungo      1 s, picco di memoria    621 MB
+  classico         1 processi, somma       1 s, il piu' lungo      1 s, picco di memoria    240 MB
+  angoli           1 processi, somma     110 s, il piu' lungo    110 s, picco di memoria    463 MB
+  strati           1 processi, somma    1279 s, il piu' lungo   1279 s, picco di memoria   1297 MB
+  strati_unisci    1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    241 MB
+  c1               1 processi, somma       4 s, il piu' lungo      4 s, picco di memoria    317 MB
+  c2               1 processi, somma     249 s, il piu' lungo    249 s, picco di memoria    648 MB
+  c2_unisci        1 processi, somma       1 s, il piu' lungo      1 s, picco di memoria    308 MB
+  c3               1 processi, somma     230 s, il piu' lungo    230 s, picco di memoria    658 MB
+  errori_unisci    1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    241 MB
+  c4_controllo     1 processi, somma      26 s, il piu' lungo     26 s, picco di memoria    623 MB
+  c4               1 processi, somma     130 s, il piu' lungo    130 s, picco di memoria    639 MB
+  auc              1 processi, somma      42 s, il piu' lungo     42 s, picco di memoria    923 MB
+  riferimenti      1 processi, somma      43 s, il piu' lungo     43 s, picco di memoria    924 MB
+  riassunto        1 processi, somma       0 s, il piu' lungo      0 s, picco di memoria    242 MB
+  memoria teorica a 12 qubit (complessi da 16 byte): vettore di stato 64.0 kB, matrice densita' 256.0 MB
