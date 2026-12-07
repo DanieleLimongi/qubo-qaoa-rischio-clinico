@@ -487,3 +487,25 @@ svg { flex: none; }
 .restituiti li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; border: 1px solid var(--bordo); border-radius: 8px; background: var(--superficie-2); color: var(--testo); font-size: 12px; }
 .restituiti li b { font: 12px var(--mono); color: var(--tenue); }
 .registro-json { margin: 0; max-height: 420px; overflow: auto; padding: 10px; border: 1px solid var(--bordo); border-radius: 8px; background: var(--superficie-2); color: var(--testo); font: 11.5px/1.5 var(--mono); white-space: pre-wrap; }
+
+/* nodo Dati: scelta del dataset, prime righe e caricamento (dal 07/12) */
+.collegamento:disabled { cursor: not-allowed; opacity: .5; text-decoration: none; }
+.nota.attenzione { color: #fcd34d; }
+.anteprima { margin-top: 14px; overflow-x: auto; border: 1px solid var(--bordo); border-radius: 8px; }
+.anteprima .tabella th { position: static; }
+.anteprima .tabella tbody tr { cursor: default; }
+.anteprima .tabella tbody tr:hover { background: none; }
+.campi-carico { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; margin-top: 14px; }
+.campi-carico label { display: grid; gap: 5px; min-width: 0; color: var(--tenue); font-size: 12px; }
+.campi-carico .gruppo-file { display: contents; }
+.campi-carico .gruppo-file[hidden] { display: none !important; }
+.campi-carico input[type="text"] { width: 100%; }
+.campo-file input[type="file"] {
+  width: 100%; padding: 5px; border: 1px dashed var(--bordo-forte); border-radius: 8px; background: #0f0f12;
+  color: var(--chiaro); font: 12px var(--mono);
+}
+.campo-file input[type="file"]::file-selector-button {
+  margin-right: 10px; padding: 4px 10px; border: 1px solid var(--bordo-forte); border-radius: 6px;
+  background: var(--superficie-2); color: var(--testo); font: 12px var(--corpo); cursor: pointer;
+}
+@media (max-width: 760px) { .campi-carico { grid-template-columns: minmax(0, 1fr); } }

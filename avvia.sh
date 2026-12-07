@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Avvia i quattro servizi e il portale. Il dataset si legge da data/processed/preparato/ (sviluppo.parquet,
-# test.parquet e descrizione.json: Sezione 3 del README); senza dataset il portale si apre e segnala i file mancanti.
+# Avvia i cinque servizi e il portale. I dataset si caricano dal portale, nel blocco Dati, e il servizio Dati li
+# salva in data/dataset/ (Sezione 1 del README).
 # Serve Docker con Compose; la prima volta costruisce le immagini, e ci vogliono alcuni minuti.
 #     bash avvia.sh
 set -euo pipefail
 cd "$(dirname "$0")/servizi"
+mkdir -p ../data/dataset        # la crea l'utente, non Docker: il servizio Dati deve poterci scrivere
 docker compose up --build --detach
 
 printf 'Attendo il portale'

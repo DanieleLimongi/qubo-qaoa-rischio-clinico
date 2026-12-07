@@ -2,23 +2,28 @@
 
 La pagina (cartella statico/) mostra i microservizi come una catena di nodi, ciascuno con il suo regolatore,
 avvia tarature, esecuzioni e campagne e consulta il registro. Parla solo con questa interfaccia, che chiama i
-microservizi attraverso pipeline.py e conduce i lavori in sottofondo (lavoro.py). Il portale non fa calcoli.
-alfa e numero di strati non si impostano a mano: vengono dalla taratura del problema (dataset, n, k), che il
-lavoro esegue in automatico la prima volta e registra. Il massimo di n e' il numero di qubit che il QAOA sa simulare.
+microservizi attraverso pipeline.py e conduce i lavori in sottofondo (lavoro.py). Il portale non fa calcoli e non
+legge i dati: i dataset li carica, li descrive e li cancella il servizio Dati, e il portale ne prende colonne e
+impronta. alfa e numero di strati non si impostano a mano: vengono dalla taratura del problema (dataset con la sua
+impronta, n, k), che il lavoro esegue in automatico la prima volta e registra. Il massimo di n e' il numero di
+qubit che il QAOA sa simulare.
 
-    GET  /api/stato                  servizi attivi, dataset, colonne, etichette e tarature registrate
-    POST /api/piano                  il piano di un'esecuzione o di una campagna, senza eseguirlo
-    POST /api/lavori                 avvia un lavoro: esecuzione, campagna o taratura
-    GET  /api/lavori/ultimo          lo stato dell'ultimo lavoro
-    POST /api/lavori/{id}/autorizza  dopo il LASSO, autorizza la campagna
-    POST /api/lavori/{id}/annulla    ferma il lavoro
-    GET  /api/registro               le esecuzioni registrate, dalla piu' recente
-    GET  /api/registro/{id}          un'esecuzione completa, con la matrice e le distribuzioni
-    GET  /salute                     risponde se il portale e' attivo
+    GET    /api/stato                  servizi attivi, dataset caricati e tarature registrate
+    GET    /api/dataset/{nome}         la descrizione di un dataset, con le etichette e le prime righe
+    POST   /api/dataset                carica un dataset: il modulo passa com'e' al servizio Dati
+    DELETE /api/dataset/{nome}         cancella un dataset, se nessun lavoro in corso lo usa
+    POST   /api/piano                  il piano di un'esecuzione o di una campagna, senza eseguirlo
+    POST   /api/lavori                 avvia un lavoro: esecuzione, campagna o taratura
+    GET    /api/lavori/ultimo          lo stato dell'ultimo lavoro
+    POST   /api/lavori/{id}/autorizza  dopo il LASSO, autorizza la campagna
+    POST   /api/lavori/{id}/annulla    ferma il lavoro
+    GET    /api/registro               le esecuzioni registrate, dalla piu' recente
+    GET    /api/registro/{id}          un'esecuzione completa, con la matrice e le distribuzioni
+    GET    /salute                     risponde se il portale e' attivo
 
 Dentro Docker lo avvia docker compose; in locale, dalla cartella del portale:
     URL_LASSO=http://localhost:8001 URL_QUBO=http://localhost:8002 URL_QAOA=http://localhost:8003 \\
-    URL_VALUTAZIONE=http://localhost:8004 CARTELLA_DATI=../../data/processed/preparato \\
+    URL_VALUTAZIONE=http://localhost:8004 URL_DATI=http://localhost:8005 \\
     REGISTRO=../../data/esecuzioni/registro.jsonl TARATURE=../../data/esecuzioni/tarature.jsonl \\
     uvicorn app:app --port 8501
 """
@@ -28,6 +33,9 @@ from __future__ import annotations
 import json
 import os
 import threading
+import urllib.error
+import urllib.parse
+import urllib.request
 from dataclasses import asdict
 from pathlib import Path
 from typing import Literal
@@ -35,6 +43,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
+from starlette.concurrency import run_in_threadpool
 
 from lavoro import Lavoro
 from pipeline import (Configurazione, ErroreServizio, Problema, attivo, chiama, controlla, lasso_pronto,
@@ -43,8 +52,10 @@ from pipeline import (Configurazione, ErroreServizio, Problema, attivo, chiama, 
 URL = dict(lasso=os.environ.get("URL_LASSO", "http://localhost:8001"),
            qubo=os.environ.get("URL_QUBO", "http://localhost:8002"),
            qaoa=os.environ.get("URL_QAOA", "http://localhost:8003"),
-           valutazione=os.environ.get("URL_VALUTAZIONE", "http://localhost:8004"))
-CARTELLA = Path(os.environ.get("CARTELLA_DATI", "/dati"))
+           valutazione=os.environ.get("URL_VALUTAZIONE", "http://localhost:8004"),
+           dati=os.environ.get("URL_DATI", "http://localhost:8005"))
+# il limite dei file caricati, lo stesso del servizio Dati: oltre, il portale rifiuta senza leggere
+LIMITE_MB = int(os.environ.get("LIMITE_MB", "200"))
 REGISTRO = Path(os.environ.get("REGISTRO", "/registro/registro.jsonl"))
 TARATURE = Path(os.environ.get("TARATURE", "/registro/tarature.jsonl"))
 STATICO = Path(__file__).parent / "statico"
@@ -65,9 +76,9 @@ async def senza_cache(richiesta: Request, prosegui):
 
 class Richiesta(BaseModel):
     tipo: Literal["esecuzione", "campagna", "taratura"] = "esecuzione"
-    dataset: str
-    colonna_esito: str
-    colonna_gruppo: str | None = None
+    dataset: str = Field(description="nome del dataset nel servizio Dati: esito, gruppi e impronta vengono da li'")
+    colonna_esito: str | None = Field(None, description="se c'e', deve essere la colonna dell'esito del dataset")
+    colonna_gruppo: str | None = Field(None, description="se c'e', deve essere la colonna dei gruppi del dataset")
     n: int = Field(ge=3, description="regolatore K1")
     k: int = Field(ge=2, description="quante variabili deve contenere la selezione finale")
     ampiezza: int = Field(0, ge=0, le=100, description="regolatore K2")
@@ -86,6 +97,34 @@ class Richiesta(BaseModel):
         return nome_errori(v)
 
 
+def servizio_dati(metodo: str, percorso: str, corpo: bytes | None = None, tipo: str | None = None,
+                  attesa: float = 30) -> dict:
+    """Una richiesta al servizio Dati. I suoi rifiuti arrivano alla pagina con lo stesso codice e lo stesso motivo."""
+    req = urllib.request.Request(URL["dati"] + percorso, data=corpo, method=metodo,
+                                 headers={"Content-Type": tipo} if tipo else {})
+    try:
+        with urllib.request.urlopen(req, timeout=attesa) as risposta:
+            return json.loads(risposta.read() or b"{}")
+    except urllib.error.HTTPError as errore:
+        try:
+            dettaglio = json.loads(errore.read()).get("detail")
+        except ValueError:
+            dettaglio = errore.reason
+        raise HTTPException(errore.code, dettaglio) from errore
+    except (urllib.error.URLError, TimeoutError) as errore:
+        raise HTTPException(503, f"il servizio Dati non risponde: {errore}") from errore
+
+
+def dataset_di(nome: str) -> dict:
+    """Le voci del dataset nell'elenco del servizio Dati: colonne, conteggi e impronta."""
+    for d in servizio_dati("GET", "/dataset")["dataset"]:
+        if d["nome"] == nome:
+            if not d.get("impronta"):
+                raise HTTPException(422, f"il dataset '{nome}' non ha l'impronta: va ricaricato")
+            return d
+    raise HTTPException(404, f"dataset '{nome}' non trovato: si carica dal nodo Dati")
+
+
 def n_massimo() -> int | None:
     """Quanti qubit sa simulare il QAOA, cioe' il massimo di n; None se non risponde."""
     try:
@@ -94,9 +133,9 @@ def n_massimo() -> int | None:
         return None
 
 
-def tarati(r: Richiesta, n: int) -> tuple[float | None, int | None]:
+def tarati(p: Problema) -> tuple[float | None, int | None]:
     """alfa e strati registrati per il problema; None se la taratura non c'e' ancora: la fa il lavoro."""
-    t = taratura_di(TARATURE, r.dataset, r.colonna_esito, r.colonna_gruppo or None, n, r.k)
+    t = taratura_di(TARATURE, p)
     return (None, None) if t is None else (t["alfa"], t["strati"])
 
 
@@ -114,6 +153,13 @@ def con_riferimenti(p: list[Configurazione]) -> list[Configurazione]:
 
 
 def piano(r: Richiesta) -> list:
+    d = dataset_di(r.dataset)
+    esito, gruppo = d["colonna_esito"], d.get("colonna_gruppo") or None
+    for campo, chiesta, vera in (("dell'esito", r.colonna_esito, esito), ("dei gruppi", r.colonna_gruppo, gruppo)):
+        if chiesta is not None and (chiesta or None) != vera:
+            raise HTTPException(422, f"la colonna {campo} del dataset '{r.dataset}' e' {vera or 'nessuna'}, "
+                                     f"non {chiesta or 'nessuna'}")
+    problema = lambda n: Problema(r.dataset, d["impronta"], esito, gruppo, n, r.k)  # noqa: E731
     massimo = n_massimo()
     try:
         enne = r.valori if r.regolatore == "K1" and r.tipo == "campagna" else [r.n]
@@ -121,16 +167,19 @@ def piano(r: Richiesta) -> list:
             raise ValueError(f"i valori di {r.regolatore} sono numeri interi")
         if massimo and any(isinstance(v, int) and v > massimo for v in enne):
             raise ValueError(f"n puo' arrivare al massimo a {massimo}, i qubit che il QAOA sa simulare")
+        if any(isinstance(v, int) and v > d["colonne_candidate"] for v in enne):
+            raise ValueError(f"il dataset '{r.dataset}' ha {d['colonne_candidate']} colonne candidate: "
+                             f"n non puo' superarle")
         if any(isinstance(v, int) and v < 3 for v in enne):
             raise ValueError("n deve essere almeno 3")
         if not 2 <= r.k < min(enne):
             raise ValueError(f"k = {r.k} deve essere almeno 2 e minore di n = {min(enne)}")
         if r.tipo == "taratura":
-            return [Problema(r.dataset, r.colonna_esito, r.colonna_gruppo or None, r.n, r.k)]
-        alfa, strati = tarati(r, r.n) if r.tipo == "esecuzione" or r.regolatore != "K1" else (None, None)
+            return [problema(r.n)]
+        alfa, strati = tarati(problema(r.n)) if r.tipo == "esecuzione" or r.regolatore != "K1" else (None, None)
         if r.schema_qubit is not None and len(r.schema_qubit) != r.n:
             raise ValueError(f"lo schema degli errori ha un valore per ognuno dei {r.n} qubit")
-        rif = Configurazione(r.dataset, r.colonna_esito, r.colonna_gruppo or None, r.n, r.k, alfa, strati,
+        rif = Configurazione(r.dataset, d["impronta"], esito, gruppo, r.n, r.k, alfa, strati,
                              r.ampiezza, r.replica if r.ampiezza else 0, r.errori, r.schema_qubit)
         if r.tipo == "esecuzione":
             controlla(rif)
@@ -146,7 +195,8 @@ def piano(r: Richiesta) -> list:
         if not [v for v in r.valori if r.regolatore == "K1" or v not in (0, "nessuno")]:
             raise ValueError(f"scegliere almeno un valore di {r.regolatore}")
         valori = sorted(set(r.valori)) if r.regolatore != "K3" else list(r.valori)
-        return con_riferimenti(piano_campagna(rif, r.regolatore, valori, r.repliche, tarate=lambda n: tarati(r, n)))
+        return con_riferimenti(piano_campagna(rif, r.regolatore, valori, r.repliche,
+                                              tarate=lambda n: tarati(problema(n))))
     except ValueError as errore:
         raise HTTPException(422, str(errore)) from errore
 
@@ -166,14 +216,42 @@ def salute() -> dict:
 def stato() -> dict:
     massimo = n_massimo()
     servizi = {s: "attivo" if (massimo if s == "qaoa" else attivo(u)) else "spento" for s, u in URL.items()}
-    f = CARTELLA / "descrizione.json"
-    descrizione = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    etichette = descrizione.pop("etichette", {})
+    elenco = []
+    if servizi["dati"] == "attivo":
+        try:
+            elenco = servizio_dati("GET", "/dataset", attesa=10)["dataset"]
+        except HTTPException:
+            servizi["dati"] = "spento"
     tarature = [{x: t[x] for x in ("id", "quando", "problema", "alfa", "strati", "peso_modello_completo",
                                      "variabili", "secondi")} | ({"origine": t["origine"]} if "origine" in t else {})
                 for t in leggi_registro(TARATURE)]
-    return dict(servizi=servizi, n_massimo=massimo, dataset=sorted(p.stem for p in CARTELLA.glob("*.parquet")),
-                descrizione=descrizione, etichette=etichette, tarature=tarature)
+    return dict(servizi=servizi, n_massimo=massimo, dataset=sorted(elenco, key=lambda d: d["nome"]),
+                limite_mb=LIMITE_MB, tarature=tarature)
+
+
+@app.get("/api/dataset/{nome}")
+def descrizione(nome: str) -> dict:
+    return servizio_dati("GET", f"/dataset/{urllib.parse.quote(nome, safe='')}")
+
+
+@app.post("/api/dataset", status_code=201)
+async def carica(richiesta: Request) -> dict:
+    """Il modulo con i file passa com'e' al servizio Dati, che controlla, divide e salva."""
+    if int(richiesta.headers.get("content-length") or 0) > (LIMITE_MB + 1) * 1024 * 1024:
+        raise HTTPException(413, f"i file superano il limite di {LIMITE_MB} MB")
+    tipo = richiesta.headers.get("content-type", "")
+    if not tipo.startswith("multipart/form-data"):
+        raise HTTPException(415, "il caricamento e' un modulo multipart/form-data")
+    corpo = await richiesta.body()
+    return await run_in_threadpool(servizio_dati, "POST", "/dataset", corpo, tipo, 600)
+
+
+@app.delete("/api/dataset/{nome}")
+def cancella(nome: str) -> dict:
+    with _lucchetto:
+        if _ultimo and _ultimo.attivo and any(c.dataset == nome for c in _ultimo.piano):
+            raise HTTPException(409, f"un lavoro in corso usa il dataset '{nome}': va finito o annullato prima")
+        return servizio_dati("DELETE", f"/dataset/{urllib.parse.quote(nome, safe='')}")
 
 
 @app.post("/api/piano")

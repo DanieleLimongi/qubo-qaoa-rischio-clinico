@@ -2,7 +2,7 @@
 
 [![verifica](https://github.com/DanieleLimongi/qubo-qaoa-rischio-clinico/actions/workflows/verifica.yml/badge.svg)](https://github.com/DanieleLimongi/qubo-qaoa-rischio-clinico/actions/workflows/verifica.yml)
 
-Pacchetto di riproducibilità della tesi «Quantum AI per l'ottimizzazione combinatoria: QUBO e QAOA per la predizione del rischio clinico» (versione **v1.3**, citata nella Sezione 5.7).
+Pacchetto di riproducibilità della tesi «Quantum AI per l'ottimizzazione combinatoria: QUBO e QAOA per la predizione del rischio clinico» (versione **v1.4**). La Sezione 5.7 della tesi cita la v1.3 (tag `v1.3`); la v1.4 aggiunge il servizio Dati, con cui i dataset si caricano dal portale.
 
 La pipeline sceglie poche variabili cliniche fra molte. Il LASSO riduce le colonne a *n* candidate, il QUBO scrive la scelta di *k* variabili come problema di ottimizzazione, il QAOA lo risolve su un circuito quantistico simulato, con o senza errori, e la valutazione misura quanto prevede il gruppo restituito e lo confronta con l'ottimo esatto. Ogni stadio è un servizio REST in Docker; un portale web li collega.
 
@@ -30,25 +30,25 @@ Serve **Docker** con Compose (Docker Desktop su Windows e macOS); su Windows i c
 ```bash
 git clone https://github.com/DanieleLimongi/qubo-qaoa-rischio-clinico.git
 cd qubo-qaoa-rischio-clinico
-bash avvia.sh      # costruisce e avvia i quattro servizi e il portale
+bash avvia.sh      # costruisce e avvia i cinque servizi e il portale
 bash ferma.sh      # ferma tutto
 ```
 
-Il portale legge il dataset dalla cartella `data/processed/preparato/`, che deve contenere tre file:
+I dataset si caricano dal portale, nel blocco **Dati**, in due modi:
 
-| File | Contenuto |
-| --- | --- |
-| `sviluppo.parquet` | una riga per unità (indice), le colonne candidate numeriche, la colonna dell'esito (0/1) e, se c'è, quella dei gruppi |
-| `test.parquet` | stesse colonne, usato una sola volta nella valutazione finale |
-| `descrizione.json` | `colonna_esito`, `colonna_gruppo` e le etichette leggibili delle colonne |
+| Modo | File | Che cosa fa il servizio Dati |
+| --- | --- | --- |
+| una tabella | un CSV o un Parquet, con la colonna dell'esito (0/1) e, se ci sono, quella dei gruppi e l'identificativo delle righe | la divide come nella tesi: un quinto delle righe nel test, con la stessa quota di esiti 1 e senza gruppi divisi fra sviluppo e test (seme 2026) |
+| sviluppo e test già divisi | `sviluppo` e `test` con le stesse colonne e nessun gruppo in comune; `descrizione.json` facoltativo con `colonna_esito`, `colonna_gruppo` e le etichette delle colonne | li tiene come sono; è il caso dei tre file di `data/processed/preparato/` (Sezione 3) |
 
-Per un'altra cartella: `DATI=/percorso/della/cartella docker compose up --build` dalla cartella `servizi/`. Senza dataset il portale si apre e segnala i file mancanti.
+Le colonne diverse da esito, gruppi e identificativo sono le candidate, e devono essere numeri senza valori mancanti. Il servizio Dati controlla i file, li salva in `data/dataset/<nome>/` (esclusa da git) e calcola un'impronta del contenuto (SHA-256). Il portale tara α e gli strati per ogni problema (dataset, impronta, *n*, *k*) e li riusa solo con lo stesso dataset e la stessa impronta: dati diversi, anche sotto lo stesso nome, si tarano da capo. I file possono arrivare a 200 MB (`LIMITE_MB`); per un'altra cartella dei dataset: `DATI=/percorso/della/cartella docker compose up --build` dalla cartella `servizi/`.
 
 - `avvia.sh` la prima volta costruisce le immagini (alcuni minuti); le volte successive parte in pochi secondi.
-- Il **portale** è su http://localhost:8501. La pipeline è una catena di blocchi (Dati → LASSO → QUBO → QAOA → Valutazione) con tre regolatori: **K1** il numero di variabili candidate, **K2** la permutazione delle variabili sui qubit, **K3** gli errori del circuito. Con ▶ si avvia un'esecuzione; la prima volta che si usa un problema il portale tara α e gli strati (con 5 variabili, alcuni minuti), e poi li riusa. Il blocco Valutazione mostra le variabili scelte dal QAOA, gli indicatori A1–A3 e le AUC dell'ultima esecuzione.
+- Il **portale** è su http://localhost:8501. La pipeline è una catena di blocchi (Dati → LASSO → QUBO → QAOA → Valutazione) con tre regolatori: **K1** il numero di variabili candidate, **K2** la permutazione delle variabili sui qubit, **K3** gli errori del circuito. Nel blocco Dati si carica e si sceglie il dataset; con ▶ si avvia un'esecuzione; la prima volta che si usa un problema il portale tara α e gli strati (con 5 variabili, alcuni minuti), e poi li riusa. Il blocco Valutazione mostra le variabili scelte dal QAOA, gli indicatori A1–A3 e le AUC dell'ultima esecuzione.
 
 | Servizio | Indirizzo | Che cosa fa |
 | --- | --- | --- |
+| Dati | http://localhost:8005 | carica, controlla e divide i dataset; ne calcola l'impronta |
 | LASSO | http://localhost:8001 | riduce le colonne a *n* candidate (K1) |
 | QUBO | http://localhost:8002 | taratura di α e matrice del problema, con la permutazione (K2) |
 | QAOA | http://localhost:8003 | circuito simulato, con o senza errori (K3), e scelta del gruppo |
@@ -64,7 +64,7 @@ Ogni servizio ha la documentazione delle chiamate in `/docs` (per esempio http:/
 | `verifica_risultati.py` | verifica dei numeri della tesi dal registro, senza dati né librerie |
 | `test/`, `.github/workflows/` | prove automatiche e loro esecuzione su GitHub |
 | `avvia.sh`, `ferma.sh` | avvio e arresto di servizi e portale (Sezione 1) |
-| `servizi/` | LASSO, QUBO, QAOA, valutazione e portale, ciascuno con Dockerfile, librerie a versione fissa (`requirements.txt`) e una verifica (`verifica.py`); `docker-compose.yml` li avvia insieme |
+| `servizi/` | Dati, LASSO, QUBO, QAOA, valutazione e portale, ciascuno con Dockerfile, librerie a versione fissa (`requirements.txt`) e una verifica (`verifica.py`); `docker-compose.yml` li avvia insieme |
 | `sql/` | interrogazioni su MIMIC-IV v3.1 in BigQuery |
 | `src/` | coorte, esito, divisione per paziente e dataset preparato |
 | `mappa_codici_colonne.csv` | per ognuna delle 327 colonne candidate: tabella di MIMIC-IV, codice (itemid), forma ed etichetta |
@@ -129,7 +129,7 @@ Poi:
 
 ### 3.4 Verifiche dei servizi
 
-Con il dataset preparato, `bash avvia.sh` usa `data/processed/preparato/` e il registro della tesi (`data/esecuzioni_storetime/`). Le verifiche `servizi/*/verifica.py` confrontano i servizi avviati con i risultati della tesi, per esempio `.venv/bin/python servizi/qaoa/verifica.py --url http://localhost:8003 --esperimenti reports/esperimenti_tesi`; la verifica della valutazione non chiama mai `/test`. La verifica del portale avvia lavori e li registra: va lanciata con un registro separato e vuoto, `REGISTRO_CARTELLA=../data/esecuzioni_verifica docker compose up`, e poi `.venv/bin/python servizi/portale/verifica.py`.
+Con il dataset preparato, dopo `bash avvia.sh` lo si carica dal blocco Dati con il nome `mimic`, come sviluppo e test già divisi (i tre file di `data/processed/preparato/`); il portale usa il registro della tesi (`data/esecuzioni_storetime/`). Le verifiche `servizi/*/verifica.py` confrontano i servizi avviati con i risultati della tesi, e quelle di LASSO, QUBO e valutazione leggono il dataset `mimic` (un altro nome con `--dataset`). Per esempio `.venv/bin/python servizi/qaoa/verifica.py --url http://localhost:8003 --esperimenti reports/esperimenti_tesi`; la verifica della valutazione non chiama mai `/test`. La verifica del portale avvia lavori e li registra: va lanciata con un registro separato e vuoto, `REGISTRO_CARTELLA=../data/esecuzioni_verifica docker compose up`, e poi `.venv/bin/python servizi/portale/verifica.py --carica data/processed/preparato`, che carica il dataset se manca.
 
 Le probabilità del circuito sono esatte e i semi fissati: con le stesse versioni delle librerie i calcoli ridanno gli stessi valori, a meno degli arrotondamenti.
 
@@ -169,13 +169,13 @@ Le probabilità del circuito sono esatte e i semi fissati: con le stesse version
 
 ## 5. Registro e calibrazione
 
-`data/esecuzioni_storetime/registro.jsonl` ha una riga JSON per ogni esecuzione del Capitolo 6: C1, C2, le nove permutazioni di C3 e le cinque intensità di C4 a 5, 10 e 12 variabili, con configurazione, semi, tempi e risultati. `tarature.jsonl` ha, per ogni dimensione, α, gli strati e il peso scelti sul modello completo, tutte le 54 coppie di strati e peso e la disposizione sul processore. Il portale mostra queste esecuzioni nel registro e aggiunge in coda quelle lanciate da lì: per lasciare intatto il registro della tesi si avvia con un registro separato, `REGISTRO_CARTELLA=../data/esecuzioni_mie bash avvia.sh`. `verifica_risultati.py` segnala le voci aggiunte.
+`data/esecuzioni_storetime/registro.jsonl` ha una riga JSON per ogni esecuzione del Capitolo 6: C1, C2, le nove permutazioni di C3 e le cinque intensità di C4 a 5, 10 e 12 variabili, con configurazione, semi, tempi e risultati. `tarature.jsonl` ha, per ogni dimensione, α, gli strati e il peso scelti sul modello completo, tutte le 54 coppie di strati e peso e la disposizione sul processore. Il portale mostra queste esecuzioni nel registro e aggiunge in coda quelle lanciate da lì: per lasciare intatto il registro della tesi si avvia con un registro separato, `REGISTRO_CARTELLA=../data/esecuzioni_mie bash avvia.sh`. `verifica_risultati.py` segnala le voci aggiunte. Le righe della tesi sono state scritte prima del servizio Dati e non hanno l'impronta del dataset: il portale le mostra ma non le riusa, e al primo uso di un problema tara di nuovo α e gli strati.
 
 `calibrazione_ibm_fez/conf_fez.json` e `props_fez.json` sono la calibrazione di ibm_fez del 26 febbraio 2025 distribuita con qiskit-ibm-runtime 0.50.0 (licenza Apache 2.0, in `LICENSE.txt`). I servizi la usano attraverso `FakeFez`; il modello sintetico degli errori ne prende le mediane.
 
 ## 6. Dati e riservatezza
 
-Il repository non contiene dati di MIMIC-IV né identificativi di permanenze, ricoveri o pazienti: `pacchetto/costruisci.py` controlla ogni file prima di comporre il pacchetto. I file che si producono seguendo la Sezione 3 restano nel proprio ambiente autorizzato; `.gitignore` esclude `data/raw/`, `data/processed/` e la query generata con gli identificativi di sviluppo.
+Il repository non contiene dati di MIMIC-IV né identificativi di permanenze, ricoveri o pazienti: `pacchetto/costruisci.py` controlla ogni file prima di comporre il pacchetto. I file che si producono seguendo la Sezione 3 restano nel proprio ambiente autorizzato, e così i dataset caricati nel portale, che il servizio Dati salva in `data/dataset/` sul proprio computer; `.gitignore` esclude `data/raw/`, `data/processed/`, `data/dataset/` e la query generata con gli identificativi di sviluppo.
 
 ## 7. Licenza
 

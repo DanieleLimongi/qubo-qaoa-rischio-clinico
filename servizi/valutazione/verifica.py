@@ -13,7 +13,8 @@ Gira con l'ambiente del progetto, dalla radice del progetto:
     dei 120 gruppi)
  4. test finale su dati sintetici: le metriche coincidono con quelle calcolate a mano
  5. con --url: il servizio in Docker da' gli stessi numeri e rifiuta le
-    richieste sbagliate
+    richieste sbagliate, sul dataset preparato caricato nel servizio Dati con il
+    nome indicato da --dataset (predefinito mimic)
 La verifica non chiama mai /test: la valutazione sul test della tesi e' stata
 fatta una volta sola e non si ripete.
 """
@@ -171,11 +172,11 @@ def test_sintetico() -> None:
     print("   " + ", ".join(f"{k} {v:.4f}" for k, v in r.items()) + ": come a mano")
 
 
-def servizio(url: str, esito: str, variabili: list[str], diretto: dict) -> None:
-    print(f"5. servizio in {url}")
+def servizio(url: str, dataset: str, esito: str, variabili: list[str], diretto: dict) -> None:
+    print(f"5. servizio in {url}, dataset {dataset}")
     ottimo = diretto["ottimo"]
     scelta = variabili[:3]
-    corpo = dict(dataset="sviluppo", colonna_esito=esito, colonna_gruppo="subject_id", variabili=variabili,
+    corpo = dict(dataset=dataset, colonna_esito=esito, colonna_gruppo="subject_id", variabili=variabili,
                  k=3, ottimo=ottimo, selezione=scelta, preferito=ottimo)
     t0 = time.time()
     codice, r = chiama(url, "/valuta", corpo)
@@ -195,6 +196,7 @@ def servizio(url: str, esito: str, variabili: list[str], diretto: dict) -> None:
     print(f"   seconda richiesta, stesse variabili: riusata, {time.time() - t0:.2f} s; senza selezione: nessun R1")
     sbagliate = [
         ("dataset inesistente", "/valuta", corpo | dict(dataset="nessuno"), 404),
+        ("impronta diversa da quella del dataset", "/valuta", corpo | dict(impronta="0" * 64), 409),
         ("variabile sconosciuta", "/valuta", corpo | dict(variabili=variabili[:9] + ["nessuna"]), 422),
         ("k = n", "/valuta", corpo | dict(k=10), 422),
         ("selezione di 2 variabili", "/valuta", corpo | dict(selezione=scelta[:2]), 422),
@@ -204,12 +206,13 @@ def servizio(url: str, esito: str, variabili: list[str], diretto: dict) -> None:
     for nome, percorso, c, atteso_codice in sbagliate:
         codice, _ = chiama(url, percorso, c)
         controlla(codice == atteso_codice, f"{nome}: risposta {codice} invece di {atteso_codice}")
-    print(f"   {len(sbagliate)} richieste sbagliate rifiutate (404 o 422)")
+    print(f"   {len(sbagliate)} richieste sbagliate rifiutate (404, 409 o 422)")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--url", help="indirizzo del servizio da provare, per esempio http://localhost:8004")
+    ap.add_argument("--dataset", default="mimic", help="nome del dataset preparato nel servizio Dati")
     args = ap.parse_args()
     descrizione = json.loads((DATI / "descrizione.json").read_text())
     esito = descrizione["colonna_esito"]
@@ -220,7 +223,7 @@ def main() -> None:
     variabili, diretto = riferimento(d, esito, descrizione["colonna_gruppo"], p, attesi, ottimo)
     test_sintetico()
     if args.url:
-        servizio(args.url.rstrip("/"), esito, variabili, diretto)
+        servizio(args.url.rstrip("/"), args.dataset, esito, variabili, diretto)
     print("\nesito: tutto corretto")
 
 

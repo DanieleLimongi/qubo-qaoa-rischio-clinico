@@ -22,7 +22,7 @@ const ERRORI = [
 const LARGO = 224, ALTO = 44;        // misure di un nodo sulla tela
 
 const NODI = [
-  {id: "dati", nome: "Dati", y: 0},
+  {id: "dati", nome: "Dati", servizio: "dati", numero: 5, porta: 8005, y: 0},
   {id: "lasso", nome: "LASSO", k: "K1", servizio: "lasso", numero: 1, porta: 8001, y: 150},
   {id: "qubo", nome: "QUBO", k: "K2", servizio: "qubo", numero: 2, porta: 8002, y: 300},
   {id: "qaoa", nome: "QAOA", k: "K3", servizio: "qaoa", numero: 3, porta: 8003, y: 450},
@@ -46,9 +46,11 @@ const icona = (nome, classe = "ic") =>
   `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[nome]}</svg>`;
 
 const S = {
-  servizi: {}, descrizione: {}, etichette: {}, dataset: [], letto: false, nMassimo: null, tarature: [],
-  // i dati non si scelgono a mano: sempre la tabella di sviluppo, con le colonne indicate da descrizione.json
-  dati: {dataset: "", esito: "", gruppo: ""},
+  servizi: {}, dataset: [], letto: false, nMassimo: null, tarature: [], limiteMb: 200,
+  // il dataset dei nodi, fra quelli del servizio Dati: esito, gruppi e impronta vengono dalla sua descrizione
+  dati: {dataset: "", impronta: "", esito: "", gruppo: ""}, descrizione: null, etichette: {},
+  // il dataset scelto l'ultima volta in questo browser; null = mai scelto, si prende il primo dell'elenco
+  scelto: localStorage.getItem("portale:dataset"), caricoModo: "tabella",
   // configurazione di riferimento, impostata nei nodi
   // alfa e strati non si scelgono: vengono dalla taratura del problema (dataset, n, k)
   // schema: null = quello della tesi, altrimenti un 0 o un 1 per qubit
@@ -111,21 +113,25 @@ const czDi = id => id === "nessuno" ? 0 : id === "calibrazione" ? CZ_FEZ : Numbe
 const idDaCz = v => v <= 0 ? "nessuno" : Math.abs(v - CZ_FEZ) < 1e-9 ? "calibrazione" : `cz-${Number(v.toFixed(2))}`;
 const testoCz = v => v <= 0 ? "senza errori" : `CZ ${num(v, 2)}%${Math.abs(v - CZ_FEZ) < 1e-9 ? " · ibm_fez" : ""}`;
 const testoSchema = s => s ? ` · qubit ${s}` : "";
-/* L'ultima taratura registrata per il problema dei nodi, o per un altro n. */
+/* L'ultima taratura registrata per il problema dei nodi, o per un altro n: stesso dataset e stessa impronta. */
 function taratura(n = S.n, k = S.k) {
-  const t = S.tarature.filter(t => t.problema.dataset === S.dati.dataset && t.problema.colonna_esito === S.dati.esito
-    && (t.problema.colonna_gruppo || "") === S.dati.gruppo && t.problema.n === n && t.problema.k === k);
+  const t = S.tarature.filter(t => t.problema.dataset === S.dati.dataset && t.problema.impronta === S.dati.impronta
+    && t.problema.colonna_esito === S.dati.esito && (t.problema.colonna_gruppo || "") === S.dati.gruppo
+    && t.problema.n === n && t.problema.k === k);
   return t.length ? t[t.length - 1] : null;
 }
 // il massimo di n: i qubit che il QAOA sa simulare, detto dal servizio
-const nMassimo = () => S.nMassimo || 12;
+/* Il massimo di n: i qubit che il QAOA sa simulare, e non più delle colonne candidate del dataset scelto. */
+const colonneDataset = () => (S.dataset.find(x => x.nome === S.dati.dataset) || {}).colonne_candidate || null;
+const nMassimo = () => Math.min(S.nMassimo || 12, colonneDataset() || Infinity);
 const pct = x => `${num(100 * x, 1)}%`;
 const lassoMostrato = () => (S.esecuzione && S.esecuzione.lasso) || (S.lavoro && S.lavoro.lasso) || null;
 
-/* Cosa manca nella cartella dei dati perché la pipeline possa partire. */
+/* Che cosa manca perché la pipeline possa partire: il servizio Dati o un dataset scelto. */
 function problemaDati() {
-  if (!S.dataset.includes("sviluppo")) return "Manca sviluppo.parquet nella cartella dei dati.";
-  if (!S.descrizione.colonna_esito) return "descrizione.json manca o non indica la colonna dell'esito (colonna_esito).";
+  if (S.servizi.dati === "spento") return "Il servizio Dati non risponde: i servizi si avviano con docker compose up.";
+  if (!S.dataset.length) return "Nessun dataset: caricane uno dal nodo Dati.";
+  if (!S.dati.dataset) return "Scegli un dataset nel nodo Dati.";
   return "";
 }
 const datiPronti = () => S.letto && !problemaDati();
@@ -149,11 +155,11 @@ function spiegaErrore(dati) {
   return d || "";
 }
 
-/* La richiesta per un'esecuzione con la configurazione dei nodi, per la campagna impostata o per la taratura. */
+/* La richiesta per un'esecuzione con la configurazione dei nodi, per la campagna impostata o per la taratura.
+   Del dataset basta il nome: esito, gruppi e impronta li prende il portale dal servizio Dati. */
 function richiesta(tipo = "esecuzione") {
   const r = {
-    tipo, dataset: S.dati.dataset, colonna_esito: S.dati.esito.trim(), colonna_gruppo: S.dati.gruppo.trim() || null,
-    n: S.n, k: S.k, ampiezza: S.ampiezza, replica: S.ampiezza ? S.replica : 0, errori: S.k3,
+    tipo, dataset: S.dati.dataset, n: S.n, k: S.k, ampiezza: S.ampiezza, replica: S.ampiezza ? S.replica : 0, errori: S.k3,
     schema: S.k3 !== "nessuno" && S.schema ? S.schema.join("") : null,
     regolatore: null, valori: [], repliche: S.campagna.repliche,
   };
@@ -170,20 +176,40 @@ function richiesta(tipo = "esecuzione") {
 async function caricaStato() {
   try {
     const s = await api("/api/stato");
-    Object.assign(S, {servizi: s.servizi, nMassimo: s.n_massimo, descrizione: s.descrizione,
-                      etichette: s.etichette, dataset: s.dataset, tarature: s.tarature || [], letto: true});
-    const dati = {dataset: s.dataset.includes("sviluppo") ? "sviluppo" : "",
-                  esito: s.descrizione.colonna_esito || "", gruppo: s.descrizione.colonna_gruppo || ""};
-    if (JSON.stringify(dati) !== JSON.stringify(S.dati)) {
-      S.dati = dati;
-      aggiornaPiano();
-    }
+    Object.assign(S, {servizi: s.servizi, nMassimo: s.n_massimo, dataset: s.dataset || [],
+                      limiteMb: s.limite_mb || S.limiteMb, tarature: s.tarature || [], letto: true});
+    await scegliDataset();
   } catch {
-    S.servizi = {lasso: "spento", qubo: "spento", qaoa: "spento", valutazione: "spento"};
+    S.servizi = {dati: "spento", lasso: "spento", qubo: "spento", qaoa: "spento", valutazione: "spento"};
   }
   aggiornaNodi();
   disegnaComando();
   if (S.aperto === "dati") disegnaFinestra();
+}
+
+function sceglie(nome) {
+  S.scelto = nome;
+  localStorage.setItem("portale:dataset", nome);
+}
+
+/* Il dataset dei nodi: quello scelto, se c'è ancora; se non è mai stato scelto, il primo dell'elenco. Se è stato
+   cancellato non se ne prende un altro da soli: si sceglie nel nodo Dati. Descrizione ed etichette si chiedono solo
+   quando cambia il dataset o il suo contenuto, cioè l'impronta. */
+async function scegliDataset() {
+  const d = S.dataset.find(x => x.nome === S.scelto) || (S.scelto === null ? S.dataset[0] : null) || null;
+  const dati = d ? {dataset: d.nome, impronta: d.impronta, esito: d.colonna_esito, gruppo: d.colonna_gruppo || ""}
+    : {dataset: "", impronta: "", esito: "", gruppo: ""};
+  if (JSON.stringify(dati) === JSON.stringify(S.dati)) return;
+  S.dati = dati;
+  S.descrizione = null;
+  S.etichette = {};
+  if (d) {
+    try {
+      S.descrizione = await api(`/api/dataset/${encodeURIComponent(d.nome)}`);
+      S.etichette = S.descrizione.etichette || {};
+    } catch { /* senza etichette si mostrano i nomi delle colonne */ }
+  }
+  aggiornaPiano();
 }
 
 /* ---------- la tela ---------- */
@@ -377,12 +403,11 @@ function lavora(id) {
 
 function statoNodo(n) {
   if (lavora(n.id)) return {classe: "lavora", testo: "al lavoro"};
-  if (n.servizio) {
-    const s = S.servizi[n.servizio];
-    return s === "spento" ? {classe: "spento", testo: "non risponde"} : {classe: s ? "attivo" : "", testo: s ? "attivo" : "…"};
-  }
-  if (!S.letto) return {classe: "", testo: "…"};
-  return problemaDati() ? {classe: "spento", testo: "incompleti"} : {classe: "attivo", testo: "pronti"};
+  const s = S.servizi[n.servizio];
+  if (s === "spento") return {classe: "spento", testo: "non risponde"};
+  if (n.id === "dati" && S.letto && problemaDati())
+    return {classe: "spento", testo: S.dataset.length ? "da scegliere" : "da caricare"};
+  return {classe: s ? "attivo" : "", testo: s ? "attivo" : "…"};
 }
 
 /* Il valore mostrato accanto al nodo: quello del nodo, o i valori della campagna in corso. */
@@ -462,7 +487,13 @@ function disegnaFinestra() {
   if (!S.aperto) return;
   if (S.aperto === "campagna") { disegnaCampagna(); return; }
   const n = NODI.find(x => x.id === S.aperto), stato = statoNodo(n);
-  const sotto = n.numero ? `microservizio ${n.numero} · porta ${n.porta}` : "il dataset preparato";
+  // nel nodo Dati il modulo di caricamento non si ridisegna: si perderebbero i file scelti e i campi scritti
+  if (n.id === "dati" && $("#modulo-carico")) {
+    $("#dati-scelta").innerHTML = htmlSceltaDati();
+    $("#finestra .stato-finestra").innerHTML = `<span class="punto ${stato.classe}"></span>${stato.testo}`;
+    return;
+  }
+  const sotto = `microservizio ${n.numero} · porta ${n.porta}`;
   $("#finestra").innerHTML =
     `<div class="finestra-testa"><span class="finestra-icona">${icona(n.id)}</span><div><h2>${n.nome}</h2><small>${sotto}</small></div>` +
     `<span class="stato-finestra"><span class="punto ${stato.classe}"></span>${stato.testo}</span>` +
@@ -475,36 +506,17 @@ function impostazioni(n) {
   const fermi = lavoroAttivo();
   const blocco = fermi ? `<p class="nota" style="margin:0 0 14px">Un lavoro è in corso: le impostazioni restano bloccate fino alla fine.</p>` : "";
   if (n.id === "dati") {
-    // si mostra soltanto: i dati si preparano fuori dalla pipeline e qui non si cambiano
-    if (!S.letto) return `<p class="nota" style="margin:0">Leggo la cartella dei dati…</p>`;
-    const d = S.descrizione, etichette = Object.keys(S.etichette).length;
-    const sviluppo = S.dataset.includes("sviluppo"), test = S.dataset.includes("test");
-    const json = Object.keys(d).length > 0 || etichette > 0;
-    const righe = r => r ? `${intero(r)} righe · ` : "";
-    const file = (nomeFile, stato, testo) =>
-      `<li class="${stato}"><span class="segno">${{ok: "✓", manca: "✕", incompleto: "!"}[stato]}</span>` +
-      `<code>${nomeFile}</code><span>${testo}</span></li>`;
-    return `<div class="blocco"><div class="blocco-titolo">File nella cartella dei dati</div><ul class="file-dati">` +
-      file("sviluppo.parquet", sviluppo ? "ok" : "manca",
-        sviluppo ? `${righe(d.righe_sviluppo)}lo leggono LASSO, QUBO e valutazione` : "manca: senza questo la pipeline non parte") +
-      file("test.parquet", test ? "ok" : "manca",
-        test ? `${righe(d.righe_test)}resta chiuso fino alla valutazione finale` : "manca: servirà alla valutazione finale") +
-      file("descrizione.json", !json ? "manca" : d.colonna_esito ? "ok" : "incompleto",
-        !json ? "manca: dice qual è la colonna dell'esito" : d.colonna_esito ? "indica l'esito e i gruppi" : "non indica la colonna dell'esito") +
-      `</ul></div>` +
-      `<div class="blocco"><div class="blocco-titolo">Dalla descrizione</div><dl class="voci">` +
-      `<dt>Esito</dt><dd>${d.colonna_esito ? esc(d.colonna_esito) : "—"}</dd>` +
-      `<dt>Gruppi</dt><dd>${d.colonna_gruppo ? esc(d.colonna_gruppo) : "nessuna colonna"}</dd>` +
-      (d.colonne_candidate ? `<dt>Colonne candidate</dt><dd>${intero(d.colonne_candidate)}</dd>` : "") +
-      `</dl><p class="nota">Si leggono da descrizione.json e da qui non si cambiano: per cambiarli si rifà la preparazione dei dati.</p></div>` +
-      `<div class="blocco">${contratto("tre file preparati fuori dalla pipeline", "sviluppo, con esito e gruppi, ai servizi in sola lettura")}</div>`;
+    return `<div class="blocco" id="dati-scelta">${htmlSceltaDati()}</div>` + htmlCarico() +
+      `<div class="blocco">${contratto("tabelle CSV o Parquet caricate qui", "lo sviluppo con esito e gruppi ai servizi, " +
+        "in sola lettura, e l'impronta del contenuto")}</div>`;
   }
   if (n.id === "lasso") {
     return blocco + `<div class="blocco"><div class="blocco-titolo"><span class="sigla">K1</span>variabili da consegnare</div>` +
-      `<div class="scelte">${S.valoriN.map(v => chip("n", v, v, S.n === v, false, fermi)).join("")}` +
+      `<div class="scelte">${S.valoriN.map(v => chip("n", v, v, S.n === v, false, fermi || v > nMassimo())).join("")}` +
       `<input class="campo-altro" type="number" id="f-altro" min="3" max="${nMassimo()}" placeholder="altro"${fermi ? " disabled" : ""}></div>` +
       `<p class="nota">Il LASSO cerca da solo la penalità che lascia esattamente questo numero di variabili. ` +
-      `Al massimo ${nMassimo()}: ogni variabile diventa un qubit, e sono i qubit che il QAOA sa simulare.</p></div>` +
+      `Al massimo ${nMassimo()}: ${nMassimo() < (S.nMassimo || 12) ? `il dataset ha ${colonneDataset()} colonne candidate.`
+        : "ogni variabile diventa un qubit, e sono i qubit che il QAOA sa simulare."}</p></div>` +
       `<div class="blocco">${contratto("dataset, esito, gruppi, numero di variabili", "i nomi delle variabili scelte, con i pesi")}</div>`;
   }
   if (n.id === "qubo") {
@@ -558,11 +570,180 @@ function impostazioni(n) {
       `${htmlValutazione(e.valutazione)}</div>` + io;
 }
 
+/* ---------- il nodo Dati: scelta, caricamento e cancellazione dei dataset ---------- */
+
+function htmlSceltaDati() {
+  const titolo = `<div class="blocco-titolo">Dataset${S.dataset.length ? `<small>${S.dataset.length} caricati</small>` : ""}</div>`;
+  if (S.servizi.dati === "spento") return titolo + `<p class="nota errore" style="margin:0">Il servizio Dati non risponde: ` +
+    `i dataset non si possono né leggere né caricare.</p>`;
+  if (!S.letto) return titolo + `<p class="nota" style="margin:0">Chiedo i dataset al servizio Dati…</p>`;
+  if (!S.dataset.length) return titolo + `<p class="nota" style="margin:0">Nessun dataset caricato: caricane uno qui sotto.</p>`;
+  const fermi = lavoroAttivo(), d = S.dataset.find(x => x.nome === S.dati.dataset);
+  let h = titolo + `<div class="riga-campi" style="margin-top:0"><select id="f-dataset" aria-label="Dataset"${fermi ? " disabled" : ""}>` +
+    (d ? "" : `<option value="" selected disabled>scegli un dataset…</option>`) +
+    S.dataset.map(x => `<option value="${esc(x.nome)}"${d && x.nome === d.nome ? " selected" : ""}>${esc(x.nome)}</option>`).join("") +
+    `</select>${d ? `<button type="button" class="collegamento rosso" id="cancella-dataset"${fermi ? " disabled" : ""}>` +
+    `Cancella il dataset</button>` : ""}</div>`;
+  if (!d) return h + `<p class="nota">Scegli il dataset su cui lavorano i nodi.</p>`;
+  const parte = (righe, uno, gruppi) => `${intero(righe)} righe${gruppi == null ? "" : ` · ${intero(gruppi)} gruppi`}` +
+    ` · esito 1 nel ${pct(uno / righe)}`;
+  return h + `<dl class="voci" style="margin-top:14px">` +
+    `<dt>Esito</dt><dd>${esc(d.colonna_esito)}</dd>` +
+    `<dt>Gruppi</dt><dd>${d.colonna_gruppo ? esc(d.colonna_gruppo) : "nessuna colonna"}</dd>` +
+    `<dt>Colonne candidate</dt><dd>${intero(d.colonne_candidate)}${d.etichette ? ` · ${intero(d.etichette)} con etichetta` : ""}</dd>` +
+    `<dt>Sviluppo</dt><dd>${parte(d.righe_sviluppo, d.esito_1_sviluppo, d.gruppi_sviluppo)}</dd>` +
+    `<dt>Test</dt><dd>${parte(d.righe_test, d.esito_1_test, d.gruppi_test)} · chiuso fino alla valutazione finale</dd>` +
+    `<dt>Divisione</dt><dd>${esc(d.divisione)}</dd>` +
+    `<dt>Impronta</dt><dd title="${esc(d.impronta)}">${esc(d.impronta.slice(0, 16))}…</dd>` +
+    `<dt>Caricato</dt><dd>${quando(d.caricato)}</dd></dl>` +
+    (d.avvisi && d.avvisi.length ? `<p class="nota attenzione">${d.avvisi.map(esc).join(" ")}</p>` : "") +
+    htmlAnteprima() +
+    `<p class="nota">Tarature ed esecuzioni si riusano solo con lo stesso dataset e la stessa impronta: dati diversi, ` +
+    `anche sotto lo stesso nome, si tarano da capo.</p>`;
+}
+
+/* Le prime righe dello sviluppo con le prime colonne, per vedere che il file sia stato letto bene. */
+function htmlAnteprima() {
+  const a = S.descrizione && S.descrizione.nome === S.dati.dataset ? S.descrizione.anteprima : null;
+  if (!a || !a.columns.length) return "";
+  const k = Math.min(a.columns.length, 6), altre = a.columns.length > k;
+  const cella = v => v === null ? "—" : typeof v === "number" ? (Number.isInteger(v) ? String(v) : num(v, 3)) : esc(v);
+  return `<div class="anteprima"><table class="tabella"><thead><tr>` +
+    a.columns.slice(0, k).map(c => `<th title="${esc(nome(c))}">${esc(c)}</th>`).join("") + (altre ? "<th>…</th>" : "") +
+    `</tr></thead><tbody>${a.data.map(r => `<tr>${r.slice(0, k).map(v => `<td>${cella(v)}</td>`).join("")}` +
+    `${altre ? "<td>…</td>" : ""}</tr>`).join("")}</tbody></table></div>` +
+    `<p class="nota-mappa">Le prime ${a.data.length} righe dello sviluppo e le prime ${k} colonne su ${intero(a.columns.length)}.</p>`;
+}
+
+const regoleCarico = () => S.caricoModo === "tabella"
+  ? "Il servizio divide la tabella come nella tesi: un quinto delle righe va nel test, con la stessa quota di esiti 1 " +
+    "e senza gruppi divisi fra sviluppo e test (seme 2026). L'esito vale 0 o 1; le altre colonne, tranne gruppi e " +
+    "identificativo, sono numeri senza valori mancanti."
+  : "Sviluppo e test restano come sono: stesse colonne e nessun gruppo in comune. Esito e gruppi si possono leggere " +
+    "da descrizione.json, che può dare anche le etichette delle colonne.";
+
+/* Il modulo di caricamento. Si disegna una volta per finestra: i file scelti non si possono rimettere nei campi. */
+function htmlCarico() {
+  const tabella = S.caricoModo === "tabella";
+  const file = (id, testo, accetta = ".csv,.txt,.parquet,.pq") =>
+    `<label class="campo-file"><span>${testo}</span><input type="file" id="${id}" accept="${accetta}"></label>`;
+  const campo = (id, testo, aiuto) => `<label><span>${testo}</span><input type="text" id="${id}" list="c-colonne" ` +
+    `placeholder="${aiuto}" autocomplete="off"></label>`;
+  return `<div class="blocco" id="modulo-carico"><div class="blocco-titolo">Carica un dataset` +
+    `<small>CSV o Parquet · al massimo ${S.limiteMb} MB</small></div>` +
+    `<div class="segmenti">${[["tabella", "Una tabella"], ["divisi", "Sviluppo e test già divisi"]].map(([v, t]) =>
+      `<button type="button" data-carico="${v}" class="${S.caricoModo === v ? "accesa" : ""}">${t}</button>`).join("")}</div>` +
+    `<div class="campi-carico">` +
+    `<label><span>nome</span><input type="text" id="c-nome" maxlength="40" placeholder="lettere, cifre, - e _" autocomplete="off"></label>` +
+    `<div class="gruppo-file" data-modo="tabella"${tabella ? "" : " hidden"}>${file("c-tabella", "tabella")}</div>` +
+    `<div class="gruppo-file" data-modo="divisi"${tabella ? " hidden" : ""}>${file("c-sviluppo", "sviluppo")}` +
+    `${file("c-test", "test")}${file("c-descrizione", "descrizione.json, facoltativa", ".json")}</div>` +
+    campo("c-esito", "colonna dell'esito", "valori 0 e 1") +
+    campo("c-gruppo", "colonna dei gruppi", "facoltativa, per esempio il paziente") +
+    campo("c-indice", "identificativo delle righe", "facoltativo") +
+    `<datalist id="c-colonne"></datalist></div>` +
+    `<p class="nota" id="c-regole">${regoleCarico()}</p>` +
+    `<div class="riga-campi"><button type="button" class="primario" id="c-carica">Carica</button>` +
+    `<span class="nota" id="c-esito-carico" style="margin:0"></span></div></div>`;
+}
+
+function cambiaModoCarico(modo) {
+  S.caricoModo = modo;
+  document.querySelectorAll("[data-carico]").forEach(b => b.classList.toggle("accesa", b.dataset.carico === modo));
+  document.querySelectorAll(".gruppo-file").forEach(g => { g.hidden = g.dataset.modo !== modo; });
+  $("#c-regole").textContent = regoleCarico();
+}
+
+/* Dall'intestazione di un CSV i nomi delle colonne, suggeriti nei campi dell'esito, dei gruppi e dell'identificativo. */
+async function leggiIntestazione(f) {
+  let colonne = [];
+  if (f && !/\.(parquet|pq)$/i.test(f.name)) {
+    const riga = (await f.slice(0, 65536).text()).split(/\r?\n/)[0].replace(/^\uFEFF/, "");
+    const sep = (riga.match(/;/g) || []).length > (riga.match(/,/g) || []).length ? ";" : ",";
+    colonne = riga.split(sep).map(c => c.trim().replace(/^"(.*)"$/, "$1")).filter(Boolean);
+  }
+  const lista = $("#c-colonne");
+  if (lista) lista.innerHTML = colonne.map(c => `<option value="${esc(c)}"></option>`).join("");
+}
+
+/* Il caricamento passa per il portale; con XMLHttpRequest si vede quanto è già stato inviato. */
+function invia(modulo, progresso) {
+  return new Promise((fatto, errore) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", "/api/dataset");
+    x.upload.onprogress = ev => { if (ev.lengthComputable) progresso(ev.loaded / ev.total); };
+    x.upload.onload = () => progresso(1);
+    x.onload = () => {
+      let d = null;
+      try { d = JSON.parse(x.responseText); } catch { d = null; }
+      if (x.status >= 200 && x.status < 300 && d) fatto(d);
+      else errore(new Error(spiegaErrore(d) || `il portale ha risposto ${x.status}`));
+    };
+    x.onerror = () => errore(new Error("il portale non risponde"));
+    x.send(modulo);
+  });
+}
+
+async function caricaDataset() {
+  const valore = id => $(`#${id}`).value.trim(), scelto = id => $(`#${id}`).files[0];
+  const esito = $("#c-esito-carico"), bottone = $("#c-carica");
+  const segnala = (testo, errore = true) => { esito.className = `nota${errore ? " errore" : ""}`; esito.textContent = testo; };
+  const nomeDataset = valore("c-nome");
+  const file = S.caricoModo === "tabella" ? [["tabella", scelto("c-tabella")]]
+    : [["sviluppo", scelto("c-sviluppo")], ["test", scelto("c-test")], ["descrizione", scelto("c-descrizione")]];
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(nomeDataset)) return segnala("Il nome va da 1 a 40 caratteri fra lettere, cifre, - e _.");
+  if (S.dataset.some(x => x.nome === nomeDataset)) return segnala(`Esiste già un dataset «${nomeDataset}»: scegli un altro nome.`);
+  const mancano = file.filter(([campo, f]) => campo !== "descrizione" && !f).map(([campo]) => campo);
+  if (mancano.length) return segnala(`Manca il file: ${elenco(mancano)}.`);
+  if (file.reduce((t, [, f]) => t + (f ? f.size : 0), 0) > S.limiteMb * 1024 * 1024)
+    return segnala(`I file superano il limite di ${S.limiteMb} MB.`);
+  const modulo = new FormData();
+  modulo.append("nome", nomeDataset);
+  for (const [campo, id] of [["colonna_esito", "c-esito"], ["colonna_gruppo", "c-gruppo"], ["indice", "c-indice"]])
+    if (valore(id)) modulo.append(campo, valore(id));
+  for (const [campo, f] of file) if (f) modulo.append(campo, f, f.name);
+  bottone.disabled = true;
+  segnala("Invio i file…", false);
+  try {
+    const d = await invia(modulo, p => segnala(p < 1 ? `Invio i file… ${Math.round(100 * p)}%`
+      : "Il servizio Dati controlla e divide i dati…", false));
+    segnala("", false);
+    ["c-nome", "c-esito", "c-gruppo", "c-indice", "c-tabella", "c-sviluppo", "c-test", "c-descrizione"]
+      .forEach(id => { $(`#${id}`).value = ""; });
+    $("#c-colonne").innerHTML = "";
+    avviso("ok", `Dataset <b>${esc(d.nome)}</b> caricato: ${intero(d.righe_sviluppo)} righe di sviluppo e ` +
+      `${intero(d.righe_test)} di test, ${intero(d.colonne_candidate)} colonne candidate.` +
+      (lavoroAttivo() ? " Si potrà scegliere alla fine del lavoro in corso." : ""));
+    if (!lavoroAttivo()) sceglie(d.nome);
+    await caricaStato();
+  } catch (e) {
+    segnala(e.message);
+  } finally {
+    bottone.disabled = false;
+  }
+}
+
+async function cancellaDataset() {
+  const nomeDataset = S.dati.dataset;
+  if (!nomeDataset || lavoroAttivo()) return;
+  if (!confirm(`Cancello il dataset «${nomeDataset}»? I suoi file spariscono dalla cartella dei dati; ` +
+               "registro e tarature restano.")) return;
+  try {
+    const r = await fetch(`/api/dataset/${encodeURIComponent(nomeDataset)}`, {method: "DELETE"});
+    if (!r.ok) throw new Error(spiegaErrore(await r.json().catch(() => null)) || `il portale ha risposto ${r.status}`);
+    sceglie("");
+    avviso("neutro", `Dataset <b>${esc(nomeDataset)}</b> cancellato.`);
+    await caricaStato();
+  } catch (e) {
+    avviso("errore", esc(e.message), true);
+  }
+}
+
 function disegnaCampagna() {
   const c = S.campagna, fermi = lavoroAttivo();
   let valori;
   if (c.k === "K1") {
-    valori = `<div class="scelte">${S.valoriN.map(v => chip("c-n", v, v, c.nScelti.has(v), false, fermi)).join("")}` +
+    valori = `<div class="scelte">${S.valoriN.map(v => chip("c-n", v, v, c.nScelti.has(v), false, fermi || v > nMassimo())).join("")}` +
       `<input class="campo-altro" type="number" id="f-c-altro" min="3" max="${nMassimo()}" placeholder="altro"${fermi ? " disabled" : ""}></div>` +
       `<p class="nota">Una configurazione per ogni numero di variabili acceso.</p>`;
   } else if (c.k === "K2") {
@@ -662,7 +843,7 @@ function aggiornaPianoCampagna() {
     const c = S.campagna;
     if (!datiPronti()) {
       S.pianoCampagna = null;
-      S.erroreCampagna = problemaDati() || "Leggo la cartella dei dati…";
+      S.erroreCampagna = problemaDati() || "Chiedo i dataset al servizio Dati…";
     } else {
       try {
         const p = await api("/api/piano", richiesta("campagna"));
@@ -690,7 +871,7 @@ function vocePiano(c, regolatore) {
 function disegnaComando() {
   const bottone = $("#avvia"), testo = $("#avvia-testo"), nota = $("#nota-avvio");
   const j = lavoroAttivo() ? S.lavoro : null;
-  const spenti = ["lasso", "qubo", "qaoa", "valutazione"].filter(s => S.servizi[s] === "spento");
+  const spenti = ["dati", "lasso", "qubo", "qaoa", "valutazione"].filter(s => S.servizi[s] === "spento");
   bottone.classList.toggle("in-corso", !!j);
   $("#apri-campagna").disabled = !!j;
   nota.className = "nota-avvio";
@@ -719,7 +900,7 @@ function disegnaComando() {
 async function avvia(tipo = "esecuzione") {
   if (lavoroAttivo()) return;
   if (!datiPronti()) {
-    avviso("errore", esc(problemaDati() || "Leggo ancora la cartella dei dati."), true);
+    avviso("errore", esc(problemaDati() || "Chiedo ancora i dataset al servizio Dati."), true);
     return;
   }
   try {
@@ -1015,17 +1196,19 @@ function disegnaRegistro() {
   if (filtro.value !== S.filtro) { S.filtro = ""; filtro.value = ""; }
   const lista = tutte.filter(e => !S.filtro || (S.filtro === "-" ? !e.campagna : e.campagna === S.filtro));
   $("#tabella-registro").innerHTML =
-    `<thead><tr><th>quando</th><th>campagna</th><th>n</th><th>k</th><th>K2</th><th>K3</th><th>p</th>` +
+    `<thead><tr><th>quando</th><th>campagna</th><th>dati</th><th>n</th><th>k</th><th>K2</th><th>K3</th><th>p</th>` +
     `<th>A3</th><th>R1</th></tr></thead><tbody>` +
     (lista.length ? lista.map(e => {
       const c = e.configurazione;
       return `<tr data-id="${e.id}" class="${e.id === S.dettaglio ? "scelta" : ""}"><td>${quando(e.quando)}</td>` +
         `<td>${e.campagna ? `<span class="nome-campagna">${esc(e.campagna)}</span>` : `<span class="pillola">singola</span>`}</td>` +
+        `<td title="${c.impronta ? `impronta ${esc(c.impronta.slice(0, 16))}…` : "senza impronta: prima del servizio Dati"}">` +
+        `${esc(c.dataset)}</td>` +
         `<td>${c.n}</td><td>${c.k}</td><td>${c.ampiezza}%${c.ampiezza ? ` n.${c.replica + 1}` : ""}</td>` +
         `<td${c.schema ? ` title="qubit con gli errori: ${c.schema}"` : ""}>${erroreDi(c.errori).breve}${c.schema ? " ✱" : ""}</td>` +
         `<td>${c.strati}</td><td>${pct(e.A3)}</td>` +
         `<td>${e.R1 != null ? num(e.R1, 3) : "—"}</td></tr>`;
-    }).join("") : `<tr class="riga-vuota"><td colspan="9">Nessuna esecuzione registrata. Compaiono qui appena finiscono.</td></tr>`) +
+    }).join("") : `<tr class="riga-vuota"><td colspan="10">Nessuna esecuzione registrata. Compaiono qui appena finiscono.</td></tr>`) +
     "</tbody>";
 }
 
@@ -1038,7 +1221,8 @@ async function apriDettaglio(id) {
   const testa =
     `<div class="dettaglio-testa"><h3>Esecuzione ${esc(e.id)}</h3>${quando(e.quando)}` +
     `${e.campagna ? ` · campagna <span class="nome-campagna">${esc(e.campagna)}</span>` : " · singola"}` +
-    ` · ${esc(c.dataset)} · n = ${c.n} · k = ${c.k} · K2 ${c.ampiezza}%${c.ampiezza ? ` n. ${c.replica + 1}` : ""}` +
+    ` · ${esc(c.dataset)}${c.impronta ? ` (impronta ${esc(c.impronta.slice(0, 8))})` : ""}` +
+    ` · n = ${c.n} · k = ${c.k} · K2 ${c.ampiezza}%${c.ampiezza ? ` n. ${c.replica + 1}` : ""}` +
     ` · K3 ${erroreDi(c.errori).breve}${testoSchema(c.schema)} · α = ${num(c.alfa, 3)} · p = ${c.strati}` +
     `${e.riferimento ? ` · angoli e peso da ${esc(e.riferimento)}` : ""}</div>`;
   if (e.origine) {      // esecuzione della regia: configurazione, semi e risultati riassunti, senza matrice e misure
@@ -1069,6 +1253,10 @@ function collega() {
     }
     const apri = t.closest("[data-apri]");
     if (apri) { apriNodo(apri.dataset.apri); return; }
+    const modo = t.closest("[data-carico]");
+    if (modo) { cambiaModoCarico(modo.dataset.carico); return; }
+    if (t.closest("#c-carica")) { caricaDataset(); return; }
+    if (t.closest("#cancella-dataset")) { cancellaDataset(); return; }
     if (t.closest("[data-chiudi]")) { chiudiNodo(); return; }
     const azione = t.closest("[data-azione]");
     if (azione && !azione.disabled) { cambia(azione.dataset.azione, azione.dataset.v); return; }
@@ -1083,7 +1271,10 @@ function collega() {
   });
   $("#finestra").addEventListener("change", ev => {
     const id = ev.target.id, v = ev.target.value;
+    if (id === "c-tabella" || id === "c-sviluppo") { leggiIntestazione(ev.target.files[0]); return; }
+    if (id.startsWith("c-")) return;          // i campi del caricamento si leggono quando si preme Carica
     if (lavoroAttivo()) return;
+    if (id === "f-dataset") { sceglie(v); scegliDataset().then(cambiato); return; }
     if (id === "f-altro" || id === "f-c-altro") {
       const n = Math.round(Number(v));
       if (n >= 3 && n <= nMassimo()) {

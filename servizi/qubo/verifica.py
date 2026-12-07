@@ -21,7 +21,9 @@ le permutazioni al 10, 30 e 100%, tre per ampiezza.
    di variabili, ha la stessa energia nella matrice permutata e in quella con
    l'ordine ricevuto, e il gruppo migliore e la sua energia restano gli stessi.
 5. Con --url, il servizio in esecuzione restituisce la stessa matrice e la
-   stessa permutazione, e rifiuta le richieste sbagliate.
+   stessa permutazione, e rifiuta le richieste sbagliate. Il servizio lavora sul
+   dataset preparato caricato nel servizio Dati con il nome indicato da
+   --dataset (predefinito mimic).
 6. Con --url, la taratura di alfa (/tara) da' con 5, 10 e 12 variabili gli
    stessi valori dei risultati della tesi (reports/esperimenti_tesi/alfa_n*.json):
    alfa scelto, pari merito e AUC media di ogni valore della griglia.
@@ -102,6 +104,7 @@ def si(vero: bool) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", help="indirizzo del servizio, per esempio http://localhost:8002")
+    ap.add_argument("--dataset", default="mimic", help="nome del dataset preparato nel servizio Dati")
     args = ap.parse_args()
 
     desc = json.loads((DATI / "descrizione.json").read_text())
@@ -167,7 +170,7 @@ def main() -> None:
 
                     if args.url:
                         codice, risp = chiedi(args.url, dict(
-                            dataset="sviluppo", colonna_esito=esito, variabili=nomi, k=k,
+                            dataset=args.dataset, colonna_esito=esito, variabili=nomi, k=k,
                             alfa=ALFA, ampiezza=ampiezza, replica=replica))
                         richieste += 1
                         if codice != 200:
@@ -209,17 +212,21 @@ def main() -> None:
         }
         print("richieste sbagliate, il servizio deve rifiutarle:")
         for nome, campi in prove.items():
-            codice, risp = chiedi(args.url, dict(dataset="sviluppo", colonna_esito=esito, alfa=ALFA, **campi))
+            codice, risp = chiedi(args.url, dict(dataset=args.dataset, colonna_esito=esito, alfa=ALFA, **campi))
             tutto_ok &= codice == 422
             print(f"   {nome}: {si(codice == 422)} ({codice}, {risp.get('detail')})")
-        codice, risp = chiedi(args.url, dict(dataset="sviluppo", colonna_esito=esito, variabili=nomi5, k=2))
+        codice, risp = chiedi(args.url, dict(dataset=args.dataset, colonna_esito=esito, variabili=nomi5, k=2))
         tutto_ok &= codice == 422
         print(f"   alfa mancante: {si(codice == 422)} ({codice})")
+        codice, risp = chiedi(args.url, dict(dataset=args.dataset, impronta="0" * 64, colonna_esito=esito,
+                                             variabili=nomi5, k=2, alfa=ALFA))
+        tutto_ok &= codice == 409
+        print(f"   impronta diversa da quella del dataset: {si(codice == 409)} ({codice}, {risp.get('detail')})")
 
         print("\ntaratura di alfa con /tara, contro i risultati della tesi:")
         for n in DIMENSIONI:
             rif = json.loads((ESPERIMENTI / f"alfa_n{n}.json").read_text())
-            codice, risp = chiedi(args.url, dict(dataset="sviluppo", colonna_esito=esito,
+            codice, risp = chiedi(args.url, dict(dataset=args.dataset, colonna_esito=esito,
                                                  colonna_gruppo=desc["colonna_gruppo"], variabili=elenchi[n], k=3),
                                   "/tara")
             if codice != 200:

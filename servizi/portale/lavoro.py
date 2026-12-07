@@ -7,9 +7,9 @@ gia' registrate si saltano, cosi' una campagna interrotta riparte da dove era ar
 intensita' riusano angoli e peso del loro riferimento, che il piano mette prima; se il riferimento e' gia' nel
 registro, si usa quello.
 
-Se un problema del piano (dataset, n, k) non ha ancora alfa e strati, il lavoro esegue prima la taratura: il LASSO,
-la taratura di alfa e la scelta degli strati, e registra i valori, che restano fissi per quel problema. Un lavoro
-di sola taratura fa solo questo.
+Se un problema del piano (dataset con la sua impronta, n, k) non ha ancora alfa e strati, il lavoro esegue prima la
+taratura: il LASSO, la taratura di alfa e la scelta degli strati, e registra i valori, che restano fissi per quel
+problema. Un lavoro di sola taratura fa solo questo.
 La pagina segue il lavoro chiedendone lo stato.
 """
 
@@ -120,7 +120,7 @@ class Lavoro:
             if c.alfa is not None or chiave in valori or self._fermo:
                 continue
             self.fase, self.tarando = "taratura", dict(n=c.n, k=c.k)
-            t = tara(Problema(c.dataset, c.colonna_esito, c.colonna_gruppo, c.n, c.k), self.url["lasso"],
+            t = tara(Problema(c.dataset, c.impronta, c.colonna_esito, c.colonna_gruppo, c.n, c.k), self.url["lasso"],
                      self.url["qubo"], self.url["qaoa"], passo=self._passo)
             registra(t, self.tarature)
             valori[chiave] = (t["alfa"], t["strati"])

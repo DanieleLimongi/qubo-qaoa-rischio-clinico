@@ -1,6 +1,8 @@
 # Dati di MIMIC-IV e dati derivati: restano nel proprio ambiente autorizzato, mai nel repository
 data/raw/
 data/processed/
+# Dataset caricati dal portale: il servizio Dati li salva qui, e possono essere dati clinici
+data/dataset/
 # Query generata con gli identificativi dello sviluppo (reports/revisione_20261126/censimento_sviluppo_sql.py)
 sql/48c_censimento_sviluppo_storetime.sql
 

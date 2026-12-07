@@ -1,13 +1,13 @@
 """Microservizio 4: valutazione della qualita' dei risultati (capitolo 4, indicatori).
 
-Riceve il nome del dataset preparato, la colonna dell'esito e quella dei
-gruppi, le n variabili consegnate dal LASSO nel loro ordine, k, l'ottimo del
-QUBO, il gruppo preferito dal circuito e i sottoinsiemi restituiti dal QAOA
-nelle B ripetizioni, con quante volte ciascuno. Restituisce gli indicatori che
-richiedono i dati: L1 e L2 del LASSO, Q1 del QUBO, R1 della selezione finale.
-Come gli altri servizi non conosce il dominio: le variabili sono colonne di
-numeri. L'indicatore V si calcola dal registro, il test finale una volta sola
-con /test.
+Riceve il nome del dataset (la sua cartella nel servizio Dati), la colonna
+dell'esito e quella dei gruppi, le n variabili consegnate dal LASSO nel loro
+ordine, k, l'ottimo del QUBO, il gruppo preferito dal circuito e i sottoinsiemi
+restituiti dal QAOA nelle B ripetizioni, con quante volte ciascuno.
+Restituisce gli indicatori che richiedono i dati: L1 e L2 del LASSO, Q1 del
+QUBO, R1 della selezione finale. Come gli altri servizi non conosce il
+dominio: le variabili sono colonne di numeri. L'indicatore V si calcola dal
+registro, il test finale una volta sola con /test.
 
 Le parti della validazione incrociata, l'AUC con tutte le colonne e le misure
 che dipendono solo dalle n variabili e da k restano in memoria: le esecuzioni
@@ -18,17 +18,17 @@ che cambiano soltanto K2, K3 o il seme le riusano.
     GET  /salute   risponde se il servizio e' attivo
 
 Avvio in locale, dalla cartella del servizio:
-    CARTELLA_DATI=../../data/processed/preparato uvicorn app:app --port 8004
+    CARTELLA_DATI=../../data/dataset uvicorn app:app --port 8004
 """
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import threading
 import time
 from collections import OrderedDict
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -42,9 +42,12 @@ CARTELLA = Path(os.environ.get("CARTELLA_DATI", "/dati"))
 SEME_PARTI = int(os.environ.get("SEME_PARTI", "2026"))
 NOME_VALIDO = re.compile(r"^[A-Za-z0-9_-]+$")
 IN_MEMORIA = 16
+TABELLE_IN_MEMORIA = 2
 
-app = FastAPI(title="Microservizio 4 - valutazione", version="1.0")
+app = FastAPI(title="Microservizio 4 - valutazione", version="1.1")
 _lucchetto = threading.Lock()
+_lucchetto_tabelle = threading.Lock()
+_tabelle: OrderedDict[tuple, pd.DataFrame] = OrderedDict()
 _parti: dict[tuple, list] = {}
 _tutte: dict[tuple, tuple[float, float]] = {}
 _riferimenti: OrderedDict[tuple, Riferimenti] = OrderedDict()
@@ -56,7 +59,8 @@ class Restituito(BaseModel):
 
 
 class Richiesta(BaseModel):
-    dataset: str = Field("sviluppo", description="tabella preparata su cui misurare, senza estensione")
+    dataset: str = Field(description="nome del dataset, la sua cartella nel servizio Dati: si misura sullo sviluppo")
+    impronta: str | None = Field(None, description="se c'e', l'impronta che il dataset deve avere")
     colonna_esito: str
     colonna_gruppo: str | None = Field(None, description="le parti si formano per gruppo, per esempio i pazienti")
     variabili: list[str] = Field(description="le n variabili del LASSO, nell'ordine in cui le ha consegnate")
@@ -69,23 +73,60 @@ class Richiesta(BaseModel):
 
 
 class RichiestaTest(BaseModel):
-    sviluppo: str = Field("sviluppo", description="tabella su cui si addestra")
-    test: str = Field("test", description="tabella su cui si misura, usata una volta sola")
+    dataset: str = Field(description="nome del dataset: si addestra sullo sviluppo e si misura sul test, una "
+                                     "volta sola")
+    impronta: str | None = Field(None, description="se c'e', l'impronta che il dataset deve avere")
     colonna_esito: str
     insiemi: dict[str, list[str]] = Field(description="i gruppi di variabili da valutare, con un nome")
 
 
-@lru_cache(maxsize=4)
-def leggi(nome: str) -> pd.DataFrame:
-    return pd.read_parquet(CARTELLA / f"{nome}.parquet")
+def impronta_di(cartella: Path) -> str | None:
+    """L'impronta che il servizio Dati ha scritto nella descrizione del dataset."""
+    try:
+        return json.loads((cartella / "descrizione.json").read_text(encoding="utf-8")).get("impronta")
+    except (OSError, ValueError):
+        return None
 
 
-def tabella(nome: str) -> pd.DataFrame:
+def tabella(nome: str, impronta: str | None = None, parte: str = "sviluppo") -> tuple[pd.DataFrame, object]:
+    """Una parte del dataset `nome`, sviluppo o test, e la versione del dataset, che distingue i calcoli in memoria.
+
+    Il dataset e' la cartella <CARTELLA>/<nome>/ scritta dal servizio Dati e la versione e' l'impronta della
+    descrizione; se la richiesta porta un'impronta, deve essere quella. Senza la cartella vale la tabella singola
+    <CARTELLA>/<nome>.parquet, solo come sviluppo e senza impronta (la versione e' quella del file): e' il formato
+    con cui gli esperimenti della tesi chiamano questo codice in locale. Cosi' un dataset cancellato e ricaricato
+    con lo stesso nome non riusa i dati e i calcoli vecchi.
+    """
     if not NOME_VALIDO.match(nome):
         raise HTTPException(422, f"nome del dataset non valido: {nome}")
-    if not (CARTELLA / f"{nome}.parquet").exists():
+    cartella, singola = CARTELLA / nome, CARTELLA / f"{nome}.parquet"
+    if cartella.is_dir():
+        file, versione = cartella / f"{parte}.parquet", impronta_di(cartella)
+        if versione is None:
+            raise HTTPException(422, f"il dataset '{nome}' non ha l'impronta: va caricato con il servizio Dati")
+    elif singola.is_file():
+        if parte != "sviluppo":
+            raise HTTPException(422, f"'{nome}' e' una tabella singola, senza la parte di {parte}")
+        s = singola.stat()
+        file, versione = singola, (s.st_ino, s.st_mtime_ns, s.st_size)
+    else:
         raise HTTPException(404, f"dataset '{nome}' non trovato")
-    return leggi(nome)
+    if impronta is not None and impronta != versione:
+        raise HTTPException(409, f"il dataset '{nome}' non ha l'impronta attesa: e' stato sostituito")
+    chiave = (nome, parte, versione)
+    with _lucchetto_tabelle:
+        if chiave not in _tabelle:
+            try:
+                d = pd.read_parquet(file)
+            except FileNotFoundError:
+                raise HTTPException(404, f"dataset '{nome}' senza la parte di {parte}") from None
+            if file != singola and impronta_di(cartella) != versione:
+                raise HTTPException(409, f"il dataset '{nome}' e' cambiato durante la lettura: riprovare")
+            _tabelle[chiave] = d
+            while len(_tabelle) > TABELLE_IN_MEMORIA:
+                _tabelle.popitem(last=False)
+        _tabelle.move_to_end(chiave)
+        return _tabelle[chiave], versione
 
 
 def esito_binario(d: pd.DataFrame, colonna: str) -> np.ndarray:
@@ -125,7 +166,7 @@ def salute() -> dict:
 @app.post("/valuta")
 def valuta_esecuzione(r: Richiesta) -> dict:
     t0 = time.time()
-    d = tabella(r.dataset)
+    d, versione = tabella(r.dataset, r.impronta)
     y = esito_binario(d, r.colonna_esito)
     if r.colonna_gruppo is not None and r.colonna_gruppo not in d.columns:
         raise HTTPException(422, f"colonna '{r.colonna_gruppo}' non presente nel dataset")
@@ -140,7 +181,7 @@ def valuta_esecuzione(r: Richiesta) -> dict:
     escluse = {r.colonna_esito, r.colonna_gruppo}
     X = colonne(d, r.variabili, escluse)
 
-    base = (r.dataset, r.colonna_esito, r.colonna_gruppo)
+    base = (r.dataset, versione, r.colonna_esito, r.colonna_gruppo)
     chiave = base + (tuple(r.variabili), r.k)
     with _lucchetto:   # un calcolo alla volta: le richieste uguali aspettano e riusano il risultato
         riusato = chiave in _riferimenti
@@ -163,7 +204,8 @@ def valuta_esecuzione(r: Richiesta) -> dict:
 @app.post("/test")
 def test(r: RichiestaTest) -> dict:
     t0 = time.time()
-    s, t = tabella(r.sviluppo), tabella(r.test)
+    s, versione = tabella(r.dataset, r.impronta)
+    t, _ = tabella(r.dataset, versione, "test")      # il test della stessa versione dello sviluppo
     if not r.insiemi:
         raise HTTPException(422, "nessun gruppo di variabili da valutare")
     y_s, y_t = esito_binario(s, r.colonna_esito), esito_binario(t, r.colonna_esito)

@@ -4,16 +4,22 @@ Il portale non calcola nulla. Imposta i regolatori, chiama il LASSO, passa i nom
 matrice al QAOA, riporta i qubit ai nomi delle variabili, passa le variabili e i sottoinsiemi restituiti alla
 valutazione e registra ogni esecuzione con la configurazione che l'ha prodotta (capitolo 5).
 
-Taratura. Per ogni problema, cioe' dataset, n e k, alfa si sceglie con il QUBO (/tara) e il numero di strati con il
-QAOA sul modello completo di ibm_fez (/strati, una chiamata per profondita'). Si fa in automatico la prima volta
-che il problema si esegue; i valori si registrano e restano fissi in tutte le esecuzioni di quel problema.
+Dataset. Un dataset si indica con il nome e con l'impronta del contenuto, scritta dal servizio Dati: l'impronta va
+ai servizi con ogni richiesta, e un servizio rifiuta di lavorare se i dati non sono piu' quelli. Tarature,
+esecuzioni registrate e LASSO si riusano solo con lo stesso nome e la stessa impronta: un dataset nuovo, o
+ricaricato con altri dati sotto lo stesso nome, si tara da capo. Le righe scritte prima del servizio Dati non hanno
+l'impronta e non si riusano.
+
+Taratura. Per ogni problema, cioe' dataset, esito, gruppi, n e k, alfa si sceglie con il QUBO (/tara) e il numero di
+strati con il QAOA sul modello completo di ibm_fez (/strati, una chiamata per profondita'). Si fa in automatico la
+prima volta che il problema si esegue; i valori si registrano e restano fissi in tutte le esecuzioni di quel problema.
 
 Riferimenti. Le permutazioni (K2) e le intensita' degli errori (K3) riusano gli angoli e il peso del vincolo
 della configurazione senza permutazione con gli errori della calibrazione (o senza errori, se la permutazione e'
 senza errori), eseguita prima: cambia soltanto la posizione delle variabili o l'intensita'. Per le
 permutazioni si calcola anche V, la distanza fra le distribuzioni dei sottoinsiemi validi, per nomi e per qubit.
 
-Il risultato del LASSO dipende solo da dataset, esito, gruppi e n, e si riusa.
+Il risultato del LASSO dipende solo da dataset (con la sua impronta), esito, gruppi e n, e si riusa.
 """
 
 from __future__ import annotations
@@ -70,6 +76,7 @@ class ErroreServizio(Exception):
 @dataclass(frozen=True)
 class Configurazione:
     dataset: str
+    impronta: str | None     # del contenuto del dataset, dal servizio Dati
     colonna_esito: str
     colonna_gruppo: str | None
     n: int                   # K1: variabili consegnate dal LASSO
@@ -90,8 +97,9 @@ class Configurazione:
 
 @dataclass(frozen=True)
 class Problema:
-    """Cio' che una taratura fissa: dataset, esito, gruppi, n e k."""
+    """Cio' che una taratura fissa: dataset con la sua impronta, esito, gruppi, n e k."""
     dataset: str
+    impronta: str | None
     colonna_esito: str
     colonna_gruppo: str | None
     n: int
@@ -164,7 +172,7 @@ _LASSO: dict[tuple, dict] = {}
 
 
 def _chiave(url: str, c) -> tuple:
-    return (url, c.dataset, c.colonna_esito, c.colonna_gruppo, c.n)
+    return (url, c.dataset, c.impronta, c.colonna_esito, c.colonna_gruppo, c.n)
 
 
 def lasso_pronto(url: str, c) -> bool:
@@ -177,14 +185,16 @@ def lasso(url: str, c) -> tuple[dict, bool]:
     riusata = chiave in _LASSO
     if not riusata:
         _LASSO[chiave] = chiama(url, "/seleziona", dict(
-            dataset=c.dataset, colonna_esito=c.colonna_esito, colonna_gruppo=c.colonna_gruppo, n=c.n))
+            dataset=c.dataset, impronta=c.impronta, colonna_esito=c.colonna_esito, colonna_gruppo=c.colonna_gruppo,
+            n=c.n))
     return copy.deepcopy(_LASSO[chiave]), riusata
 
 
 def qubo(url: str, c: Configurazione, variabili: list[str]) -> dict:
     """Risposta del microservizio 2 per le variabili scelte dal LASSO."""
-    return chiama(url, "/costruisci", dict(dataset=c.dataset, colonna_esito=c.colonna_esito, variabili=variabili,
-                                           k=c.k, alfa=c.alfa, ampiezza=c.ampiezza, replica=c.replica))
+    return chiama(url, "/costruisci", dict(dataset=c.dataset, impronta=c.impronta, colonna_esito=c.colonna_esito,
+                                           variabili=variabili, k=c.k, alfa=c.alfa, ampiezza=c.ampiezza,
+                                           replica=c.replica))
 
 
 def qaoa(url: str, c: Configurazione, q: dict, riuso: dict | None = None) -> dict:
@@ -208,8 +218,8 @@ def qaoa(url: str, c: Configurazione, q: dict, riuso: dict | None = None) -> dic
 def valutazione(url: str, c: Configurazione, l: dict, a: dict) -> dict:
     """Risposta del microservizio 4: L1, L2, Q1 e R1 sulle variabili del LASSO e sui sottoinsiemi restituiti."""
     return chiama(url, "/valuta", dict(
-        dataset=c.dataset, colonna_esito=c.colonna_esito, colonna_gruppo=c.colonna_gruppo, variabili=l["variabili"],
-        k=c.k, ottimo=a["variabili_ottimo"], preferito=a["variabili_preferite"],
+        dataset=c.dataset, impronta=c.impronta, colonna_esito=c.colonna_esito, colonna_gruppo=c.colonna_gruppo,
+        variabili=l["variabili"], k=c.k, ottimo=a["variabili_ottimo"], preferito=a["variabili_preferite"],
         selezioni=[dict(variabili=s["variabili"], volte=s["volte"]) for s in a["selezioni"]]))
 
 
@@ -281,8 +291,9 @@ def leggi_registro(registro: Path) -> list[dict]:
 
 
 def registrata(c: Configurazione, registro: Path) -> dict | None:
-    """L'ultima esecuzione registrata con questa configurazione, se c'e'. Le righe scritte prima che si potesse
-    scegliere lo schema non hanno il campo: per loro vale lo schema predefinito."""
+    """L'ultima esecuzione registrata con questa configurazione, impronta del dataset compresa, se c'e'. Le righe
+    scritte prima che si potesse scegliere lo schema non hanno il campo: per loro vale lo schema predefinito. Quelle
+    scritte prima del servizio Dati non hanno l'impronta e non corrispondono a nessuna configurazione."""
     cerca = asdict(c)
     for e in reversed(leggi_registro(registro)):
         if e.get("qaoa") and {"schema": None} | (e.get("configurazione") or {}) == cerca:
@@ -307,10 +318,10 @@ def sintesi(e: dict) -> dict:
 
 # ---------------------------------------------------------------- tarature
 
-def taratura_di(tarature: Path, dataset: str, colonna_esito: str, colonna_gruppo: str | None, n: int,
-                k: int) -> dict | None:
-    """L'ultima taratura registrata per il problema, se c'e'."""
-    cerca = dict(dataset=dataset, colonna_esito=colonna_esito, colonna_gruppo=colonna_gruppo, n=n, k=k)
+def taratura_di(tarature: Path, p: Problema) -> dict | None:
+    """L'ultima taratura registrata per il problema, impronta del dataset compresa, se c'e'. Le tarature scritte
+    prima del servizio Dati non hanno l'impronta e non si riusano."""
+    cerca = asdict(p)
     for t in reversed(leggi_registro(tarature)):
         if t.get("problema") == cerca:
             return t
@@ -324,12 +335,12 @@ def tara(p: Problema, url_lasso: str, url_qubo: str, url_qaoa: str, passo: Calla
     passo and passo("lasso")
     l, _ = lasso(url_lasso, p)
     passo and passo("alfa")
-    ta = chiama(url_qubo, "/tara", dict(dataset=p.dataset, colonna_esito=p.colonna_esito,
+    ta = chiama(url_qubo, "/tara", dict(dataset=p.dataset, impronta=p.impronta, colonna_esito=p.colonna_esito,
                                         colonna_gruppo=p.colonna_gruppo, variabili=l["variabili"], k=p.k))
     if ta["alfa"] is None:
         raise ValueError("la regola di alfa non indica un valore: i punteggi a pari merito non formano un tratto "
                          f"continuo ({ta['alfa_a_pari_merito']})")
-    q = chiama(url_qubo, "/costruisci", dict(dataset=p.dataset, colonna_esito=p.colonna_esito,
+    q = chiama(url_qubo, "/costruisci", dict(dataset=p.dataset, impronta=p.impronta, colonna_esito=p.colonna_esito,
                                              variabili=l["variabili"], k=p.k, alfa=ta["alfa"]))
     coppie, disposizione = [], None
     for s in range(1, STRATI_MASSIMI + 1):

@@ -7,7 +7,8 @@
    tesi (reports/esperimenti_tesi/lasso_n*.json): con il seme del risolutore fissato il calcolo si ripete uguale.
 3. Gli insiemi devono essere annidati: le 5 dentro le 10, le 10 dentro le 12.
 4. Con --url, il servizio in esecuzione deve restituire le stesse variabili, nello stesso ordine, con gli stessi
-   coefficienti, lo stesso C e gli stessi passi.
+   coefficienti, lo stesso C e gli stessi passi, sul dataset preparato caricato nel servizio Dati con il nome
+   indicato da --dataset (predefinito mimic).
 
 Dalla radice del progetto:
     .venv/bin/python servizi/lasso/verifica.py
@@ -55,6 +56,7 @@ def insiemi(X: np.ndarray, y: np.ndarray, valori: np.ndarray) -> list[frozenset]
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", help="indirizzo del servizio, per esempio http://localhost:8001")
+    ap.add_argument("--dataset", default="mimic", help="nome del dataset preparato nel servizio Dati")
     args = ap.parse_args()
 
     desc = json.loads((DATI / "descrizione.json").read_text())
@@ -117,7 +119,7 @@ def main() -> None:
         print()
         for n in DIMENSIONI:
             tesi = json.loads((ESPERIMENTI / f"lasso_n{n}.json").read_text())
-            risposta = chiedi(args.url, dict(dataset="sviluppo", colonna_esito=esito, colonna_gruppo=gruppo, n=n))
+            risposta = chiedi(args.url, dict(dataset=args.dataset, colonna_esito=esito, colonna_gruppo=gruppo, n=n))
             scarto = float(np.max(np.abs(np.asarray(risposta["pesi"]) - np.asarray(tesi["pesi"]))))
             uguale = (risposta["variabili"] == scelte[n] == tesi["variabili"]
                       and risposta["penalita_C"] == tesi["penalita_C"]

@@ -76,7 +76,7 @@ def istanze(dimensioni):
         if n in out:
             continue
         if str(n) not in salvate:
-            c = Configurazione(dataset=base["dataset"], colonna_esito=base["colonna_esito"],
+            c = Configurazione(dataset=base["dataset"], impronta=None, colonna_esito=base["colonna_esito"],
                                colonna_gruppo=base["colonna_gruppo"], n=n, k=K, alfa=base["alfa"], strati=STRATI)
             rl, _ = lasso(URL_LASSO, c)
             salvate[str(n)] = dict(conf=dict(base, n=n), variabili=rl["variabili"], lasso_esatto=rl["esatto"],
